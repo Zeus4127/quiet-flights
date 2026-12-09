@@ -527,14 +527,33 @@ a.ktile:hover{border-color:var(--sea);box-shadow:var(--shadow)}
 html,body{overflow-x:clip}
 .runbtn{max-width:100%;white-space:normal;text-align:left;box-sizing:border-box}
 </style>
+<link rel="stylesheet" href="l3.css">
 </head>
 <body>
-<div class="util"><div class="wrap"><span><i class="dot"></i><b>Free</b> · works with no signal · no account</span><nav aria-label="Quick links"><a href="#faq">Questions</a><a href="#deals">Deals</a><a href="#get">Get the app</a></nav></div></div>
 <header class="top"><div class="wrap">
   <a class="logo" href="#top" aria-label="Travel Hull home"><span class="mark"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span>Travel Hull<small>EVERY TRIP · STEP BY STEP</small></span></a>
   <nav class="nav" aria-label="Sections"><a class="on" href="#plan">Steps</a><a href="trip.html">My plan</a><a href="tools.html">Tools</a><a href="#deals">Deals</a><a href="flights.html">Flights</a><a href="weather.html">Weather</a><a href="money.html">Money</a></nav>
   <a class="btn gold" href="#get">Get the app</a>
 </div></header>
+<section id="fly" aria-label="Fly in at sunrise"><div class="fl-vp">
+<video class="fl-bg" id="flVid" muted loop playsinline preload="none" poster="fl/city-poster.jpg" aria-hidden="true"></video>
+<img class="fl-poster" src="fr/frame-009.webp" alt="Sunrise over the clouds through a plane window">
+<canvas aria-hidden="true"></canvas><div class="fl-fog"></div><div class="fl-scrim"></div><div class="fl-hsc"></div><div class="fl-shade"></div>
+<div class="fl-load">Getting the view ready</div>
+<div class="fl-ch fl-hero" data-s="0" data-e="0.15"><h1>Every trip,<br><em>step by step.</em></h1>
+<p class="fl-lead">Tell us where and when. We line up what to do now, the deals, the weather and your money. Free, and it works offline.</p>
+<div class="fl-bar" role="group" aria-label="Your trip"><button type="button" class="f" data-jump="fWay"><small>Travelling by</small><b data-show="fWay">Plane</b></button><button type="button" class="f" data-jump="fDest"><small>Going to</small><b data-show="fDest">Pick a place</b></button><button type="button" class="f" data-jump="fLeave"><small>Leaving</small><b data-show="fLeave">Add a date</b></button><button type="button" class="f" data-jump="fNights"><small>Nights</small><b data-show="fNights">7</b></button><button type="button" class="go" data-jump="">Plan my trip</button></div>
+<div class="fl-row"><button type="button" class="fl-btn" id="flGo">Fly me there ↘</button><a class="fl-pill" href="#top" data-jump="">Skip to my plan ↓</a></div></div>
+<div class="fl-ch fl-left fl-day" data-s="0.19" data-e="0.31"><p class="fl-eb"><i>1</i>Before you go</p><h2>Sorted before you leave.</h2><p class="fl-body">Passport, visa, bookings and bags. Ticked off in the right order.</p></div>
+<div class="fl-ch fl-mid fl-day" data-s="0.3" data-e="0.5"><p class="fl-eb"><i>2</i>Plan the way &nbsp;<i>3</i>On the way</p><h2>We line up the way there.</h2><p class="fl-body">Flights, ferries, roads and transfers, with today's deals next to each one.</p></div>
+<div class="fl-ch fl-end" data-s="0.68" data-e="0.84"><p class="fl-eb"><i>4</i>At each stop</p><h2>Sydney,<br><em>in view.</em></h2><p class="fl-body">Weather, money and what to do, ready for when you land.</p></div>
+<div class="fl-ch fl-end" data-s="0.83" data-e="1.01"><p class="fl-eb"><i>5</i>While you're there &nbsp;<i>6</i>If something goes wrong</p><h2>You're there.<br><em>We've still got you.</em></h2><p class="fl-body">Your plan, reminders and help numbers, even with no signal.</p>
+<div class="fl-bar" role="group" aria-label="Your trip"><button type="button" class="f" data-jump="fWay"><small>Travelling by</small><b data-show="fWay">Plane</b></button><button type="button" class="f" data-jump="fDest"><small>Going to</small><b data-show="fDest">Pick a place</b></button><button type="button" class="f" data-jump="fLeave"><small>Leaving</small><b data-show="fLeave">Add a date</b></button><button type="button" class="f" data-jump="fNights"><small>Nights</small><b data-show="fNights">7</b></button><button type="button" class="go" data-jump="">Plan my trip</button></div>
+<div class="fl-row"><a class="fl-pill on" href="#top" data-jump="">Start my plan ↓</a><button type="button" class="fl-pill" id="flAgain">Watch the flight again</button></div></div>
+<div class="fl-tag" id="flTag">Real 4K video · Sydney, NSW</div>
+<div class="fl-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+</div></section>
+<div class="util"><div class="wrap"><span><i class="dot"></i><b>Free</b> · works with no signal · no account</span><nav aria-label="Quick links"><a href="#faq">Questions</a><a href="#deals">Deals</a><a href="#get">Get the app</a></nav></div></div>
 <div class="wayrow"><div class="wrap"><span class="lab">Your way</span><div class="wchips" id="wayChips" role="group" aria-label="Your way to travel"></div></div></div>
 <section class="hero" id="top">
   <div class="still" id="heroStill" aria-hidden="true"></div>
@@ -1487,7 +1506,7 @@ var FILTERS=[["all","All tools"],["ready","Ready now"],["soon","Coming next"],["
 var KEYS={plane:"fly flight air airport",road:"car drive self-drive",caravan:"van tow trailer",campervan:"van motorhome rv",cruise:"ship boat sea ocean",river:"boat ship",ferry:"boat ship water island",train:"rail",sleeper:"rail overnight night",coach:"bus",motorbike:"motorcycle bike ride",outback:"4x4 desert remote off-road",hiking:"walk trek bushwalk trail",cycling:"bike bicycle ride",camping:"tent camp",backpacking:"budget hostel gap year",mixed:"multi combination"};
 var WAYS=QFJ.ways(),MEDIA="",PH={},show="all",paused=false,clipN=0,allWays=false;
 function words(w){return (w.name+" "+w.blurb+" "+w.group+" "+(KEYS[w.id]||"")).toLowerCase();}
-var S={cur:"road",favs:[],leave:"",nights:7,dest:"tokyo",style:""};   
+var S={cur:"plane",favs:[],leave:"",nights:7,dest:"sydney",style:""};   
 try{var s0=JSON.parse(localStorage.getItem("rr_ways")||"{}")||{};
   if(QFJ.way(s0.cur))S.cur=s0.cur;
   if(Array.isArray(s0.favs))S.favs=s0.favs.filter(function(x){return QFJ.way(x);});
@@ -2228,7 +2247,7 @@ $("faqSearch").addEventListener("input",function(){
   $("nReady").textContent=Object.keys(all).length;$("nWays").textContent=WAYS.length;
   $("heroFacts").textContent=WAYS.length+" ways to travel · 6 steps · works offline";$("shortWays").textContent="All "+WAYS.length+" ways to travel";})();
 getPlaces(dest(S.dest));drawAll();drawInside();drawDeals();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+
 if(window.IntersectionObserver){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();scan(false);}},{rootMargin:"200px"});io.observe($("deals"));}else scan(false);
 if(window.fetch)(window.MEDIAMAN?Promise.resolve(JSON.stringify(window.MEDIAMAN)):fetch("media/media-manifest.json",{cache:"no-cache"}).then(function(r){return r.ok?r.text():"";})).then(function(t){
   MEDIA=t||"";try{PH=JSON.parse(MEDIA).photos||{};}catch(e){PH={};}drawAll();drawInside();
@@ -2236,5 +2255,7 @@ if(window.fetch)(window.MEDIAMAN?Promise.resolve(JSON.stringify(window.MEDIAMAN)
 var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(setVideo,300);});
 })();
 </script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script>
+<script src="l3.js"></script>
 </body>
 </html>

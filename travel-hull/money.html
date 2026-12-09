@@ -591,6 +591,7 @@ table.pt td.aud{font-weight:700;color:var(--sea)}
 .verdict{display:inline-block;margin-top:4px;padding:6px 14px;border-radius:999px;font-weight:700}
 .verdict.good{background:#DDF5EA;color:#0E6B47}.verdict.ok{background:#FFF3D6;color:#7A5200}.verdict.bad{background:#FDE3DF;color:#9B2C1F}
 </style>
+<link rel="stylesheet" href="l3.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -791,5 +792,6 @@ if(!RATES)getJSON("https://open.er-api.com/v6/latest/AUD").then(function(j){if(j
   function(){var el=$("mRate");if(el&&!RATES)el.innerHTML="<h2>Exchange rate</h2><div class=\"gone\">Today's rate isn't loading. The price lists below still show local prices.</div>";});
 drawPicker();render();
 </script>
+<script src="l3.js"></script>
 </body>
 </html>

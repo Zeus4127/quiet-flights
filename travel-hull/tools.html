@@ -581,6 +581,7 @@ html,body{overflow-x:clip}
 .tl-wait{color:var(--muted);padding:30px 4px}
 @media(max-width:560px){.toolbox{padding:16px 14px 24px;border-radius:18px}.toolbox .qfe-head h1{font-size:25px}}
 </style>
+<link rel="stylesheet" href="l3.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -684,5 +685,6 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-tool
 window.addEventListener("hashchange",function(){var m=/^#([a-z]{2,12})$/.exec(location.hash||"");if(m){try{localStorage.setItem("qf_travel_tool",JSON.stringify(m[1]));}catch(e){}render();scrollTo(0,0);}});
 drawPicker();render();
 </script>
+<script src="l3.js"></script>
 </body>
 </html>

@@ -591,6 +591,7 @@ html,body{overflow-x:clip}
 .idea b{font:600 15px var(--hf)}.idea span{display:block;font-size:13px;color:var(--mut)}
 @media print{.top,.pg-h .pick,.pg-h .back,.tbar,.it .acts,.it .ed,.addday,footer,#ideas,#deals2,.mbar{display:none!important}.pg-h{background:#fff;color:#000;padding:0}.pg-h h1 em{color:#000}.panel{box-shadow:none;border:1px solid #999;break-inside:avoid}body{background:#fff}}
 </style>
+<link rel="stylesheet" href="l3.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -847,5 +848,6 @@ function offStatus(){var t=0;try{t=+localStorage.getItem("th_offline")||0;}catch
 offStatus();addEventListener("online",offStatus);addEventListener("offline",offStatus);
 drawPicker();render();
 </script>
+<script src="l3.js"></script>
 </body>
 </html>

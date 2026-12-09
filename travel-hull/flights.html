@@ -560,6 +560,7 @@ html,body{overflow-x:clip}
 .fly-how b{display:block;font:700 16px var(--hf)}.fly-how span{font-size:14px;color:var(--mut)}
 @media(max-width:700px){.fly-how{grid-template-columns:1fr}.fly-frame{border-radius:16px}}
 </style>
+<link rel="stylesheet" href="l3.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -576,10 +577,10 @@ html,body{overflow-x:clip}
 <main class="pg"><div class="wrap">
 <div class="fly-how">
   <div><b>Quiet months</b><span>Real airline figures show which months planes on your route fly emptiest: better odds of a spare seat and softer fares.</span></div>
-  <div><b>Your routes</b><span>Pick the airports you fly from. Every route from them is ranked, best month first.</span></div>
+  <div><b>Your routes</b><span>Want every route from your own airports, ranked best month first? <a href="../app/index.html#flights">Open the full route finder →</a></span></div>
   <div><b>Works offline</b><span>The figures are saved with the page, so it works on a plane or hotel Wi-Fi.</span></div>
 </div>
-<iframe class="fly-frame" id="flyFrame" title="Cheap and quiet flights" src="../app/index.html#flights" loading="eager"></iframe>
+
 <p class="fly-wait">Figures: Australian Government airline statistics (BITRE) and official US and European data, as used across Travel Hull.</p>
 </div></main>
 <footer><div class="wrap">
@@ -640,10 +641,8 @@ $("pDest").addEventListener("change",function(){setDest(this.value);});
 document.addEventListener("click",function(e){var b=e.target.closest("[data-dest]");if(b)setDest(b.getAttribute("data-dest"));});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 </script>
-<script>
-window.addEventListener("message",function(e){var h=e.data&&e.data.thH;if(h>300&&h<20000)$("flyFrame").style.height=Math.ceil(h)+"px";});
-function render(){}
-drawPicker();render();
-</script>
+<script>function render(){}</script>
+<script src="l3f.js"></script>
+<script src="l3.js"></script>
 </body>
 </html>
