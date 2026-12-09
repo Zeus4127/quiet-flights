@@ -380,3 +380,5 @@ body main[data-c] .toolbox .kick{color:#FFD27A!important}
 .top .nav a{white-space:nowrap}
 body .hero[data-c]{background-image:linear-gradient(180deg,var(--ta) 0%,var(--tb) 100%)!important}
 body[data-bg=plain] .hero[data-c]{background-image:none!important;background-color:var(--ta)!important}
+/* fit short trip fields at mid widths (never_again NO_CUT_OFF_TEXT, "7 nights" at 1000px) */
+@media(min-width:701px){#fly .fl-bar{grid-template-columns:minmax(max-content,.9fr) minmax(0,1.5fr) minmax(max-content,.9fr) minmax(max-content,.7fr) auto}}
