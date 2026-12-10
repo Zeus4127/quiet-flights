@@ -41,7 +41,9 @@ function req(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;head();const r
 function flyTo(p,ms){cancelAnimationFrame(auto);const t0p=A.getBoundingClientRect().top+scrollY,trav=A.offsetHeight-innerHeight,from=scrollY,to=t0p+trav*p,t0=performance.now();document.documentElement.style.scrollBehavior='auto';(function step(t){const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;scrollTo(0,from+(to-from)*e);if(k<1)auto=requestAnimationFrame(step);else document.documentElement.style.scrollBehavior=''})(t0)}
 function stopAuto(){cancelAnimationFrame(auto);document.documentElement.style.scrollBehavior=''}
 $('#flGo').onclick=()=>flyTo(.94,12000);$('#flAgain').onclick=()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,0);setTimeout(()=>flyTo(.94,12000),400)};
-['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,stopAuto,{passive:true}));
+['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,stopAuto,{passive:true}));
+// the fly-in plays by itself when the page opens (once the opening frames are in); any scroll, tap, click or key stops it
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash||scrollY>40)return;let gone=0;const off=()=>{gone=1};['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,off,{passive:true,once:true}));const all=[];for(let i=0;i<N;i++)all.push(load(i).catch(()=>{}));Promise.race([Promise.all(all.slice(0,40)),new Promise(r=>setTimeout(r,4000))]).then(()=>setTimeout(()=>{if(!gone&&scrollY<40)flyTo(.94,14000)},1200))})();
 addEventListener('scroll',req,{passive:true});addEventListener('resize',()=>{size();req()});
 
 // the trip bar on the flight shows what the real trip builder holds, and every part of it jumps to the builder
