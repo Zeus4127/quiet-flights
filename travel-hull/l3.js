@@ -4,36 +4,36 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const N=104,END=.72,A=$('#fly');if(!A)return;
 const cv=$('#fly canvas'),ctx=cv.getContext('2d',{alpha:false}),chs=$$('#fly .fl-ch'),dots=$$('#fly .fl-meter span'),imgs=new Array(N),ok=new Set(),ld=new Map();
 const vid=$('#flVid'),fog=$('#fly .fl-fog'),hsc=$('#fly .fl-hsc'),scrim=$('#fly .fl-scrim'),shade=$('#fly .fl-shade'),tag=$('#flTag'),poster=$('#fly .fl-poster'),top=$('.top');
-let shown=-1,raf=0,intro=8,auto=0;
+let shown=-1,raf=0,intro=8,auto=0,snapT=0;
 const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>x*x*(3-2*x);
 const url=i=>'fr/frame-'+String(i+1).padStart(3,'0')+'.webp';
 const vsrc=()=>'fl/city'+(innerWidth>=1000?'-4k':'-720')+'.mp4';
-function load(i){i=Math.max(0,Math.min(N-1,i));if(ok.has(i))return Promise.resolve();if(ld.has(i))return ld.get(i);const p=new Promise((res,rej)=>{const im=new Image();im.onload=()=>{imgs[i]=im;ok.add(i);ld.delete(i);res()};im.onerror=()=>{ld.delete(i);rej()};im.src=url(i)});ld.set(i,p);return p}
+function load(i){i=Math.max(0,Math.min(N-1,i));if(ok.has(i))return Promise.resolve();if(ld.has(i))return ld.get(i);const p=new Promise((res,rej)=>{const im=new Image();im.onload=()=>{(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{imgs[i]=im;ok.add(i);ld.delete(i);res()})};im.onerror=()=>{ld.delete(i);rej()};im.src=url(i)});ld.set(i,p);return p}
 let first=0;function near(t){if(ok.has(t))return t;const M=(first&&shown<0)?N:4;for(let d=1;d<M;d++){if(t-d>=0&&ok.has(t-d))return t-d;if(t+d<N&&ok.has(t+d))return t+d}return -1}
 function size(){const d=Math.min(devicePixelRatio||1,1.5),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(w&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h;shown=-1;req()}}
-function draw(i){if(!first)size();const n=near(i);if(n<0||n===shown)return;const im=imgs[n],iw=im.naturalWidth,ih=im.naturalHeight,cw=cv.width,ch=cv.height,sc=Math.max(cw/iw,ch/ih);
+function draw(fi){if(!first)size();const i=Math.floor(fi),n=near(i);if(n<0)return;const n2=Math.min(N-1,n+1),fa=(n===i&&ok.has(n2)&&n2>n)?fi-i:0,key=n+fa;if(Math.abs(key-shown)<.004)return;const im=imgs[n],iw=im.naturalWidth,ih=im.naturalHeight,cw=cv.width,ch=cv.height,sc=Math.max(cw/iw,ch/ih);
  // first screen: the window sits to the right of the words (above them on a phone), then slides to the middle and fills the screen as you push through it
- const k=ez(cl((n-13)/15)),wide=cw/ch>=1.2,s0=wide?sc:Math.min(sc,cw*.9/600),s=s0*Math.pow(sc/s0,k);
+ const k=ez(cl((key-13)/15)),wide=cw/ch>=1.2,s0=wide?sc:Math.min(sc,cw*.9/600),s=s0*Math.pow(sc/s0,k);
  const px=718+(iw/2-718)*k,py=440+(ih/2-440)*k,qx0=wide?cw*.72:cw*.5,qy0=wide?ch/2+35*sc:ch*.34,qx=qx0+(cw/2-qx0)*k,qy=qy0+(ch/2-qy0)*k;
  const x=qx-px*s,y=qy-py*s,w=iw*s,h=ih*s,C='#12151d';
- ctx.fillStyle=C;ctx.fillRect(0,0,cw,ch);ctx.drawImage(im,x,y,w,h);
+ ctx.fillStyle=C;ctx.fillRect(0,0,cw,ch);ctx.drawImage(im,x,y,w,h);if(fa>.01){ctx.globalAlpha=fa;ctx.drawImage(imgs[n2],x,y,w,h);ctx.globalAlpha=1}
  if(x>.5)ctx.drawImage(im,0,0,2,ih,0,y,x+1,h);if(x+w<cw-.5)ctx.drawImage(im,iw-2,0,2,ih,x+w-1,y,cw-x-w+1,h);
  if(y+h<ch-.5){const fh=h*.14,g=ctx.createLinearGradient(0,y+h-fh,0,y+h);g.addColorStop(0,C+'00');g.addColorStop(1,C);ctx.fillStyle=g;ctx.fillRect(0,y+h-fh,cw,fh+2)}
  if(y>.5){const fh=h*.08,g=ctx.createLinearGradient(0,y,0,y+fh);g.addColorStop(0,C);g.addColorStop(1,C+'00');ctx.fillStyle=g;ctx.fillRect(0,y-2,cw,fh+2)}
- shown=n;if(!first){first=1;cv.style.visibility='visible'}}
+ shown=key;if(!first){first=1;cv.style.visibility='visible'}}
 function prog(){const r=A.getBoundingClientRect(),t=Math.max(1,A.offsetHeight-innerHeight);return cl(-r.top/t)}
 function op(p,s,e){const f=Math.min(.05,(e-s)*.3);if(p<s||p>e)return 0;if(s>0&&p<s+f)return(p-s)/f;if(e<1&&p>e-f)return(e-p)/f;return 1}
 function setClip(){vid.src=vsrc();vid.play().catch(()=>{})}
 function head(){if(top)top.classList.toggle('solid',A.getBoundingClientRect().bottom<innerHeight-8)}
 function req(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;head();const r=A.getBoundingClientRect();if(r.bottom<-40){if(!vid.paused)vid.pause();return}
- const p=prog();let f=Math.round(cl(p/END)*(N-1));if(p<.02)f=Math.max(f,Math.round(intro));load(f).then(req).catch(()=>{});draw(f);
+ const p=prog();let f=cl(p/END)*(N-1);if(p<.02)f=Math.max(f,intro);const fl=Math.floor(f);load(fl).then(req).catch(()=>{});if(fl+1<N)load(fl+1).then(req).catch(()=>{});draw(f);clearTimeout(snapT);if(f%1>.01)snapT=setTimeout(()=>draw(Math.round(f)),140);
  // sunrise cloud lifts to bright cloud, then the cloud frames sit as "screen" over the 4K clip so the gaps open onto the place
  const lift=ez(cl((p-.42)/.11)),thru=cl((p-.53)/.03),part=ez(cl((p-.56)/.15));
  const br=1+.55*lift-1.05*part,sat=1-.5*lift;
  cv.style.filter=lift>0?'brightness('+br.toFixed(2)+') saturate('+sat.toFixed(2)+')':'';
  fog.style.opacity=(lift*.3*(1-part)).toFixed(3);
  cv.style.mixBlendMode=thru>=1?'screen':'normal';cv.style.opacity=(1-part).toFixed(3);poster.style.opacity=thru>=1?0:1;
- vid.style.opacity=thru.toFixed(3);vid.style.transform='scale('+(1.3-.3*part).toFixed(3)+')';vid.style.filter=part<1?'blur('+((1-part)*10).toFixed(1)+'px)':'';
+ vid.style.opacity=thru.toFixed(3);vid.style.transform='scale('+(1.3-.3*part).toFixed(3)+')';vid.style.filter=part<.98?'blur('+((1-part)*6).toFixed(1)+'px)':'';
  scrim.style.opacity=(1-cl((p-.47)/.08)).toFixed(3);hsc.style.opacity=(1-cl((p-.09)/.07)).toFixed(3);shade.style.opacity=part.toFixed(3);tag.style.opacity=p>.86?1:0;
  if(p>.3&&!vid.getAttribute('src'))setClip();if(p>.5&&vid.paused&&vid.getAttribute('src'))vid.play().catch(()=>{});if(p<.3&&!vid.paused)vid.pause();
  let act=0;chs.forEach((c,i)=>{const o=op(p,+c.dataset.s,+c.dataset.e);if(o>.45)act=i;c.style.opacity=o.toFixed(3);c.style.visibility=o>.01?'visible':'hidden';c.style.transform='translateY('+((1-o)*18).toFixed(1)+'px)'});
@@ -43,7 +43,7 @@ function stopAuto(){cancelAnimationFrame(auto);document.documentElement.style.sc
 $('#flGo').onclick=()=>flyTo(.94,12000);$('#flAgain').onclick=()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,0);setTimeout(()=>flyTo(.94,12000),400)};
 ['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,stopAuto,{passive:true}));
 // the fly-in plays by itself when the page opens (once the opening frames are in); any scroll, tap, click or key stops it
-(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash||scrollY>40)return;let gone=0;const off=()=>{gone=1};['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,off,{passive:true,once:true}));const all=[];for(let i=0;i<N;i++)all.push(load(i).catch(()=>{}));Promise.race([Promise.all(all.slice(0,40)),new Promise(r=>setTimeout(r,4000))]).then(()=>setTimeout(()=>{if(!gone&&scrollY<40)flyTo(.94,14000)},1200))})();
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash||scrollY>40)return;let gone=0;const off=()=>{gone=1};['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,off,{passive:true,once:true}));const all=[];for(let i=0;i<N;i++)all.push(load(i).catch(()=>{}));Promise.race([Promise.all(all.slice(0,40)),new Promise(r=>setTimeout(r,4000))]).then(()=>setTimeout(()=>{if(!gone&&scrollY<40){if(!vid.getAttribute('src')){vid.preload='auto';vid.src=vsrc();vid.load()}flyTo(.94,14000)}},1200))})();
 addEventListener('scroll',req,{passive:true});addEventListener('resize',()=>{size();req()});
 
 // the trip bar on the flight shows what the real trip builder holds, and every part of it jumps to the builder
