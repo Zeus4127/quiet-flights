@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Money and prices | Travel Hull</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2211%22 fill=%22%23FFD36E%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%227%22 fill=%22none%22 stroke=%22%231D5569%22 stroke-width=%222%22/%3E%3Cpath d=%22M15.5 8.5l-2 5-5 2 2-5z%22 fill=%22%231D5569%22/%3E%3C/svg%3E">
 <meta name="description" content="Today's exchange rate, a checker for the rate you're offered, where to change money, and what transport and food cost.">
 <meta name="theme-color" content="#062F3A">
 <style>
@@ -592,18 +593,25 @@ table.pt td.aud{font-weight:700;color:var(--sea)}
 .verdict.good{background:#DDF5EA;color:#0E6B47}.verdict.ok{background:#FFF3D6;color:#7A5200}.verdict.bad{background:#FDE3DF;color:#9B2C1F}
 </style>
 <link rel="stylesheet" href="l3.css">
+<link rel="stylesheet" href="th80.css">
+<link rel="stylesheet" href="th80m.css">
+<link rel="stylesheet" href="th90.css">
+<script defer src="th80.js"></script>
+<script defer src="th80m.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Travel Hull home"><span class="mark"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span>Travel Hull<small>EVERY TRIP · STEP BY STEP</small></span></a>
-  <nav class="nav" aria-label="Sections"><a href="index.html#plan">Steps</a><a href="trip.html">My plan</a><a href="tools.html">Tools</a><a href="index.html#deals">Deals</a><a href="flights.html">Flights</a><a href="weather.html">Weather</a><a href="money.html" class="on">Money</a><a href="index.html#faq">Questions</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="index.html#plan">Steps</a><a href="trip.html">Day by day</a><a href="tools.html">Tools</a><a href="index.html#deals">Deals</a><a href="flights.html">Flights</a><a href="weather.html">Weather</a><a href="money.html" class="on">Money</a><a href="index.html#faq">Questions</a></nav>
   <a class="btn gold" href="index.html#get">Get the app</a>
 </div></header>
-<section class="pg-h"><div class="wrap">
-  <a class="back" href="index.html#plan">← Back to your trip</a>
+<section class="pg-h"><div class="wrap pgg"><div class="pgt">
+  <nav class="crumb"><a href="./">Home</a><span>/</span><b>Money</b></nav>
   <h1>Your <em>money</em>, sorted.</h1>
   <p>Today's real exchange rate, whether the rate you're offered is fair, where to change money, and what things cost.</p>
   <div class="pick"><label class="field"><span>Place</span><select id="pDest" aria-label="Place"></select></label><div class="chips-row" id="pChips" role="group" aria-label="Popular places"></div></div>
+</div>
+  <figure class="pgf"><img src="m/au-sydney-train.webp" alt="A Sydney Trains Waratah train leaving Central Station" decoding="async"><figcaption>Central Station, Sydney</figcaption></figure>
 </div></section>
 <main class="pg"><div class="wrap">
 <div class="panel" id="mRate"></div>
@@ -615,8 +623,9 @@ table.pt td.aud{font-weight:700;color:var(--sea)}
 <div class="panel" id="mTips"></div>
 </div></main>
 <footer><div class="wrap">
-  <div><a class="logo" href="index.html"><span class="mark"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>Travel Hull</a><p>A free travel app for every kind of trip.</p></div>
-  <nav aria-label="Footer"><a href="index.html#plan">Steps</a><a href="trip.html">My plan</a><a href="tools.html">Tools</a><a href="index.html#deals">Deals</a><a href="weather.html">Weather</a><a href="money.html">Money</a><a href="index.html#faq">Questions</a></nav>
+  <div><a class="logo" href="./"><span class="mark"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>Travel Hull</a><p>A free travel app for every kind of trip. We don't earn from any link yet; if that changes, paid links will be marked.</p></div>
+  <nav aria-label="Footer"><a href="./?p=plan">Your plan</a><a href="./?p=ways">Every way</a><a href="./?p=deals">Deals</a><a href="./?p=help">Help</a><a href="./?p=app">The app</a><a href="./?p=granite">Granite Belt</a><a href="./?p=faq">Questions</a><a href="trip.html">Day by day</a><a href="tools.html">Tools</a><a href="flights.html">Flights</a><a href="weather.html">Weather</a><a href="money.html">Money</a></nav>
+<div class="ftx"><nav aria-label="About and legal"><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a><a href="credits.html">Photo credits</a><a href="../app/">Open the app</a></nav><p><b>How it's free:</b> no account and no ads. We don't earn from any link yet; if that changes, paid links will be marked. <b>Data:</b> official airline statistics, Open-Meteo, OpenStreetMap, Wikidata and an exchange-rate feed. Your trip stays on your phone.</p></div>
 </div></footer>
 <script>window.FAIR={"NZ":[["Flat white",5,6.5],["Meat pie",6,9],["Pint of beer",10,14],["City bus",2.5,4]],"FJ":[["Local meal",10,20],["Coffee",5,8],["Fiji Bitter (bar)",6,10],["Short taxi ride",5,10],["Local bus",1,3]],"JP":[["Ramen or set meal",900,1500],["Coffee",400,650],["Water (convenience store)",100,160],["Beer (izakaya)",500,800],["Taxi flag fall (Tokyo)",500,500],["Train or metro ride",170,330]],"KR":[["Local meal",9000,14000],["Coffee",4500,6500],["Water (shop)",1000,1500],["Beer (bar)",5000,8000],["Taxi flag fall (Seoul)",4800,4800],["Subway ride",1550,2000]],"CN":[["Noodle or rice meal",15,40],["Coffee",20,38],["Water (shop)",2,4],["Beer (restaurant)",10,30],["Taxi flag fall",13,14],["Metro ride",3,7]],"HK":[["Cha chaan teng meal",50,85],["Coffee",35,50],["Water (7-Eleven)",8,12],["Beer (bar)",55,85],["Taxi flag fall",29,29],["MTR ride",5,16]],"MO":[["Local meal",50,85],["Coffee",30,45],["Taxi flag fall",21,21]],"TW":[["Beef noodle soup",150,260],["Coffee",60,150],["Water (shop)",20,30],["Beer (shop)",40,70],["Taxi flag fall (Taipei)",85,85],["MRT ride",20,65]],"TH":[["Street food dish",50,90],["Coffee",50,90],["Water (7-Eleven)",10,15],["Beer (bar)",80,150],["Taxi flag fall (meter)",35,35],["Short tuk-tuk ride (agree first)",100,200],["BTS or MRT ride",17,65]],"VN":[["Bowl of pho",40000,70000],["Vietnamese coffee",25000,50000],["Water (shop)",8000,15000],["Beer (bottle)",20000,40000],["Short Grab bike ride",15000,40000],["Taxi flag fall",12000,20000]],"ID":[["Warung meal (nasi goreng)",20000,45000],["Café coffee",25000,45000],["Water 1.5 L (shop)",6000,10000],["Large Bintang",35000,60000],["Short Gojek/Grab bike ride",10000,25000]],"MY":[["Hawker meal",6,14],["Coffee",8,15],["Water (shop)",2,3],["Beer (bar)",15,28],["Short Grab ride",8,15],["LRT ride",1.5,5]],"SG":[["Hawker meal",4,8],["Kopi (hawker)",1.5,2.5],["Water (shop)",1.5,2.5],["Beer (bar)",12,18],["Taxi flag fall",4.4,4.8],["MRT ride",1.1,2.5]],"PH":[["Local meal",100,220],["Coffee",110,180],["Water (shop)",25,40],["San Miguel beer",60,120],["Taxi flag fall",45,45],["Jeepney ride",13,15]],"IN":[["Thali meal",100,300],["Chai",10,30],["Bottled water 1 L (never above the printed MRP)",20,20],["Beer (bar)",150,350],["Short auto-rickshaw ride",50,150],["Metro ride",10,60]],"KH":[["Local meal",2,5],["Coffee",1.5,3],["Draft beer",0.75,2.5],["Short tuk-tuk ride (PassApp/Grab)",1.5,3]],"AE":[["Shawarma",10,20],["Coffee",15,25],["Water (shop)",1,3],["Beer (licensed bar)",40,65],["Taxi flag fall",12,12],["Metro ride",3,8]],"QA":[["Local meal",20,40],["Coffee",15,25],["Water (shop)",1,3],["Metro ride",2,6]],"TR":[["Simit (bread ring)",20,35],["Döner",200,400],["Tea",20,40],["Water (shop)",15,25],["Beer (bar)",150,260]],"GR":[["Gyros pita",3.5,5],["Freddo espresso",2.5,4],["Water 0.5 L (kiosk)",0.5,0.6],["Beer (taverna)",4,6],["Athens metro ticket",1.2,2]],"IT":[["Pizza margherita",6,10],["Espresso at the bar",1.2,1.6],["Water (shop)",0.5,1.5],["Beer (bar)",5,7],["Metro or bus ticket",1.5,2.2]],"FR":[["Croissant",1.2,1.7],["Espresso at the bar",2,3],["Jambon-beurre sandwich",5,7],["Beer (demi)",5,8],["Metro ticket (Paris)",2.5,2.5]],"ES":[["Menú del día (lunch)",12,17],["Café con leche",1.5,2.5],["Caña (small beer)",2,4],["Water (shop)",0.5,1],["Metro ticket",1.5,2.6]],"PT":[["Pastel de nata",1.2,1.6],["Bica (espresso)",0.8,1.3],["Prato do dia (lunch)",9,14],["Beer (imperial)",1.5,3],["Lisbon metro ticket",1.85,2]],"DE":[["Döner",6,9],["Coffee",3,4.5],["Beer 0.5 L (bar)",4,6],["Water (supermarket, plus deposit)",0.5,1],["Public transport ticket",3,4]],"NL":[["Fries",4,6],["Coffee",3,4.5],["Beer (bar)",4,6.5],["Tram or metro ride",3,5]],"AT":[["Wiener schnitzel",15,23],["Coffee",3.5,5],["Beer (bar)",4.5,6],["Vienna transport ticket",2.4,3]],"CH":[["Lunch menu",20,30],["Coffee",4.5,6.5],["Beer (bar)",7,10],["Tram or bus ticket",2.8,4.6]],"GB":[["Meal deal (supermarket)",4,5.5],["Coffee",3,4.2],["Pint of beer",5.5,8],["Tube or bus fare (contactless)",1.75,3.9]],"IE":[["Pint of beer",6,8],["Coffee",3.5,4.5],["Dublin bus fare",2,2.6]],"US":[["Coffee",4,6.5],["Burger meal (plus tip)",12,20],["Beer at a bar (plus tip)",7,11],["Water (shop)",2,3],["Subway or bus fare",2.5,2.9]],"CA":[["Coffee",3,5],["Pub meal",18,28],["Beer (bar)",7,10],["Transit fare",3,3.5]],"MX":[["Street taco (each)",15,30],["Coffee",40,70],["Water (shop)",15,25],["Beer (bar)",40,80],["Mexico City metro",5,5],["Short Uber ride",60,130]],"BR":[["Prato feito (lunch plate)",20,38],["Coffee",6,10],["Water (shop)",3,5],["Beer (bar)",8,16],["Metro ride",5,6],["Short Uber ride",15,30]],"CL":[["Completo (hot dog)",2000,3500],["Coffee",2500,3800],["Beer (bar)",3000,5500],["Santiago metro",800,900],["Short Uber ride",4000,7500]],"PE":[["Menú (set lunch)",12,22],["Coffee",8,12],["Water (shop)",2,3],["Beer (bar)",10,16],["Short taxi (agree first or use an app)",8,15]],"ZA":[["Restaurant meal",100,190],["Coffee",30,42],["Beer (bar)",35,55],["Water (shop)",10,16],["Short Uber ride",50,100]],"EG":[["Koshari",50,110],["Tea",10,25],["Water (shop)",10,15],["Short Uber ride",50,110]],"AR":[],"VU":[["Local meal",800,1500],["Coffee",350,600],["Water (shop)",150,300],["Beer (bar)",500,800],["Short taxi (agree first)",500,1000]],"CK":[["Café meal",18,30],["Coffee",5,6.5],["Water (shop)",3,5],["Beer (bar)",8,12]],"NC":[["Snack meal",1500,2500],["Coffee",300,550],["Water (shop)",150,300],["Beer (bar)",700,1100]],"LK":[["Rice and curry (local)",500,1200],["Tea",100,250],["Water 1.5 L (shop)",130,200],["Beer (bar)",800,1500],["Short tuk-tuk ride (app)",300,700]],"MV":[["Local-island meal",8,15],["Coffee",3,6],["Water (shop)",1,2],["Resort cocktail",15,25]],"NP":[["Dal bhat",300,700],["Tea",50,150],["Water 1 L (shop)",30,60],["Beer (bar)",500,900],["Short taxi (agree first)",300,700]]};</script>
 <script>
@@ -654,7 +663,7 @@ function localDeals(d) {
 }
 function dest(id){for(var i=0;i<DEST.length;i++)if(DEST[i][0]===id)return DEST[i];return DEST[0];}
 function cityOf(d){return d[1].replace(/ \(.*/,"");}
-var S={dest:"tokyo",leave:"",nights:7};
+var S={dest:"sydney",leave:"",nights:7};
 try{var s0=JSON.parse(localStorage.getItem("rr_ways")||"{}")||{};if(typeof s0.dest==="string")S.dest=dest(s0.dest)[0];if(/^\d{4}-\d{2}-\d{2}$/.test(s0.leave||""))S.leave=s0.leave;if(s0.nights>=0&&s0.nights<=30)S.nights=Math.floor(s0.nights);}catch(e){}
 function applyMood(){document.documentElement.setAttribute("data-mood",(window.MOOD||{})[S.dest]||"default");}applyMood();
 function saveDest(){try{var o=JSON.parse(localStorage.getItem("rr_ways")||"{}")||{};o.dest=S.dest;localStorage.setItem("rr_ways",JSON.stringify(o));}catch(e){}}
@@ -665,7 +674,7 @@ function drawPicker(){
   var d=dest(S.dest),o='<optgroup label="Overseas">',au='<optgroup label="Australia">';
   DEST.slice().sort(function(a,b){return a[1].localeCompare(b[1]);}).forEach(function(x){var h='<option value="'+x[0]+'"'+(x[0]===d[0]?" selected":"")+">"+E(x[1])+"</option>";if(x[7])au+=h;else o+=h;});
   $("pDest").innerHTML=o+"</optgroup>"+au+"</optgroup>";
-  $("pChips").innerHTML=["tokyo","bali","auckland","singapore","bangkok","nadi","goldcoast","sydney"].map(function(id){var x=dest(id);return '<button type="button" class="wchip" data-dest="'+id+'" aria-pressed="'+(id===d[0])+'">'+E(cityOf(x))+"</button>";}).join("");
+  $("pChips").innerHTML=["sydney","tokyo","bali","auckland","singapore","bangkok","nadi","goldcoast"].map(function(id){var x=dest(id);return '<button type="button" class="wchip" data-dest="'+id+'" aria-pressed="'+(id===d[0])+'">'+E(cityOf(x))+"</button>";}).join("");
 }
 function setDest(id){S.dest=dest(id)[0];saveDest();applyMood();drawPicker();render();}
 $("pDest").addEventListener("change",function(){setDest(this.value);});
@@ -730,9 +739,13 @@ function render(){
   if(home){
     $("mRate").innerHTML="<h2>"+E(city)+" uses Australian dollars</h2><p class=\"sub\">No money to change and no card fees for paying in another currency. Your everyday card works as it does at home.</p><a class=\"lbtn\" href=\"index.html#deals\">See deals for "+E(city)+"</a><a class=\"lbtn alt\" href=\"weather.html\">Weather in "+E(city)+"</a>";
     ["mHist","mFair","mWays","mPlaces","mMove","mFood","mBudget"].forEach(function(i){$(i).style.display="none";});
-    $("mTips").innerHTML="<h2>Good to know</h2><p class=\"sub\">The price guide covers 45 countries overseas. Pick an overseas place above to see exchange rates, where to change money and what things cost.</p>";
+    $("mMove").style.display="";$("mMove").innerHTML="<h2>Check before you pay</h2><p class=\"sub\">Prices change, so these are the official places to check them on the day.</p><ul class=\"autips\"><li><b>Bus, train and ferry fares.</b> Each state sets its own fares and daily caps: <a href=\"https://transportnsw.info\" target=\"_blank\" rel=\"noopener\">NSW</a>, <a href=\"https://translink.com.au\" target=\"_blank\" rel=\"noopener\">Queensland</a>, <a href=\"https://www.ptv.vic.gov.au\" target=\"_blank\" rel=\"noopener\">Victoria</a>.</li><li><b>Fuel.</b> Prices can differ a lot between servos in one suburb. <a href=\"https://www.fuelcheck.nsw.gov.au\" target=\"_blank\" rel=\"noopener\">FuelCheck</a> shows live prices in NSW.</li><li><b>Refunds and surcharges.</b> Your rights when something goes wrong, and what a shop may charge for paying by card: <a href=\"https://www.accc.gov.au/consumers\" target=\"_blank\" rel=\"noopener\">the consumer watchdog (ACCC)</a>.</li><li><b>Deals near you.</b> Discounts and free things in "+E(city)+", ranked by what you save: <a href=\"index.html?p=deals\">Deals</a>.</li></ul>";
+    var lead=document.querySelector("section.pg-h .pgt>p");if(lead)lead.textContent="No money to change for "+city+". How paying works in Australia, and exchange rates and prices for 45 countries.";
+    $("mHist").style.display="";$("mHist").innerHTML="<h2>Going overseas next?</h2><p class=\"sub\">Pick a place to see today's exchange rate, check if an offer is fair, and what a coffee, a meal or a taxi costs there.</p><div class=\"ovs\">"+["tokyo","bali","auckland","singapore","bangkok","nadi"].map(function(id){var x=dest(id);return '<button type="button" class="lbtn alt" data-dest="'+id+'">'+E(cityOf(x)===x[2]?x[2]:cityOf(x)+", "+x[2])+"</button>";}).join("")+"</div>";
+    $("mTips").innerHTML="<h2>Money in Australia: good to know</h2><ul class=\"autips\"><li><b>Prices include tax.</b> The 10% GST is already in shelf and menu prices.</li><li><b>Tipping is optional.</b> It isn't expected; people round up or leave about 10% for great service.</li><li><b>Card surcharges.</b> Shops may add a small card fee (often 1 to 2%), and many caf\u00e9s add 10 to 15% on Sundays and public holidays. It must be shown before you pay.</li><li><b>Tap to pay works almost everywhere.</b> In Sydney and South East Queensland you can tap a bank card or phone on trains, buses and ferries.</li></ul>";
     return;
   }
+  var lead0=document.querySelector("section.pg-h .pgt>p");if(lead0)lead0.textContent="Today's real exchange rate, whether the rate you're offered is fair, where to change money, and what things cost.";
   $("mRate").innerHTML="<h2>Australian dollars to "+E(d[6])+"</h2>"+(r?'<p class="sub">The real mid-market rate, with no fee added. This is the number to compare every offer against.</p><div class="big">A$1 = '+money(r,d[6],r<10?3:r<1000?2:0)+'</div>'+
       '<div class="conv" style="margin-top:18px"><label><span>Australian dollars</span><input id="cA" inputmode="decimal" value="'+amt+'" aria-label="Australian dollars"></label><div class="eq">=</div><label><span>'+E(d[6])+" ("+E(d[2])+')</span><input id="cL" inputmode="decimal" aria-label="'+E(d[6])+'"></label></div>'+
       '<div class="src">Rate updated '+E(RTIME)+'. Source: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>. You will never get exactly this rate; a good deal is within 1 to 2% of it.</div>':
@@ -789,7 +802,7 @@ function budget(){
 }
 document.addEventListener("click",function(e){var b=e.target.closest("[data-per]");if(!b)return;var k=b.getAttribute("data-per");per[k]=Math.max(0,Math.min(12,per[k]+(+b.getAttribute("data-by"))));budget();});
 if(!RATES)getJSON("https://open.er-api.com/v6/latest/AUD").then(function(j){if(j.result!=="success")throw 0;RATES=j.rates;RTIME=(j.time_last_update_utc||"").slice(5,16);try{localStorage.setItem("th_rates",JSON.stringify({rates:RATES,time:RTIME,at:Date.now()}));}catch(e){}render();},
-  function(){var el=$("mRate");if(el&&!RATES)el.innerHTML="<h2>Exchange rate</h2><div class=\"gone\">Today's rate isn't loading. The price lists below still show local prices.</div>";});
+  function(){var el=$("mRate");if(el&&!RATES&&dest(S.dest)[6]!=="AUD")el.innerHTML="<h2>Exchange rate</h2><div class=\"gone\">Today's rate isn't loading. The price lists below still show local prices.</div>";});
 drawPicker();render();
 </script>
 <script src="l3.js"></script>

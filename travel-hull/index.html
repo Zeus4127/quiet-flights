@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Travel Hull: every trip, step by step</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%2211%22 fill=%22%23FFD36E%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%227%22 fill=%22none%22 stroke=%22%231D5569%22 stroke-width=%222%22/%3E%3Cpath d=%22M15.5 8.5l-2 5-5 2 2-5z%22 fill=%22%231D5569%22/%3E%3C/svg%3E">
 <meta name="description" content="A free travel app that turns any trip into 6 clear steps, with a date on each one and offline tools for every step. Plane, road, rail, sea or trail.">
 <meta name="theme-color" content="#062F3A">
 <style>
@@ -528,11 +529,18 @@ html,body{overflow-x:clip}
 .runbtn{max-width:100%;white-space:normal;text-align:left;box-sizing:border-box}
 </style>
 <link rel="stylesheet" href="l3.css">
+<link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="th80.css">
+<link rel="stylesheet" href="th80m.css">
+<link rel="stylesheet" href="gb.css">
+<link rel="stylesheet" href="th90.css">
+<script defer src="th80.js"></script>
+<script defer src="th80m.js"></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="#top" aria-label="Travel Hull home"><span class="mark"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><span>Travel Hull<small>EVERY TRIP · STEP BY STEP</small></span></a>
-  <nav class="nav" aria-label="Sections"><a class="on" href="#plan">Steps</a><a href="trip.html">My plan</a><a href="tools.html">Tools</a><a href="#deals">Deals</a><a href="flights.html">Flights</a><a href="weather.html">Weather</a><a href="money.html">Money</a></nav>
+  <nav class="nav" aria-label="Sections"><a class="on" href="#plan">Steps</a><a href="trip.html">Day by day</a><a href="tools.html">Tools</a><a href="#deals">Deals</a><a href="flights.html">Flights</a><a href="weather.html">Weather</a><a href="money.html">Money</a></nav>
   <a class="btn gold" href="#get">Get the app</a>
 </div></header>
 <section id="fly" aria-label="Fly in at sunrise"><div class="fl-vp">
@@ -540,17 +548,17 @@ html,body{overflow-x:clip}
 <img class="fl-poster" src="fr/frame-009.webp" alt="Sunrise over the clouds through a plane window">
 <canvas aria-hidden="true"></canvas><div class="fl-fog"></div><div class="fl-scrim"></div><div class="fl-hsc"></div><div class="fl-shade"></div>
 <div class="fl-load">Getting the view ready</div>
-<div class="fl-ch fl-hero" data-s="0" data-e="0.15"><h1>Every trip,<br><em>step by step.</em></h1>
+<div class="fl-ch fl-hero" data-s="-1" data-e="0.15"><h1>Every trip,<br><em>step by step.</em></h1>
 <p class="fl-lead">Tell us where and when. We line up what to do now, the deals, the weather and your money. Free, and it works offline.</p>
 <div class="fl-bar" role="group" aria-label="Your trip"><button type="button" class="f" data-jump="fWay"><small>Travelling by</small><b data-show="fWay">Plane</b></button><button type="button" class="f" data-jump="fDest"><small>Going to</small><b data-show="fDest">Pick a place</b></button><button type="button" class="f" data-jump="fLeave"><small>Leaving</small><b data-show="fLeave">Add a date</b></button><button type="button" class="f" data-jump="fNights"><small>Nights</small><b data-show="fNights">7</b></button><button type="button" class="go" data-jump="">Plan my trip</button></div>
-<div class="fl-row"><button type="button" class="fl-btn" id="flGo">Fly me there ↘</button><a class="fl-pill" href="#top" data-jump="">Skip to my plan ↓</a></div></div>
-<div class="fl-ch fl-left fl-day" data-s="0.19" data-e="0.31"><p class="fl-eb"><i>1</i>Before you go</p><h2>Sorted before you leave.</h2><p class="fl-body">Passport, visa, bookings and bags. Ticked off in the right order.</p></div>
-<div class="fl-ch fl-mid fl-day" data-s="0.3" data-e="0.5"><p class="fl-eb"><i>2</i>Plan the way &nbsp;<i>3</i>On the way</p><h2>We line up the way there.</h2><p class="fl-body">Flights, ferries, roads and transfers, with today's deals next to each one.</p></div>
-<div class="fl-ch fl-end" data-s="0.68" data-e="0.84"><p class="fl-eb"><i>4</i>At each stop</p><h2>Sydney,<br><em>in view.</em></h2><p class="fl-body">Weather, money and what to do, ready for when you land.</p></div>
-<div class="fl-ch fl-end" data-s="0.83" data-e="1.01"><p class="fl-eb"><i>5</i>While you're there &nbsp;<i>6</i>If something goes wrong</p><h2>You're there.<br><em>We've still got you.</em></h2><p class="fl-body">Your plan, reminders and help numbers, even with no signal.</p>
-<div class="fl-bar" role="group" aria-label="Your trip"><button type="button" class="f" data-jump="fWay"><small>Travelling by</small><b data-show="fWay">Plane</b></button><button type="button" class="f" data-jump="fDest"><small>Going to</small><b data-show="fDest">Pick a place</b></button><button type="button" class="f" data-jump="fLeave"><small>Leaving</small><b data-show="fLeave">Add a date</b></button><button type="button" class="f" data-jump="fNights"><small>Nights</small><b data-show="fNights">7</b></button><button type="button" class="go" data-jump="">Plan my trip</button></div>
+<div class="fl-row"><button type="button" class="fl-pill" id="flGo">Watch the flight ↘</button><p class="fl-trust">Free, no ads, no account. Figures from official airline statistics (BITRE), the ACCC and the Bureau of Meteorology.</p></div></div>
+<div class="fl-ch fl-left fl-day" data-s="0.15" data-e="0.32"><p class="fl-eb"><i>Step 1</i>Before you go</p><h2>Sorted before you leave.</h2><p class="fl-body">Passport, visa, bookings and bags. Ticked off in the right order.</p></div>
+<div class="fl-ch fl-mid fl-day" data-s="0.32" data-e="0.55"><p class="fl-eb"><i>Steps 2–3</i>Book smart, then the airport</p><h2>We line up the way there.</h2><p class="fl-body">Flights, ferries, roads and transfers, with today's deals next to each one.</p></div>
+<div class="fl-ch fl-end" data-s="0.55" data-e="0.84"><p class="fl-eb"><i>Step 4</i>When you land</p><h2>Sydney,<br><em>in view.</em></h2><p class="fl-body">Weather, money and what to do, ready for when you land.</p></div>
+<div class="fl-ch fl-end" data-s="0.84" data-e="9"><p class="fl-eb"><i>Steps 5–6</i>While there, and if it goes wrong</p><h2>You're there.<br><em>We've still got you.</em></h2><p class="fl-body">Your plan, reminders and help numbers, even with no signal.</p>
+
 <div class="fl-row"><a class="fl-pill on" href="#top" data-jump="">Start my plan ↓</a><button type="button" class="fl-pill" id="flAgain">Watch the flight again</button></div></div>
-<div class="fl-tag" id="flTag">Real 4K video · Sydney, NSW</div>
+<div class="fl-tag" id="flTag">Below you: Sydney, NSW</div>
 <div class="fl-meter" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 </div></section>
 <div class="util"><div class="wrap"><span><i class="dot"></i><b>Free</b> · works with no signal · no account</span><nav aria-label="Quick links"><a href="#faq">Questions</a><a href="#deals">Deals</a><a href="#get">Get the app</a></nav></div></div>
@@ -569,7 +577,7 @@ html,body{overflow-x:clip}
       <label class="field"><span>Nights</span><select id="fNights" aria-label="Nights away"></select></label>
       <label class="field kind" hidden><span>Who's going</span><select id="fStyle" aria-label="Who's going"></select></label>
       <label class="field kind" hidden><span>What you'll do</span><select id="fAct" aria-label="What you'll do"></select></label>
-      <button class="btn gold" type="submit">Build my plan <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <button class="btn gold" type="submit">Update my plan <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </form>
     <div class="hero-foot"><span id="clipCap"></span><button type="button" class="pause" id="pause" aria-pressed="false">Pause video</button></div>
   </div>
@@ -586,9 +594,11 @@ html,body{overflow-x:clip}
   <div class="stat"><b><i id="nWays">0</i><u>ways</u></b><span>to travel</span></div>
   <div class="stat"><b><i id="nReady">0</i><u>tools</u></b><span>ready offline</span></div>
   <div class="stat"><b>18<u>languages</u></b><span>for phrases</span></div>
-  <div class="stat"><b>45<u>countries</u></b><span>with fair prices</span></div>
-  <div class="stat"><b>$0<u>to use</u></b><span>no account needed</span></div>
+  <div class="stat"><b>45<u>countries</u></b><span>with price guides</span></div>
+  <div class="stat"><b>A$0<u>to use</u></b><span>no account needed</span></div>
 </div></div>
+<main id="L3" class="thv2"></main><div id="L1" hidden></div><div id="L2" hidden></div><div id="hd" hidden></div>
+<div id="oldBelow" hidden style="display:none">
 <section class="sec foryou" id="foryou"><div class="wrap">
   <div class="sec-h"><div class="kick">Made for this trip</div><h2 id="fyTitle">Your trip, <em>sorted.</em></h2><p id="fySub"></p></div>
   <div class="nowcard" id="nowCard"></div>
@@ -613,13 +623,13 @@ html,body{overflow-x:clip}
   </div>
   <p class="swipe">Swipe for the next step &rarr;</p>
   <div class="steps" id="steps" tabindex="0" aria-label="Your 6 steps. Swipe sideways for the next one."></div>
-  <div class="legend"><span><i class="l-ready"></i>Ready in the app now</span><span><i class="l-soon"></i>Coming next</span><span><i class="l-deal"></i>Deal link (paid link)</span></div>
+  <div class="legend"><span><i class="l-ready"></i>Ready in the app now</span><span><i class="l-soon"></i>Coming next</span><span><i class="l-deal"></i>Deal link</span></div>
   <div class="tl" id="timeline"></div>
 </div></section>
 <section class="sec wsec" id="ways"><div class="wrap">
   <div class="sec-h"><div class="kick">Every way to travel</div><h2>Not just flights. <em>Every way you travel.</em></h2><p>Each way gets its own steps, in its own words. Star the ways you travel and they show first, on the site and in the app.</p></div>
   <div class="wtools">
-    <label class="search"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="waySearch" placeholder="Search: boat, bike, walk, caravan…" aria-label="Search ways to travel"></label>
+    <label class="search"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="waySearch" placeholder="Search: boat, bike, caravan" aria-label="Search ways to travel"></label>
     <span class="wcount" id="wayCount"></span>
   </div>
   <div class="pgrid" id="wayList"></div>
@@ -663,7 +673,7 @@ html,body{overflow-x:clip}
   <div id="faqList">
     <details class="q"><summary>How does it work with no signal?</summary><p>Country facts, phrases, checklists and rates ship inside the app. When you have signal it refreshes small data files, and every screen shows when it was last updated.</p></details>
     <details class="q"><summary>How are the step dates worked out?</summary><p>From the day you leave: start the paperwork 8 weeks before, book the extras from 6 weeks before, then travel day, day 1 and the nights you're away. "You are here" marks the step for today.</p></details>
-    <details class="q"><summary>Is it really free?</summary><p>Yes. There's no subscription and no ads. Some deal links pay us a commission when you book, and they're always marked as paid links.</p></details>
+    <details class="q"><summary>Is it really free?</summary><p>Yes. There's no subscription and no ads. We don't earn from any link yet. If that changes, paid links will be marked.</p></details>
     <details class="q"><summary>Do I need an account?</summary><p>No. Your trip, favourites, notes and documents stay on your phone. Nothing is uploaded.</p></details>
     <details class="q"><summary>Where does the data come from?</summary><p>Official airline statistics, NASA weather data, OpenStreetMap, public holiday calendars and exchange-rate feeds. Free sources that allow this use. No scraping.</p></details>
     <details class="q"><summary>What does "coming next" mean?</summary><p>Tools with a dashed outline are planned but not built yet. We never show them as ready.</p></details>
@@ -675,8 +685,9 @@ html,body{overflow-x:clip}
   <small>Android: download, then tap the file to install. iPhone: open it in Safari, tap Share, then "Add to Home Screen".</small>
   <div class="getbtns"><a class="btn gold" href="../QuietFlights.apk?v=1.43">Download for Android</a><a class="btn ghost" href="../app/">Open it in your browser</a></div>
 </div></section>
+</div>
 <footer><div class="wrap">
-  <div><a class="logo" href="#top"><span class="mark"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>Travel Hull</a><p>A free travel app for every kind of trip. Paid deal links are always labelled.</p></div>
+  <div><a class="logo" href="#top"><span class="mark"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span>Travel Hull</a><p>A free travel app for every kind of trip. We don't earn from any link yet; if that changes, paid links will be marked.</p></div>
   <nav aria-label="Footer"><a href="#plan">Your plan</a><a href="#ways">Every way</a><a href="tools.html">Tools</a><a href="#deals">Deals</a><a href="flights.html">Flights</a><a href="weather.html">Weather</a><a href="money.html">Money</a><a href="#faq">Questions</a></nav>
 </div></footer>
 <div class="mbar"><div><b>Travel Hull</b><small>Free · works offline</small></div><a class="btn gold" href="#get">Get the app</a></div>
@@ -804,7 +815,7 @@ html,body{overflow-x:clip}
     { id: "road", name: "Road trip", base: "road", group: "Road", rank: 2, blurb: "Fuel and chargers nearby, rest stops and hidden gems." },
     { id: "caravan", name: "Caravan", base: "caravan", group: "Road", rank: 3, blurb: "Free camps, rest areas, weather ahead and breakdown help." },
     { id: "cruise", name: "Cruise", base: "cruise", group: "Water", rank: 4, blurb: "Port days, what's near each port and help if you miss the ship." },
-    { id: "train", name: "Train", base: "train", group: "Rail", rank: 5, blurb: "Stations in the local script, transport cards and luggage tips." },
+    { id: "train", name: "Train", base: "train", group: "Rail", rank: 5, blurb: "Station guides, transport cards and luggage tips." },
     { id: "coach", name: "Coach and bus", base: "train", group: "Road", rank: 6, blurb: "Bus stations, passes and luggage rules for long rides.",
       swap: [["At the station", "At the bus station"], ["Missed trains", "Missed buses"], ["Rail pass guide", "Bus pass guide"]] },
     { id: "ferry", name: "Ferry", base: "train", group: "Water", rank: 7, blurb: "Terminals, tickets and getting from the wharf to town.",
@@ -903,7 +914,7 @@ html,body{overflow-x:clip}
         ? '<button type="button" class="qfj-chip" data-tool="' + esc(t.id) + '">' + esc(t.label) + "</button>"
         : '<span class="qfj-chip">' + esc(t.label) + "</span>";
     }
-    return '<span class="qfj-chip ' + t.state + '">' + esc(t.label) + (t.state === "deal" ? " <small>paid link</small>" : "") + "</span>";
+    return '<span class="qfj-chip ' + t.state + '">' + esc(t.label) + (t.state === "deal" ? " <small>deal</small>" : "") + "</span>";
   }
   function pickerView(cur, favs, all) {
     var f = favs || [];
@@ -961,7 +972,7 @@ html,body{overflow-x:clip}
     var next = nx ? '<div class="card qfj-next"><div class="t">Do next: ' + esc(nx.title) + '</div><p class="muted">' + esc(nx.blurb) + '</p><div class="qfj-chips">' +
       nx.tools.map(function (t) { return chip(t, open); }).join("") + "</div></div>" : "";
     return top + pickerView(type, favs, all) + tiles + next + '<div class="card"><div class="t">Your ' + esc(tripName(j.name)) + ", in 6 steps</div>" +
-      stepsView(type, done, { open: open, tick: true }) + '<p class="muted qfj-key">Dashed = coming next. "Paid link" = a deal link that may earn us a commission.</p></div>';
+      stepsView(type, done, { open: open, tick: true }) + '<p class="muted qfj-key">Dashed = coming next. "Deal" = a link to a seller; we don\'t earn from it.</p></div>';
   }
   var DAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   function stepWhen(leave, nights, now) {
@@ -1156,7 +1167,7 @@ html,body{overflow-x:clip}
     if (free.length) html += '<div class="muted" style="margin:8px 0 4px">Free near you:</div>' + free.slice(0, 5).map(function (p) {
       return '<div class="qfn-mini"><b>' + esc(p.name || p.what) + '</b> <span class="muted">' + esc(p.what) + " · " + esc(distText(p.km)) + "</span></div>"; }).join("");
     html += links.length ? '<div class="qfn-acts" style="margin-top:10px">' + links.map(function (l) {
-      return '<a class="chip" href="' + esc(l[1]) + '" target="_blank" rel="sponsored noopener">' + esc(l[0]) + ' <small>paid link</small></a>'; }).join("") + "</div>" :
+      return '<a class="chip" href="' + esc(l[1]) + '" target="_blank" rel="sponsored noopener">' + esc(l[0]) + '</a>'; }).join("") + "</div>" :
       '<div class="muted" style="margin-top:10px;font-size:13px">Deal links for tours, stays and car hire here switch on once our partner account is set up.</div>';
     html += '<details class="qfn-tips"><summary>Ways to pay less</summary>' + TIPS.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + "</details></div>";
     return html;
@@ -1501,7 +1512,7 @@ function ico(id){return P+(ICON[id]||ICON.mixed)+Z;}
 var CLIPS={plane:["m:plane2","m:plane","m:islands"],road:["k:road-2","m:road"],caravan:["k:caravan-1","m:caravan"],campervan:["m:caravan","k:caravan-1"],cruise:["k:cruise-1","m:cruise"],river:["m:boats"],ferry:["k:ferry-1","k:ferry-2","m:ferry"],train:["k:train-1","m:train"],sleeper:["m:train"],coach:["k:coach-2","m:city"],motorbike:["k:road-2","m:road"],outback:["m:outback","m:road"],hiking:["m:mountains","m:waterfall"],cycling:["m:bike"],camping:["m:lake","m:rainforest"],backpacking:["m:islands","m:beach"],mixed:["k:ferry-2","m:mixed"]};
 var CARD={plane:"m:beach",road:"k:road-1",caravan:"k:caravan-1",campervan:"m:caravan",cruise:"k:cruise-1",river:"m:boats",ferry:"k:ferry-1",train:"k:train-1",sleeper:"m:train",coach:"k:coach-1",motorbike:"k:road-2",outback:"m:road",hiking:"m:mountains",cycling:"m:bike",camping:"m:lake",backpacking:"m:islands",mixed:"k:ferry-2"};
 var KC=window.KCLIPS||[];
-var INSIDE=[["section-mytrip","My trip","Where you're up to, what to do next and the tools for this step."],["section-tools","Tools","Money, phrases, packing, time zones and help. All offline."],["section-explore","Explore","Hidden gems, free things, fair prices and local tips."],["section-deals","Deals","Flights, stays, eSIMs and tours. Always marked as paid links."],["section-flights","Flights","Quiet months on 2,900 routes, from official airline data."]];
+var INSIDE=[["section-mytrip","My trip","Where you're up to, what to do next and the tools for this step."],["section-tools","Tools","Money, phrases, packing, time zones and help. All offline."],["section-explore","Explore","Hidden gems, free things, fair prices and local tips."],["section-deals","Deals","Flights, stays, eSIMs and tours, ranked by what you save."],["section-flights","Flights","Quiet months on 2,900 routes, from official airline data."]];
 var FILTERS=[["all","All tools"],["ready","Ready now"],["soon","Coming next"],["deal","Deals"]];
 var KEYS={plane:"fly flight air airport",road:"car drive self-drive",caravan:"van tow trailer",campervan:"van motorhome rv",cruise:"ship boat sea ocean",river:"boat ship",ferry:"boat ship water island",train:"rail",sleeper:"rail overnight night",coach:"bus",motorbike:"motorcycle bike ride",outback:"4x4 desert remote off-road",hiking:"walk trek bushwalk trail",cycling:"bike bicycle ride",camping:"tent camp",backpacking:"budget hostel gap year",mixed:"multi combination"};
 var WAYS=QFJ.ways(),MEDIA="",PH={},show="all",paused=false,clipN=0,allWays=false;
@@ -1530,8 +1541,8 @@ function hasClip(key,sq){var p=key.split(":");if(p[0]==="k")return KC.indexOf(p[
 function clipFiles(key,sq){var p=key.split(":");return p[0]==="k"?{src:"media/hero-k-"+p[1]+".mp4",poster:"media/hero-k-"+p[1]+".jpg"}:{src:"media/trip-"+p[1]+sq+".mp4",poster:"media/trip-"+p[1]+sq+"-poster.jpg"};}
 function cardPhoto(id){var c=CARD[id];if(!c||!hasClip(c,""))return "";var p=c.split(":");return '<img src="media/card-'+p[0]+"-"+p[1]+'.webp" alt="" loading="lazy" decoding="async" onerror="this.remove()">';}
 var LIKES=[["cafe","Cafés",/cafe|coffee|bakery/],["restaurant","Restaurants",/restaurant/],["bar","Pubs and bars",/pub|bar|biergarten/],["veg","Vegan and vegetarian",/vegan|vegetarian/],
-  ["museum","Museums and galleries",/museum|gallery|arts/],["park","Parks and gardens",/park|garden/],["beach","Beaches",/beach/],["view","Lookouts",/viewpoint|lookout/],
-  ["market","Markets",/market|marketplace/],["kids","Kids' fun",/zoo|aquarium|theme|water_park|playground|miniature_golf|trampoline|arcade/],["history","History",/castle|ruins|monument|temple|shrine|church|cathedral|historic|fort/]];
+  ["museum","Museums and history",/museum|gallery|arts|castle|ruins|monument|temple|shrine|church|cathedral|historic|fort/],["park","Parks and gardens",/park|garden/],["beach","Beaches",/beach/],["view","Lookouts",/viewpoint|lookout/],
+  ["market","Markets",/market|marketplace/],["kids","Kids' fun",/zoo|aquarium|theme|water_park|playground|miniature_golf|trampoline|arcade/]];
 if(!Array.isArray(S.likes))S.likes=[];if(!(S.eatKm>0))S.eatKm=2;
 if(!S.rem||!Array.isArray(S.rem.steps))S.rem={steps:[1,2,3,5],before:1,hour:8};
 function likedBy(p){var hay=(p.kind+" "+p.what+" "+(p.extra||"")).toLowerCase(),out=[];LIKES.forEach(function(l){if(S.likes.indexOf(l[0])>=0&&l[2].test(hay))out.push(l[1]);});return out;}
@@ -1668,7 +1679,7 @@ function localDeals(d) {
   var id = d[0], city = d[1].replace(/ \(.*/, ""), here = city + (d[7] ? " " + (d[8] || "Australia") : " " + d[2]), out = [], q = encodeURIComponent;
   if (LOCAL.ft[id]) out.push({ cat: "food", title: "50% off dinner", site: "First Table", what: "Book the first table of the night at a listed restaurant and the food bill is half price. Small booking fee.", save: "50% off the food bill", url: "https://www.firsttable." + LOCAL.ft[id] });
   out.push({ cat: "food", title: "Best-rated restaurants near you", site: "Google Maps", what: "Restaurants in " + city + " with their star ratings and reviews, nearest first.", save: "See ratings before you book", url: "https://www.google.com/maps/search/" + q("best restaurants in " + here) });
-  if (LOCAL.gr[id]) out.push({ cat: "vouchers", title: "Local vouchers: food, activities, spas, cinema", site: "Groupon" + (LOCAL.gr[id][1] ? " (" + LOCAL.gr[id][1] + ")" : ""), what: "Hundreds of local vouchers you buy ahead and show at the door.", save: "Often 20% to 70% off, shown on each voucher", url: "https://www.groupon.com.au/local/" + LOCAL.gr[id][0] });
+  if (LOCAL.gr[id]) out.push({ cat: "vouchers", title: "Local vouchers", site: "Groupon" + (LOCAL.gr[id][1] ? " (" + LOCAL.gr[id][1] + ")" : ""), what: "Food, activities, spas and cinema. You buy ahead and show the voucher at the door.", save: "Often 20% to 70% off", url: "https://www.groupon.com.au/local/" + LOCAL.gr[id][0] });
   if (LOCAL.eo[id]) out.push({ cat: "activities", title: "Attractions, tours and theme parks", site: "Experience Oz", what: "Bookable tickets and tours for " + city + ", often cheaper online than at the gate.", save: "Online prices, shown on each ticket", url: "https://www.experienceoz.com.au/en/" + LOCAL.eo[id] });
   if (d[7]) out.push({ cat: "activities", title: "Experiences and adventures", site: "RedBalloon", what: "Experiences in and around " + city + ": flights, cruises, adventures, food and more.", save: "Sale prices, shown on each experience", url: "https://www.redballoon.com.au/search?q=" + q(city) });
   out.push({ cat: "activities", title: "Tours, day trips and tickets", site: "GetYourGuide", what: "Tours and tickets for " + city + ", with prices, reviews and free cancellation on many.", save: "Compare tours on one page", url: "https://www.getyourguide.com/s/?q=" + q(city) });
@@ -1766,22 +1777,22 @@ function buildDeals(d){
   if(q){
     var best=0;MONTHS.forEach(function(m,i){if(q.rhythm[m]<q.rhythm[MONTHS[best]])best=i;});
     var gap=-q.rhythm[MONTHS[best]],mine=lm>=0?q.rhythm[MONTHS[lm]]:null;
-    if(gap>=2)out.push({type:"book",tag:"Flights",title:"Fly in "+MFULL[best]+", the quietest month",where:q.from+" to "+city,
-      what:"Planes on this route are usually "+q.usual.toFixed(0)+"% full. In "+MFULL[best]+" they run "+gap.toFixed(1)+" points emptier, which usually means softer fares and a better chance of a spare seat."+
-        (mine!=null&&lm!==best?" Your month, "+MFULL[lm]+", runs "+Math.abs(mine).toFixed(1)+" points "+(mine>0?"fuller":"emptier")+" than usual.":""),
-      saveLab:"What you gain",save:gap.toFixed(1)+" points emptier planes",score:100+gap,links:[["See "+MONTHS[best]+" flights ↗","https://www.google.com/travel/flights?q="+encodeURIComponent("Flights from "+q.from+" to "+city+" in "+MFULL[best])],["Every route, every month →","../app/#seats",1]]});
+    if(gap>=2)out.push({type:"book",tag:"Flights",title:"Fly in "+MFULL[best],where:q.from+" to "+city,
+      what:"The emptiest month on this route: softer fares and a better chance of a spare seat."+
+        (mine!=null&&lm!==best?" Your month, "+MFULL[lm]+", runs "+Math.abs(mine).toFixed(1)+(mine>0?" fewer":" more")+" empty seats per 100 than usual.":""),
+      saveLab:"What you gain",save:gap.toFixed(1)+" more empty seats per 100 than usual",score:72+gap,links:[[MONTHS[best]+" flights ↗","https://www.google.com/travel/flights?q="+encodeURIComponent("Flights from "+q.from+" to "+city+" in "+MFULL[best])],["All months →","flights.html",1]]});
   }
   var free=(sc.free||[]).concat((sc["do"]||[]).filter(function(p){return p.fee==="no";}));
   free.forEach(function(p){out.push({place:p,type:"free",tag:"Free",title:p.name||p.what,where:NEARAPI.distText(p.km)+" from the centre of "+city,what:p.what+(p.extra&&p.extra!=="free entry"?" · "+p.extra:"")+". No ticket needed.",
-    saveLab:"You pay",save:"Nothing. Free entry",score:80+(p.known||0)*3-p.km,km:p.km,known:p.known||0,links:[["Directions ↗",NEARAPI.mapsLink(p)],["Reviews ↗",NEARAPI.reviewsLink(p),1]]});});
+    saveLab:"You pay",save:"Nothing. Free entry",score:48+(p.known||0)*3-p.km,km:p.km,known:p.known||0,links:[["Directions ↗",NEARAPI.mapsLink(p)],["Reviews ↗",NEARAPI.reviewsLink(p),1]]});});
   (sc["do"]||[]).filter(function(p){return p.fee!=="no";}).forEach(function(p){out.push({place:p,type:"do",tag:"Things to do",title:p.name||p.what,where:NEARAPI.distText(p.km)+" from the centre of "+city,what:p.what+". Check opening hours before you go.",
     saveLab:p.price?"Listed price":"Price",save:p.price?p.price:"Check at the door or online",score:(p.price?52:44)+(p.known||0)*3-p.km/2,km:p.km,known:p.known||0,links:[["Reviews ↗",NEARAPI.reviewsLink(p)],["Directions ↗",NEARAPI.mapsLink(p),1]]});});
   var mapNames={};(sc["do"]||[]).concat(sc.free||[]).forEach(function(p){mapNames[(p.name||"").toLowerCase()]=1;});
-  var PL=PLACES[d[0]],GT={fun:"Theme parks and fun",culture:"Museums and shows",nature:"Beaches and nature",sights:"Top sight"};
+  var PL=PLACES[d[0]],GT={fun:"Zoos, parks and fun",culture:"Museums and shows",nature:"Beaches and nature",sights:"Top sight"};
   if(PL&&PL.groups)Object.keys(PL.groups).forEach(function(g){(PL.groups[g].items||[]).forEach(function(p,k){if(mapNames[p.name.toLowerCase()])return;mapNames[p.name.toLowerCase()]=1;
     var pl={name:p.name,what:p.what,lat:p.lat,lon:p.lon,km:p.km,kind:g};
     out.push({place:pl,type:g,tag:GT[g],title:p.name,where:p.km.toFixed(1)+" km from the centre of "+city,what:p.what+". "+(p.views?p.views.toLocaleString("en-AU")+" people read about it on Wikipedia in the last 60 days.":""),
-      saveLab:"Price",save:"Check today's price and hours",score:60+Math.min(30,Math.log(1+p.views)*3)-p.km/4-k/3,km:p.km,known:Math.log(1+p.views),
+      saveLab:"Price",save:"Check today's price and hours",score:30+Math.min(30,Math.log(1+p.views)*3)-p.km/4-k/3,km:p.km,known:Math.log(1+p.views),
       links:[["Reviews ↗",NEARAPI.reviewsLink(pl)],["Tickets ↗","https://www.getyourguide.com/s/?q="+encodeURIComponent(p.name),1],["Directions ↗",NEARAPI.mapsLink(pl),1]]});});});
   (PL&&PL.groups?[]:(sc.wiki||[])).filter(function(p){return !mapNames[p.name.toLowerCase()];}).forEach(function(p){out.push({place:p,type:"do",tag:"Well-known sight",title:p.name,where:p.km.toFixed(1)+" km from the centre of "+city,
     what:p.what+". Has its own Wikipedia page. Check opening hours and prices before you go.",saveLab:"Price",save:"Check the reviews for today's price",score:50+5-p.km/2,km:p.km,known:5,
@@ -1795,7 +1806,7 @@ function buildDeals(d){
   out.push({type:"book",tag:"Tours and tickets",title:"Tours and tickets in "+city,where:"Opens GetYourGuide",what:"Every bookable tour, pass and ticket for "+city+", with prices and reviews. Many are cheaper booked ahead than at the gate.",
     saveLab:"How you save",save:"Book ahead, skip gate prices",score:64,links:[["See tours ↗","https://www.getyourguide.com/s/?q="+encodeURIComponent(city)]]});
   localDeals(d).forEach(function(x,i){out.push({type:x.cat==="food"?"eat":x.cat==="movies"||x.cat==="shows"?"night":"deal",tag:x.site,title:x.title+(x.cat==="food"||x.cat==="movies"?" in "+city:""),where:"Opens "+x.site,what:x.what,
-    saveLab:"What you get",save:x.save,score:95-i,links:[[x.cat==="movies"?"See times ↗":"Open ↗",x.url]]});});
+    saveLab:"What you get",save:x.save,score:(/\d+ ?%|half price/i.test(x.save+" "+x.what)?95:40)-i,links:[[x.cat==="movies"?"See times ↗":"Open ↗",x.url]]});});
   out.push({type:"book",tag:"Car hire",title:"Car hire in "+city,where:"Opens a Google search",what:"Compares car hire for "+city+". Check the fuel policy and the excess before you pay.",
     saveLab:"How you save",save:"Compare before you book",score:56,links:[["See car hire ↗","https://www.google.com/search?q="+encodeURIComponent("car hire "+place)]]});
   return out;
@@ -1825,7 +1836,7 @@ function drawDeals(){
   $("dlCity").textContent="Every deal in "+city+", ranked.";
   function opts(){var o='<optgroup label="Overseas">',au='<optgroup label="Australia">';DEST.slice().sort(function(a,b){return a[1].localeCompare(b[1]);}).forEach(function(x){var h='<option value="'+x[0]+'"'+(x[0]===d[0]?" selected":"")+">"+E(x[1])+"</option>";if(x[7])au+=h;else o+=h;});return o+"</optgroup>"+au+"</optgroup>";}
   $("dDest").innerHTML=opts();$("fDest").innerHTML=opts();
-  $("dlChips").innerHTML=POPULAR.map(function(id){var x=dest(id);return '<button type="button" class="wchip" data-dest="'+id+'" aria-pressed="'+(id===d[0])+'">'+E(x[1].replace(/ \(.*/,""))+"</button>";}).join("");
+  $("dlChips").innerHTML=(POPULAR.indexOf(d[0])<0?[d[0]]:[]).concat(POPULAR).map(function(id){var x=dest(id);return '<button type="button" class="wchip" data-dest="'+id+'" aria-pressed="'+(id===d[0])+'">'+E(x[1].replace(/ \(.*/,""))+"</button>";}).join("");
   $("dlLikes").innerHTML=LIKES.map(function(l){var on=S.likes.indexOf(l[0])>=0;return '<button type="button" class="wchip" data-like="'+l[0]+'" aria-pressed="'+on+'">'+l[1]+"</button>";}).join("");
   $("dlKm").innerHTML=[1,2,5,10].map(function(k){return '<button type="button" class="wchip" data-km="'+k+'" aria-pressed="'+(S.eatKm===k)+'">'+k+" km</button>";}).join("");
   var all=buildDeals(d).filter(function(x){return x.type!=="eat"||x.km==null||x.km<=S.eatKm;});
@@ -1840,8 +1851,8 @@ function drawDeals(){
     "<div><b>"+(scanned?nFree:scanState==="loading"?"…":"?")+"</b><span>"+(scanned||scanState==="loading"?"free things to do":"free things (map servers busy)")+"</span></div>"+
     "<div><b>"+(bestM>=0?MFULL[bestM]:"n/a")+"</b><span>"+(bestM>=0?"quietest month to fly":"no flight data for this place")+"</span></div>"+
     "<div><b>"+(rows&&rows[0]?money(rows[0][1],d[6]):d[7]?"AUD":"n/a")+"</b><span>"+(rows&&rows[0]?"fair price: "+E(rows[0][0].toLowerCase()):d[7]?"no price guide needed at home":"no price guide yet")+"</span></div>";
-  var F=[["all","All"]].concat(S.likes.length?[["you","For you"]]:[]).concat([["deal","Deals"],["fun","Theme parks and fun"],["sights","Sights"],["culture","Museums and shows"],["nature","Beaches and nature"],["eat","Food"],["night","Movies and shows"],["free","Free"],["do","More to do"],["book","Flights and stays"]]);
-  $("dlFilters").innerHTML=F.map(function(f){var n=f[0]==="all"?all.length:f[0]==="you"?all.filter(function(x){return x.likes&&x.likes.length;}).length:all.filter(function(x){return x.type===f[0];}).length;if(!n&&f[0]!=="all"&&dFilter!==f[0])return "";return '<button type="button" class="wchip" data-dfilter="'+f[0]+'" aria-pressed="'+(dFilter===f[0])+'">'+f[1]+" "+n+"</button>";}).join("");
+  var F=[["all","All places and offers"]].concat(S.likes.length?[["you","For you"]]:[]).concat([["deal","Discounts"],["fun","Zoos, parks and fun"],["sights","Sights"],["culture","Museums and shows"],["nature","Beaches and nature"],["eat","Food"],["night","Movies and shows"],["free","Free"],["do","More to do"],["book","Flights and stays"]]);
+  $("dlFilters").innerHTML=F.map(function(f){var n=f[0]==="all"?all.length:f[0]==="you"?all.filter(function(x){return x.likes&&x.likes.length;}).length:all.filter(function(x){return x.type===f[0];}).length;if(!n&&f[0]!=="all"&&dFilter!==f[0])return "";return '<button type="button" class="wchip" data-dfilter="'+f[0]+'" aria-pressed="'+(dFilter===f[0])+'">'+f[1]+" ("+n+")</button>";}).join("");
   $("dlSort").innerHTML=[["best","Best saving"],["near","Nearest"],["known","Best known"]].map(function(x){return '<button type="button" class="wchip" data-dsort="'+x[0]+'" aria-pressed="'+(dSort===x[0])+'">'+x[1]+"</button>";}).join("");
   var list=all.filter(function(x){return dFilter==="all"||(dFilter==="you"?x.likes&&x.likes.length:x.type===dFilter);});
   list.sort(dSort==="near"?function(a,b){return (a.km==null?1e9:a.km)-(b.km==null?1e9:b.km)||b.score-a.score;}:dSort==="known"?function(a,b){return (b.known||0)-(a.known||0)||b.score-a.score;}:function(a,b){return b.score-a.score;});
@@ -1850,9 +1861,9 @@ function drawDeals(){
     return '<li class="deal"><div class="rk">'+(i+1)+"<small>RANK</small></div><div><span class=\"ty\">"+E(x.tag)+"</span>"+(x.likes&&x.likes.length?'<span class="liked">For you</span>':"")+"<h3>"+E(x.title)+'</h3><div class="wh">'+E(x.where)+'</div><div class="wt">'+E(x.what)+"</div></div>"+
       '<div class="sv"><small>'+E(x.saveLab)+"</small><b>"+E(x.save)+'</b></div><div class="ac">'+x.links.map(function(l){return '<a'+(l[2]?' class="alt"':"")+' href="'+E(l[1])+'" target="_blank" rel="noopener">'+E(l[0])+"</a>";}).join("")+"</div></li>";
   }).join("")+(list.length?"":'<li class="deal" style="display:block">Nothing in this group for '+E(city)+" yet.</li>");
-  $("dlMore").innerHTML=list.length>top?'<button type="button" data-dall>'+(dAll?"Show the top "+top:"Show all "+list.length)+"</button>":"";
+  $("dlMore").innerHTML=list.length>top?'<button type="button" data-dall>'+(dAll?"Show the top "+top:"Show the rest of the list")+"</button>":"";
   var ch="";
-  if(q)ch+='<div class="dchart"><h3>When are planes to '+E(city)+' emptiest?</h3><div class="ans"><b>'+MFULL[bestM]+"</b><span>"+(-q.rhythm[MONTHS[bestM]]).toFixed(1)+" points emptier than usual, from "+E(q.from)+"</span></div>"+
+  if(q)ch+='<div class="dchart"><h3>When are planes to '+E(city)+' emptiest?</h3><div class="ans"><b>'+MFULL[bestM]+"</b><span>"+(-q.rhythm[MONTHS[bestM]]).toFixed(1)+" more empty seats per 100 than usual, from "+E(q.from)+"</span></div>"+
     (lm>=0&&lm!==bestM?'<p class="take">Your month, <b>'+MFULL[lm]+"</b>, runs "+Math.abs(q.rhythm[MONTHS[lm]]).toFixed(1)+" points "+(q.rhythm[MONTHS[lm]]>0?"fuller":"emptier")+".</p>":'<p class="take">Emptier planes usually mean softer fares.</p>')+miniQuiet(q,lm)+
     '<div class="key"><span><i style="background:#F4B740"></i>Quietest</span><span><i style="background:#2BA3B0"></i>Emptier than usual (below the line)</span><span><i style="background:#C9D5D2"></i>Fuller (above)</span>'+(lm>=0?'<span><i style="background:#fff;border:2.5px solid #062F3A"></i>Your month</span>':"")+'</div><div class="src">Points vs a usual month ('+q.usual.toFixed(0)+"% full). Official airline statistics to "+E(/^\d{4}-\d\d$/.test(QUIETTO)?MFULL[+QUIETTO.slice(5,7)-1]+" "+QUIETTO.slice(0,4):QUIETTO)+"."+(q.trust==null||q.trust<10?" This route's pattern changes a lot year to year, so treat the quiet months as a rough guide.":"")+"</div></div>";
   if(!q)ch+='<div class="dchart"><h3>Flights to '+E(city)+'</h3><p class="take">We have no airline figures for this route yet, so there is no quiet-month chart. The flight search still works.</p></div>';
@@ -1860,7 +1871,7 @@ function drawDeals(){
   ch+=d[7]?'<a class="dlink" href="money.html"><span class="kick">Money</span><h3>Money in '+E(city)+"</h3><p>Same dollars as home. See the money page for overseas places.</p><span class=\"go\">Open the money page →</span></a>":
     '<a class="dlink" href="money.html"><span class="kick">Money</span>'+(rows&&rows[0]?'<div class="tease" style="margin-top:10px">'+money(rows[0][1],d[6])+"</div>":"")+"<h3>Money in "+E(d[2])+"</h3><p>Today's exchange rate, a checker for the rate you're offered, where to change money, and what transport and food cost.</p><span class=\"go\">Open the money page →</span></a>";
   $("dlCharts").innerHTML=ch;$("dlCharts").style.display=ch?"":"none";
-  $("dlNote").innerHTML="Every button opens the other site in a new tab, and you book or visit with them. We don't take payment and we don't earn from these links yet; if that changes, paid links will be marked. \"Points emptier\" is how full planes are, not a price. Places: "+
+  $("dlNote").innerHTML="Every button opens the other site in a new tab, and you book or visit with them. We don't take payment and we don't earn from these links yet; if that changes, paid links will be marked. \"More empty seats per 100\" compares how full planes are with a usual month; it is not a price. Places: "+
     '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> and <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>.';
   getWx(d);
 }
@@ -1900,7 +1911,7 @@ function drawForYou(){
     there:["You're there","Day "+(1-(da||0))+" in "+city,"See today's weather, what's on your plan, and the best places and deals near you.",[["Today's plan","trip.html"],["What's good near me","#deals"]],"6"],
     home:["Welcome home","Tidy up: claims, refunds and what you spent","Claim anything that went wrong while the details are fresh, and see what the trip really cost.",[["See my spending","tools.html#spend"],["Plan the next one","#top","date"]],"8"]}[sg];
   var fact=(AD.stages[N[4]]||[]).filter(function(f){return !home||!(OS.test(f[0]+" "+f[1])||/insur|smartraveller/i.test(f[0]+" "+f[1]+" "+f[3]));})[0],rem=(sg==="dream"||sg==="booked"||sg==="month")?W.r.concat(ST?ST.r:[]).slice(0,4):[];
-  $("nowCard").innerHTML='<div><span class="stage"><i></i>Do this now · '+E(N[0])+"</span><h3>"+N[1]+"</h3><p>"+N[2]+'</p><div class="acts">'+N[3].map(function(a,i){return '<a class="'+(i?"":"go")+'" href="'+a[1]+'"'+(a[2]?' data-focus="fLeave"':"")+">"+a[0]+"</a>";}).join("")+'<a href="tools.html#help">Something went wrong?</a></div>'+
+  $("nowCard").innerHTML='<div><span class="stage"><i></i>Next step · '+E(N[0])+"</span><h3>"+N[1]+"</h3><p>"+N[2]+'</p><div class="acts">'+N[3].map(function(a,i){return '<a class="'+(i?"":"go")+'" href="'+a[1]+'"'+(a[2]?' data-focus="fLeave"':"")+">"+a[0]+"</a>";}).join("")+'<a href="tools.html#help">Something went wrong?</a></div>'+
     (rem.length?'<ul class="dl2" aria-label="Dates to watch for a '+E(trip)+'">'+rem.map(function(r){return "<li>"+E(r)+"</li>";}).join("")+"</ul>":"")+"</div>"+
     (fact?'<div class="why"><b>Why this matters</b><p><strong>'+E(fact[0])+".</strong> "+E(fact[1])+(fact[2]?" ("+E(fact[2])+")":"")+"</p>"+(fact[3]?'<a href="'+E(fact[3])+'" target="_blank" rel="noopener">Where this comes from ↗</a>':"")+"</div>":"");
   var T=[],lv=C.lvl||"",lc=/Do not/.test(lv)?4:/Reconsider/.test(lv)?3:/high degree/.test(lv)?2:/normal/.test(lv)?1:0;
@@ -2066,7 +2077,7 @@ function airBox(k){
 var WHO=["family_young_kids","couples_honeymoon","solo","group_friends","seniors","school_leavers","disability_mobility","pet","budget","luxury","business","working_holiday","volunteering","medical_dental"];
 function drawActs(){
   var d=dest(S.dest),city=d[1].replace(/ \(.*/,"");
-  $("fAct").innerHTML='<option value=""></option>'+Object.keys(ACTS).map(function(k){return '<option value="'+k+'"'+(S.acts[0]===k?" selected":"")+">"+E(ACTS[k].n)+"</option>";}).join("");
+  $("fAct").innerHTML='<option value="">Not sure yet</option>'+Object.keys(ACTS).map(function(k){return '<option value="'+k+'"'+(S.acts[0]===k?" selected":"")+">"+E(ACTS[k].n)+"</option>";}).join("");
   $("actH").textContent="Make it yours";
   $("actSub").textContent="Tell us who's going and what you'll get up to in "+city+". Everything on this page then fits your trip, and nothing else gets in the way.";
   $("whoChips").innerHTML=WHO.filter(function(k){return AD.styles[k];}).map(function(k){return '<button type="button" data-who="'+k+'" aria-pressed="'+(S.style===k)+'">'+(WHOIC[k]||"")+" "+E(AD.styles[k].n)+"</button>";}).join("");
@@ -2090,7 +2101,7 @@ function actSteps(s,d){
   return '<div class="gx"><h3>For your '+E(S.acts.map(function(k){return ACTS[k].n.toLowerCase();}).join(" and "))+'</h3><div class="mv">'+rows.map(function(r){var ext=r[2].charAt(0)!=="#";
     return '<a href="'+E(r[2])+'"'+(ext?' target="_blank" rel="noopener"':' data-close')+"><b>"+E(r[0])+"</b><span>"+E(r[1])+"</span></a>";}).join("")+"</div></div>";
 }
-function drawStyle(){$("fStyle").innerHTML='<option value="">Any kind of trip</option>'+Object.keys(AD.styles).map(function(k){return '<option value="'+k+'"'+(k===S.style?" selected":"")+">"+E(AD.styles[k].n)+"</option>";}).join("");}
+function drawStyle(){$("fStyle").innerHTML='<option value="">Anyone</option>'+Object.keys(AD.styles).map(function(k){return '<option value="'+k+'"'+(k===S.style?" selected":"")+">"+E(AD.styles[k].n)+"</option>";}).join("");}
 function drawAdapt(){applyMood();drawHero();drawStyle();drawActs();drawForYou();}
 function drawForm(){
   var f=S.favs.map(QFJ.way),rest=WAYS.filter(function(w){return f.indexOf(w)<0;});
@@ -2148,11 +2159,11 @@ function drawPlan(){
       '<div class="body"><h3>'+E(s.title)+"</h3><p>"+E(s.blurb)+'</p><div class="figs">'+
       '<div class="fig when"><span>When</span><b>'+E(when[i].when)+"</b></div>"+
       '<div class="fig"><b>'+s.tools.length+"</b><span>tools</span></div>"+
-      fig(n(s.tools,"ready"),"ready now")+fig(n(s.tools,"soon"),"coming")+fig(n(s.tools,"deal"),"deal links")+"</div>"+
+      fig(n(s.tools,"ready"),"ready to use")+fig(n(s.tools,"soon"),"coming")+fig(n(s.tools,"deal"),"deal links")+"</div>"+
       '<button type="button" class="stepgo" data-guide="'+s.n+'">Open this step →</button><div class="tags">'+(list.length?list.map(function(t){return tag(t,s.n);}).join(""):'<span class="tag later">Nothing in this step</span>')+"</div></div></article>";
   }).join("");
   $("hpWay").textContent="Your "+QFJ.tripName(w.name);$("hpIcon").innerHTML=ico(w.id);
-  $("hpSum").textContent=d==null?"6 steps · "+uniqReady(j)+" tools ready offline":d>0?"Leaving in "+d+" day"+(d===1?"":"s")+" · "+nt:d===0?"You leave today":-d<=S.nights?"Day "+(1-d)+" of your trip":"6 steps · "+uniqReady(j)+" tools ready";
+  $("hpSum").textContent=d==null?"6 steps · "+uniqReady(j)+" different tools, ready offline":d>0?"Leaving in "+d+" day"+(d===1?"":"s")+" · "+nt:d===0?"You leave today":-d<=S.nights?"Day "+(1-d)+" of your trip":"6 steps · "+uniqReady(j)+" tools ready";
   $("hpSteps").innerHTML=j.steps.map(function(s,i){return '<li'+(when[i].here?' class="here"':"")+'><button type="button" data-guide="'+s.n+'" aria-label="Open step '+s.n+": "+E(s.title)+'"><b>'+s.n+"</b><span>"+E(s.title)+"<small>"+E(when[i].when)+" · "+n(s.tools,"ready")+" ready</small></span></button></li>";}).join("");
   var hereN=0;when.forEach(function(x){if(x.here)hereN=x.n;});
   var C=2*Math.PI*52,frac=hereN?hereN/6:0;
@@ -2257,5 +2268,14 @@ var rz;addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(setVi
 </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script>
 <script src="l3.js"></script>
+<script src="v2data.js"></script>
+<script src="v2.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="module" src="plane3d.js"></script>
+<script src="pv_live.js"></script>
+<script src="kit.js"></script>
+<script src="gb_data.js"></script>
+<script src="gb_wire.js"></script>
+<script src="pages.js"></script>
 </body>
 </html>

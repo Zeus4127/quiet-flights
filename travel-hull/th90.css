@@ -1,0 +1,628 @@
+/* th90: the locked design (16 Dec rebuild). Loaded last on every page.
+   One palette: petrol #1D5569, deep #12313B, sand #EFE5D3, white cards; gold #F2B84B only for the main button,
+   the current tab and highlighted numbers. 4px corners, no card shadows. */
+:root{--th-pet:#1D5569;--th-deep:#12313B;--th-sand:#EFE5D3;--th-gold:#F2B84B;--th-ink:#12313B;--th-line:rgba(18,49,59,.16)}
+#L3:not(#_){--oc:#1D5569;--ocD:#12313B;--tl:#1D5569;--tlD:#12313B;--am:#1D5569;--amD:#12313B;--tc:#1D5569;--tcD:#12313B;--fo:#12313B;--foD:#12313B}
+
+/* bands that were orange, rust, olive or lagoon */
+#L3 .q-amber:not(#_):not(#_),#L3 .q-amberbg:not(#_):not(#_),#L3 .q-terra:not(#_):not(#_),#L3>section.m-parts:not(#_):not(#_),
+.stk:not(#_):not(#_),.pin:not(#_):not(#_),html[data-pg] #L3 section.q-ways:not(#_):not(#_){background:#1D5569!important;background-image:none!important;color:#fff!important}
+#L3 .q-amber:not(#_) :is(h2,h3,p,small,b,span,li,label),#L3 .q-amberbg:not(#_) :is(h2,h3,p,small,b,span,li,label),.pin:not(#_) :is(h2,h3,p,small,b,li){color:inherit}
+#L3 .q-amber .qlab:not(#_),#L3 .q-amberbg .qlab:not(#_){background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.25)!important;color:#fff!important}
+#L3 .q-amberbg .ptab span:not(#_){color:#fff}
+#L3 .q-amberbg .ptab span b:not(#_),#L3 .q-amberbg .pstep small:not(#_){color:#F2B84B}
+#L3 .q-amberbg .ptab span.on:not(#_){background:#12313B;color:#fff}
+.pin:after{display:none!important}
+section#top.hero:not(#_){background:#12313B!important;background-image:none!important}
+
+/* one main button colour: gold with ink text */
+button.btn.gold:not(#_),a.btn.gold:not(#_),html[data-pg=home] #tripbar button[type=submit]:not(#_){background:#F2B84B!important;color:#12313B!important;border-color:#F2B84B!important}
+
+/* page tops on the seven ?p= pages share one petrol colour; rust and olive washes go */
+html[data-pg] .q-phead:not(#_):not(#_){background:#1D5569!important}
+html[data-pg=faq] .q-phead .phf:after,html[data-pg=ways] .q-phead .phf:after{background:linear-gradient(90deg,rgba(18,49,59,.9) 0%,rgba(18,49,59,.55) 45%,rgba(18,49,59,0) 75%)!important}
+section.pg-h:not(#_):not(#_):not(#_){--pgc:#1D5569;background:#1D5569!important}
+
+/* help: the beach photo in the "Describe it" card is off topic */
+#L3 .q-kit .kc-ask:not(#_):not(#_):after{display:none!important}
+
+/* tool pages: flat sand page, no gradient */
+main.pg:not(#_){background:#F7F2E8!important;background-image:none!important}
+
+/* tool-page sections read as a website: title and one line on the left third, the content on the right,
+   thin rules between sections instead of stacked white app cards */
+main.pg .panel.th-split:not(#_):not(#_){background:transparent!important;box-shadow:none!important;border:0!important;border-top:1px solid var(--th-line)!important;border-radius:0!important;padding:34px 0!important;margin:0!important}
+main.pg .panel.th-split .pnh h2{margin:0 0 8px}
+main.pg .panel.th-split .pnh p.sub{margin:0;max-width:34ch}
+@media(min-width:1000px){
+ main.pg .panel.th-split:not(#_):not(#_){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:0 56px;align-items:start}
+ main.pg .panel.th-split>.pnb{min-width:0}
+ main.pg .panel.th-split>.pnb>:first-child{margin-top:0}
+}
+main.pg .wrap>.panel.th-split:first-of-type{border-top:0!important}
+@media(min-width:1000px){main.pg .panel.th-split:not(#_){grid-column:1/-1!important;width:auto!important}}
+
+/* ?p= pages: lighter sand, one shade everywhere */
+main#L3.thv2:not(#_):not(#_),#L3 section.q-intro:not(#_):not(#_),#L3 section.q-forest:not(#_):not(#_){background:#F7F2E8!important;background-image:none!important}
+/* deals: the place list is a dropdown at every size; likes are plain ticks, not boxed tiles */
+#L3 label.thm-sel:has(+#dlChips):not(#_){display:flex!important}
+#dlChips.thm-selrow:not(#_):not(#_):not(#_){display:none!important}
+#dlLikes.chips-row>button:not(#_):not(#_){background:transparent!important;border:0!important;box-shadow:none!important;justify-content:flex-start!important;padding-left:0!important}
+
+/* rhythm: petrol page top, then a light content band, then the petrol next-page band */
+#L3 section.q-planhead:not(#_):not(#_):not(#_),#L3 section.stk:not(#_):not(#_):not(#_),#L3 section.q-terra:not(#_):not(#_):not(#_),#L3 section.q-faq:not(#_):not(#_):not(#_){background:#F7F2E8!important;background-image:none!important;color:#12313B!important}
+#L3 section.q-planhead .btn.qghost:not(#_):not(#_){background:#fff!important;color:#12313B!important;border:1px solid rgba(18,49,59,.25)!important}
+#L3 section.q-terra:not(#_) :is(.qlab,h2.qbig,p.qlead):not(#_){color:#12313B!important}
+#L3 section.q-terra .qlab:not(#_):not(#_),#L3 section.q-planhead .qlab:not(#_):not(#_){background:rgba(18,49,59,.08)!important;border-color:rgba(18,49,59,.18)!important;color:#12313B!important}
+#L3 section.q-terra button.chip:not(#_):not(#_){background:#fff!important;color:#12313B!important;border:1px solid rgba(18,49,59,.2)!important}
+#L3 section.q-terra button.chip[aria-pressed=true]:not(#_):not(#_),#L3 section.q-terra button.chip.on:not(#_):not(#_){background:#1D5569!important;color:#fff!important;border-color:#1D5569!important}
+#L3 section.q-terra button.chip:not(#_) svg{color:#1D5569}
+#L3 section.q-terra .bento:not(#_):not(#_):not(#_){grid-template-rows:none!important;grid-auto-rows:150px!important;height:auto!important}
+#L3 section.q-terra .bento .bt:not(#_):not(#_){height:150px!important}
+#L3 section.q-terra .bento .bt img:not(#_):not(#_){height:100%!important}
+#L3 section.q-faq:not(#_) :is(button.fcat,summary,summary b,p,h2,h3,.th-morebtn):not(#_){color:#12313B!important}
+#L3 section.q-faq .fqc:not(#_):not(#_){color:#1D5569!important}
+#L3 section.q-faq details:not(#_):not(#_){border-color:rgba(18,49,59,.16)!important}
+#L3 section.q-faq button.fcat.on:not(#_):not(#_){box-shadow:inset 0 -3px 0 #F2B84B!important}
+/* plan: the six step cards fill the width */
+@media(min-width:1000px){#L3 .stk .pin:not(#_):not(#_):not(#_){max-width:1440px!important;width:100%!important;box-sizing:border-box}}
+#L3 .bt.big:not(#_):not(#_){grid-row:span 1!important}
+/* no fade-in on scroll: every part is there when the page is looked at or filmed */
+#L3 .rv:not(#_),.rv:not(#_){opacity:1!important;transform:none!important}
+#L3 section.q-faq label.srch:not(#_):not(#_){background:#fff!important;border:1px solid rgba(18,49,59,.25)!important;color:#12313B!important}
+#L3 section.q-faq label.srch input:not(#_):not(#_){color:#12313B!important}
+#L3 section.q-faq label.srch input::placeholder{color:#5A6E74!important}
+#L3 section.q-faq label.srch svg{color:#1D5569!important}
+main.pg .ovs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+main.pg .ovs .lbtn{margin:0!important;width:100%;justify-content:center;text-align:center}
+@media(max-width:640px){main.pg .ovs{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){#L3 .m-parts .pin:not(#_):not(#_):not(#_){max-width:1392px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}}
+/* tools: a plain index of every tool, grouped by when you need it */
+.tdir{margin:44px 0 10px;border-top:1px solid var(--th-line);padding-top:34px}
+.tdir h2{margin:0 0 6px;font-size:clamp(24px,2.4vw,34px);color:#12313B}
+.tdir .sub{margin:0 0 22px;color:#3F5C69}
+.tdg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 36px}
+.tdc h3{margin:0 0 6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#1D5569;padding-bottom:10px;border-bottom:3px solid #F2B84B;width:max-content}
+.tdc ul{list-style:none;margin:0;padding:0}
+.tdc li{border-bottom:1px solid var(--th-line)}
+.tdc button{all:unset;cursor:pointer;display:block;padding:12px 0;width:100%;box-sizing:border-box}
+.tdc button b{display:block;color:#12313B;font-size:16px}
+.tdc button span{display:block;color:#3F5C69;font-size:14px;line-height:1.4;margin-top:2px}
+.tdc button:hover b,.tdc button:focus-visible b{text-decoration:underline;text-decoration-color:#F2B84B;text-underline-offset:4px}
+.tdc button:focus-visible{outline:2px solid #1D5569;outline-offset:2px}
+@media(max-width:999px){.tdg{grid-template-columns:1fr 1fr;gap:18px 28px}}
+@media(max-width:640px){.tdg{grid-template-columns:1fr}}
+@media(min-width:1200px){#qft .qfj-types:not(#_):not(#_):not(#_){grid-template-columns:repeat(7,minmax(0,1fr))!important}}
+.crtab{overflow-x:auto}
+.crtab table{width:100%;border-collapse:collapse;font-size:14px;color:#12313B}
+.crtab th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#1D5569;padding:8px 12px 8px 0;border-bottom:2px solid #F2B84B}
+.crtab td{padding:10px 12px 10px 0;border-bottom:1px solid var(--th-line);vertical-align:top}
+.crtab a{color:#1D5569}
+/* phone: dropdowns always readable */
+#L3 .thm-sel:not(#_):not(#_) select,main.pg .thm-sel:not(#_):not(#_) select{background:#fff!important;color:#12313B!important;-webkit-text-fill-color:#12313B;border:1px solid rgba(18,49,59,.35)!important;opacity:1!important;min-height:46px;width:100%;max-width:420px;font-weight:600}
+#L3 .thm-sel:not(#_)>span,main.pg .thm-sel:not(#_)>span{color:inherit;font-weight:700}
+#qft .thm-sel.thm-sel-ph{color:#fff}
+html[data-pg=deals] #L3 .how3q:not(#_):not(#_){display:none!important}
+.crmore summary{cursor:pointer;font-weight:700;color:#1D5569;padding:10px 0}
+@media(max-width:640px){
+ .crtab thead{display:none}
+ .crtab tr{display:block;padding:10px 0;border-bottom:1px solid var(--th-line)}
+ .crtab td{display:inline;border:0;padding:0}
+ .crtab td:first-child{display:block;font-weight:700}
+ .crtab td:nth-child(2):after,.crtab td:nth-child(3):after{content:" · "}
+}
+html[data-pg=credits] header.top:not(#_):not(#_){position:sticky!important;top:0}
+@media(max-width:640px){#L3 label.thm-sel:has(+#dlChips):not(#_):not(#_){flex-direction:column!important;align-items:stretch!important;gap:6px!important}}
+/* photo tiles: the label sits on its own dark fade so it reads on any photo and any band */
+#L3 .bento .bt b:not(#_):not(#_){background-image:linear-gradient(180deg,rgba(18,49,59,0) 0%,rgba(18,49,59,.82) 100%)!important;left:0!important;right:0!important;bottom:0!important;padding:22px 12px 10px!important;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+/* small "Open" buttons are white with ink text on every card */
+#L3 .btn.sea.sm:not(#_):not(#_){background:#fff!important;color:#12313B!important;border:1px solid rgba(18,49,59,.25)!important}
+/* credits: links are full-height tap targets on phone */
+@media(max-width:640px){.crtab td a{display:inline-flex;align-items:center;min-height:44px}}
+@media(max-width:640px){.tdg{grid-template-columns:1fr 1fr!important;gap:14px 18px!important}.tdc button span{display:none}.tdc button{padding:8px 0;min-height:44px}.tdir{margin-top:28px;padding-top:24px}}
+main.pg .panel.th-split:not(#_):not(#_){padding:28px 0!important}
+#L3 .q-deals .ac>a:not(#_):not(#_),#L3 .q-deals .ac>button:not(#_):not(#_){background:#fff!important;color:#12313B!important;border:1px solid rgba(18,49,59,.25)!important}
+@media(max-width:640px){
+ #L3 section.q-intro .qi2:not(#_){display:none!important}
+ #L3 section.q-kit:not(#_):not(#_){padding-top:28px!important;padding-bottom:28px!important}
+ #L3 section.q-break:not(#_):not(#_){min-height:0!important;height:auto!important}
+ #L3 section.q-break .qwrap:not(#_){padding-top:36px!important;padding-bottom:36px!important}
+ #L3 section.m-cta:not(#_):not(#_){padding-top:32px!important;padding-bottom:28px!important}
+}
+@media(max-width:640px){#L3 .q-kit p.ksrc:not(#_){font-size:12.5px!important;line-height:1.4!important;margin-top:14px!important}}
+#L3 .pgc .go:not(#_):not(#_){color:#12313B!important}
+/* film: a joined step badge ("2–3") is a pill, not a squashed circle */
+#fly .fl-eb i:not(#_){width:auto!important;min-width:26px;padding:0 8px;border-radius:13px!important;box-sizing:border-box}
+/* one gold action per screen: the header "Get the app" is an outline button */
+header.top .btn.gold:not(#_):not(#_):not(#_){background:transparent!important;color:#fff!important;border:1.5px solid #F2B84B!important}
+/* film words: each chapter fades in over a third of a second and then holds, so no screen shows half-faded or doubled text */
+#fly .fl-ch:not(#_){opacity:0!important;visibility:hidden!important;transform:translateY(14px);transition:opacity .32s ease,transform .32s ease,visibility 0s linear .32s;pointer-events:none}
+#fly .fl-ch.fl-on:not(#_){opacity:1!important;visibility:visible!important;transform:none;transition:opacity .32s ease,transform .32s ease,visibility 0s;pointer-events:auto}
+#fly .fl-ch:not(.fl-hero) :is(h2,.fl-body,.fl-eb){text-shadow:0 2px 18px rgba(6,22,30,.75),0 1px 3px rgba(6,22,30,.6)}
+#fly .fl-ch:not(.fl-hero):before{content:"";position:absolute;inset:-40px -60px;z-index:-1;background:radial-gradient(closest-side,rgba(10,30,40,.55),rgba(10,30,40,0));pointer-events:none}
+/* flights: one palette for the data. Quiet = gold (the highlight), usual = grey, busy = deep petrol */
+#thFly:not(#_){--q:#1D5569;--qs:#FBF1DA;--u:#5A6E74;--us:#EEF1F0;--b:#12313B;--bs:#E3E8EA}
+.ff-m:not(#_):not(#_){border-top-color:#C9D2D1!important}
+.ff-m.q:not(#_):not(#_),.ff-m[class*=quiet]:not(#_):not(#_){border-top-color:#F2B84B!important}
+.ff-m.b:not(#_):not(#_),.ff-m[class*=busy]:not(#_):not(#_){border-top-color:#12313B!important}
+.ff-m s:not(#_){background:#C9D2D1!important}
+.ff-ans.u:before,.ff-ans.u .ff-meter .now u{background:#C9D2D1!important}
+.ff-sp i:not(#_){background:#C9D2D1}
+.ff-m.q s:not(#_){background:#F2B84B!important}
+.ff-m.b s:not(#_){background:#12313B!important}
+.ff-sp i:not(#_):not(#_){position:static!important;z-index:auto!important;top:auto!important}
+.ff-sp i.q:not(#_):not(#_){background:#F2B84B!important}
+/* weather apps: a plain list of rows (name, what it does, rating), never a ragged tile grid */
+#wApps .apps:not(#_):not(#_){display:grid!important;grid-template-columns:1fr!important;gap:0!important;border-top:1px solid var(--th-line)}
+#wApps .apps .wapp:not(#_):not(#_){display:grid!important;grid-template-columns:minmax(190px,1fr) minmax(0,2.2fr) auto;gap:6px 22px;align-items:baseline;background:transparent!important;border:0!important;border-bottom:1px solid var(--th-line)!important;border-radius:0!important;padding:14px 0!important;color:#12313B!important;box-shadow:none!important;min-height:0!important;width:auto!important}
+#wApps .apps .wapp b:not(#_){color:#12313B!important}
+#wApps .apps .wapp span:not(#_){color:#3F5C69!important;margin:0!important}
+#wApps .apps .wapp .rt:not(#_){color:#5A4300!important;white-space:nowrap;font-weight:700}
+#wApps .apps .wapp.off:not(#_):not(#_){box-shadow:inset 4px 0 0 #F2B84B!important;padding-left:16px!important}
+#wApps .apps .wapp:hover b{text-decoration:underline;text-decoration-color:#F2B84B;text-underline-offset:4px}
+@media(max-width:640px){#wApps .apps .wapp:not(#_):not(#_){grid-template-columns:1fr auto}#wApps .apps .wapp>span:not(.rt){grid-column:1/-1;grid-row:2}}
+@media(min-width:641px){#wApps .apps .wapp>span:not(.rt){grid-column:2}#wApps .apps .wapp>.rt{grid-column:3}}
+#wApps .apps .wapp.off:not(#_):not(#_){box-shadow:none!important;padding-left:0!important}
+@media(max-width:640px){.tdg{grid-template-columns:repeat(2,minmax(0,1fr))!important}.tdc h3{width:auto!important;font-size:12px}}
+/* phone: two sections never sit side by side in a swipe; they stack */
+@media(max-width:999px){main.pg .g2:not(#_):not(#_):not(#_){display:block!important;overflow:visible!important}main.pg .g2>*:not(#_):not(#_){width:auto!important;max-width:none!important;flex:none!important}}
+@media(min-width:641px){body[data-page=help] #L3 .kgrid .kc-cost:not(#_):not(#_){grid-column:1/-1}}
+#L3 .m-parts .pst .pstep:not(#_):not(#_):after{content:"Real screens from the app."}
+#L3 .m-parts .pst .pstep:nth-child(n+4):not(#_):not(#_):after{content:"Real screens from the app. \"Trust\" on a route shows how well its monthly pattern has held up in past years."}
+/* plan: six step cards as 3 by 2 on small laptops */
+/* page tops: the number row stays only where the numbers are the point (plan, deals, help, granite) */
+body[data-page=ways] #L3 .q-phead .pstat,body[data-page=app] #L3 .q-phead .pstat,body[data-page=faq] #L3 .q-phead .pstat,body[data-page=help] #L3 .q-phead .pstat,body[data-page=deals] #L3 .q-phead .pstat{display:none!important}
+/* no cut-off card text: show the whole line */
+#L3 .wcard p:not(#_),#L3 .q-ways p:not(#_){-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important;display:block}
+@media(max-width:640px){
+ #L3 .q-phead .phf:not(#_):not(#_){height:160px!important;max-height:none!important;min-height:0!important}
+ #L3 .q-phead .phf img:not(#_):not(#_){height:100%!important;object-fit:cover}
+ body[data-page=app] #L3 .q-phead .phf img:not(#_):not(#_){object-position:50% 38%!important}
+ #L3 .q-phead .phf figcaption:not(#_){font-size:12px!important;padding:4px 8px!important;max-width:70%}
+}
+@media(min-width:641px){#L3 .gb-card p:not(#_),#L3 .gb-card span:not(#_){-webkit-line-clamp:unset!important;line-clamp:unset!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important}}
+/* flights phone: the filter and sort buttons are two even, full-width rows */
+@media(max-width:640px){
+ .ff-tools:not(#_){display:grid!important;grid-template-columns:1fr!important;gap:8px!important}
+ .ff-tools>div:not(#_){display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px!important;width:100%!important;margin:0!important}
+ .ff-tools>div>button:not(#_){width:100%!important;margin:0!important;justify-content:center;text-align:center}
+}
+@media(min-width:900px){#qft .qfj-types:not(#_):not(#_):not(#_){grid-template-columns:repeat(7,minmax(0,1fr))!important}}
+@media(max-width:1199px){main.pg #best .chips-row:not(#_):not(#_){gap:0 14px!important}main.pg #best .chips-row>button:not(#_){font-size:14px!important;padding-left:2px!important;padding-right:2px!important}}
+@media(min-width:1000px){
+ #L3 .livebox.thm-folded:not(#_):not(#_){display:grid!important;grid-template-columns:auto 1fr auto;align-items:center;gap:14px 40px}
+ #L3 .livebox.thm-folded>.lbh:not(#_){grid-column:1/-1;margin:0!important}
+ #L3 .livebox.thm-folded>.chips-row:not(#_),#L3 .livebox.thm-folded>.eatkm:not(#_){margin:0!important;width:auto!important}
+ #L3 .livebox.thm-folded>.thm-open:not(#_){margin:0!important;justify-self:end}
+}
+@media(min-width:1000px){#L3 .livebox.thm-folded>.dcharts:not(#_),#L3 .livebox.thm-folded>.dl-note:not(#_){grid-column:1/-1;grid-row:9}
+ #L3 .livebox.thm-folded>.chips-row:not(#_){grid-row:2;grid-column:1}#L3 .livebox.thm-folded>.eatkm:not(#_){grid-row:2;grid-column:2}#L3 .livebox.thm-folded>.thm-open:not(#_){grid-row:2;grid-column:3}}
+#L3 .livebox #dlSort:not(#_):not(#_),#L3 .livebox>.chips-row:not(#_):not(#_){border:0!important;box-shadow:none!important}
+#L3 .dlist:not(#_):not(#_)>li.deal:nth-child(-n+3){background-color:#1D5569!important}
+@media(min-width:1000px) and (max-width:1299px){#L3 .stk .pin:not(#_):not(#_):not(#_){grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:0!important}
+#L3 .stk .stage>.sc:nth-child(1):not(#_):not(#_){grid-column:1!important;grid-row:1!important}
+#L3 .stk .stx>.stp:nth-child(1):not(#_):not(#_){grid-column:1!important;grid-row:2!important;margin-bottom:18px!important}
+#L3 .stk .stage>.sc:nth-child(2):not(#_):not(#_){grid-column:2!important;grid-row:1!important}
+#L3 .stk .stx>.stp:nth-child(2):not(#_):not(#_){grid-column:2!important;grid-row:2!important;margin-bottom:18px!important}
+#L3 .stk .stage>.sc:nth-child(3):not(#_):not(#_){grid-column:3!important;grid-row:1!important}
+#L3 .stk .stx>.stp:nth-child(3):not(#_):not(#_){grid-column:3!important;grid-row:2!important;margin-bottom:18px!important}
+#L3 .stk .stage>.sc:nth-child(4):not(#_):not(#_){grid-column:1!important;grid-row:3!important}
+#L3 .stk .stx>.stp:nth-child(4):not(#_):not(#_){grid-column:1!important;grid-row:4!important;margin-bottom:18px!important}
+#L3 .stk .stage>.sc:nth-child(5):not(#_):not(#_){grid-column:2!important;grid-row:3!important}
+#L3 .stk .stx>.stp:nth-child(5):not(#_):not(#_){grid-column:2!important;grid-row:4!important;margin-bottom:18px!important}
+#L3 .stk .stage>.sc:nth-child(6):not(#_):not(#_){grid-column:3!important;grid-row:3!important}
+#L3 .stk .stx>.stp:nth-child(6):not(#_):not(#_){grid-column:3!important;grid-row:4!important;margin-bottom:18px!important}
+}
+/* button rows end level: equal widths across the row */
+main.pg .pnb:has(>.lbtn+.lbtn):not(:has(>:not(.lbtn))){display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+main.pg .pnb:has(>.lbtn+.lbtn):not(:has(>:not(.lbtn)))>.lbtn{margin:0!important;justify-content:center;text-align:center}
+@media(min-width:641px){#L3 .q-planhead .row:not(#_):not(#_){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#L3 .q-planhead .row>.btn:not(#_){justify-content:center;margin:0!important}}
+@media(max-width:640px){main.pg .pnb:has(>.lbtn+.lbtn):not(:has(>:not(.lbtn))){grid-auto-flow:row}}
+@media(min-width:1000px) and (max-width:1199px){
+ #L3 .q-sorted .qwrap.q-two:not(#_):not(#_){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:32px!important;align-items:start}
+ #L3 .q-sorted .qknow:not(#_):not(#_){grid-template-columns:1fr!important;gap:8px!important}
+}
+/* weather on phone: app rows show name and rating; the one-line description shows from tablet up */
+@media(max-width:640px){#wApps .apps .wapp>span:not(.rt){display:none!important}#wApps .apps .wapp:not(#_):not(#_){padding:12px 0!important;min-height:44px!important}}
+@media(max-width:640px){#wMap .mapbox:not(#_):not(#_){height:210px!important;min-height:0!important}.fly-how>div:not(:nth-child(2)):not(#_){display:none!important}}
+@media(max-width:1199px){#wApps .apps .wapp:not(#_):not(#_){padding-top:10px!important;padding-bottom:10px!important}}
+@media(min-width:1000px) and (max-width:1299px){#L3 .stk .stx>.stp:not(#_):not(#_){margin-bottom:10px!important}#L3 section.stk:not(#_):not(#_){padding-top:18px!important;padding-bottom:22px!important}}
+@media(min-width:1000px) and (max-width:1199px){#L3 section.q-sorted:not(#_):not(#_){padding-top:36px!important;padding-bottom:36px!important}}
+@media(min-width:1000px) and (max-width:1199px){#L3 section.q-sorted:not(#_):not(#_){padding-top:24px!important;padding-bottom:24px!important}#L3 section.q-planhead:not(#_):not(#_){padding-top:24px!important;padding-bottom:12px!important}}
+/* small laptops: day trips and booking sites sit side by side, each as a plain titled list */
+@media(min-width:1000px) and (max-width:1299px){
+ main.pg .g2:not(#_):not(#_):not(#_){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:0 40px!important;overflow:visible!important}
+ main.pg .g2>.panel.th-split:not(#_):not(#_):not(#_){display:block!important;grid-column:auto!important}
+ main.pg .g2>.panel.th-split .pnh p.sub{max-width:none}
+}
+
+/* ===== home, below the film: one plain website band, no app card, no squeezed video ===== */
+body .util:not(#_){display:none!important}
+section#top.hero #heroStill:not(#_),section#top.hero #heroVid:not(#_),section#top.hero .hero-phone:not(#_),section#top.hero .hero-foot:not(#_){display:none!important}
+section#top.hero:not(#_):not(#_){background:#12313B!important;background-image:none!important;min-height:0!important}
+section#top.hero:after,section#top.hero:before{display:none!important}
+section#top.hero #heroH1 em:not(#_){color:#F2B84B!important}
+@media(min-width:1000px){
+ section#top.hero .wrap:not(#_):not(#_){display:block!important;padding-top:56px!important;padding-bottom:56px!important}
+ section#top.hero .hero-l:not(#_):not(#_){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:8px 56px;max-width:none!important;width:100%!important;align-items:start}
+ section#top.hero .hero-l>*:not(#tripbar){grid-column:1}
+ section#top.hero #tripbar:not(#_){grid-column:2;grid-row:1/span 4;margin:0!important;width:100%!important}
+}
+/* "Your way": eight equal tabs across the full width */
+.wayrow:not(#_):not(#_){background:#1D5569!important;border-bottom:0!important}
+.wayrow .wchips:not(#_):not(#_){display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;width:100%;flex:1 1 auto}
+.wayrow .wchips>*:not(#_){width:100%!important;margin:0!important;justify-content:center;white-space:nowrap}
+@media(max-width:1299px){.wayrow .wchips:not(#_):not(#_){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){.wayrow .wchips:not(#_):not(#_){display:flex!important;overflow-x:auto}.wayrow .wchips>*:not(#_){width:auto!important;flex:none}}
+/* shortcuts and the numbers row: flat, on petrol, no boxed tiles */
+body.infly .trust:not(#_):not(#_),body.infly .shorts:not(#_):not(#_),body .trust:not(#_):not(#_),body .shorts:not(#_):not(#_){background:#1D5569!important}
+.trust .wrap>*:not(#_):not(#_),.trust>*>*:not(#_){background:transparent!important;border:0!important;border-left:1px solid rgba(255,255,255,.22)!important;border-radius:0!important;box-shadow:none!important}
+.shorts a:not(#_):not(#_){background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:none!important}
+body .band:not(#_):not(#_){background:#1D5569!important;background-image:none!important}
+body .band .stat:not(#_):not(#_){background:transparent!important;border:0!important;border-left:1px solid rgba(255,255,255,.22)!important;border-radius:0!important;box-shadow:none!important}
+body .band .stat:first-child:not(#_):not(#_){border-left:0!important}
+section#top.hero .hero-l:not(#_){padding-bottom:8px}
+#L3 section.stk:not(#_):not(#_):after{content:"18 tools in all. Some help at more than one step, so they show on each.";display:block;max-width:1392px;margin:14px auto 0;padding:0 24px;box-sizing:border-box;font-size:14px;color:#3F5C69}
+/* flights: a data top. No photo; the answer for your route is the page's lead, in the same band */
+html[data-pg=flights] section.pg-h .pgg:not(#_):not(#_){grid-template-columns:1fr!important}
+html[data-pg=flights] section.pg-h:not(#_):not(#_):not(#_){padding-bottom:0!important}
+html[data-pg=flights] main.pg:not(#_):not(#_){background:linear-gradient(#1D5569 0,#1D5569 150px,#F7F2E8 150px)!important}
+html[data-pg=flights] .ff-ans:not(#_):not(#_){background:#12313B!important;color:#fff!important;border:0!important;box-shadow:none!important}
+html[data-pg=flights] .ff-ans:before{display:none!important}
+html[data-pg=flights] .ff-ans :is(h2,p,b,small,span,div):not(em):not(.btn):not(#_){color:#fff!important}
+html[data-pg=flights] .ff-ans h2>em:not(#_):not(#_){color:#F2B84B!important}
+html[data-pg=flights] .ff-ans .ff-k:not(#_):not(#_){color:#F2B84B!important}
+html[data-pg=flights] .ff-ans .ff-meter:not(#_){background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.2)!important}
+html[data-pg=flights] .ff-ans a.lbtn:not(.alt):not(#_):not(#_),html[data-pg=flights] .ff-ans .lbtn:first-of-type:not(#_){background:#F2B84B!important;color:#12313B!important;border-color:#F2B84B!important}
+html[data-pg=flights] .ff-ans .lbtn.alt:not(#_):not(#_),html[data-pg=flights] .ff-ans a+a.lbtn:not(#_):not(#_){background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.5)!important}
+/* r3: deal cards hug their content, no dead space above buttons */
+
+#L3 .dlist .deal .ac:not(#_):not(#_){margin-top:auto!important;padding-top:16px;flex-direction:row!important;flex-wrap:wrap;gap:8px}
+/* r3: 1000-1199 livebox button on its own row; tool-way chips 4 across */
+@media(min-width:1000px) and (max-width:1199px){#L3 .livebox.thm-folded>.thm-open:not(#_):not(#_){grid-row:3;grid-column:1/-1;justify-self:start}
+ #L3 .livebox.thm-folded>.eatkm:not(#_):not(#_){grid-column:2/-1}}
+@media(min-width:641px) and (max-width:1199px){#qft .qfj-types:not(#_):not(#_):not(#_):not(#_){grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+/* r3: phone ways/faq heads match the other ?p= heads (text, then a full photo; no empty block) */
+@media(max-width:640px){html:is([data-pg=ways],[data-pg=faq]) body #L3 .q-phead .qwrap.phg:not(#_){min-height:0!important;display:block!important}
+ html:is([data-pg=ways],[data-pg=faq]) body #L3 .q-phead .phf:not(#_){position:relative!important;inset:auto!important;height:160px!important;margin-top:18px;transform:none!important;opacity:1!important}
+ html:is([data-pg=ways],[data-pg=faq],[data-pg=help]) body #L3 .q-phead .pht:not(#_),html:is([data-pg=ways],[data-pg=faq],[data-pg=help]) body #L3 .q-phead .pht *:not(#_){text-align:left!important;margin-left:0!important}
+ html:is([data-pg=ways],[data-pg=faq]) body #L3 .q-phead .phf:not(#_)::after{display:none}}
+/* r3: breathing room between a panel's words and its buttons on phone */
+@media(max-width:999px){main.pg .th-split .pnh:not(#_){margin-bottom:16px}main.pg .th-split .pnh p:last-child:not(#_){margin-bottom:0}}
+/* r3: split panels: heading column follows the reader down long lists */
+@media(min-width:1300px){main.pg .th-split:not(.g2 .th-split)>.pnh:not(#_){position:sticky;top:96px;align-self:start}}
+/* r3: everything lines up with the header edge (104-1496 at 1600) */
+#L3 .stk .pin:not(#_):not(#_){max-width:1440px!important;padding-left:24px!important;padding-right:24px!important}
+#L3 .qwrap:not(#_){max-width:1488px!important}
+#L3 .wtrack:not(#_):not(#_){padding-left:max(24px,calc((100vw - 1392px)/2))!important;padding-right:max(24px,calc((100vw - 1392px)/2))!important;scroll-padding-left:max(24px,calc((100vw - 1392px)/2))!important}
+/* r3: tile and hero text always on a dark enough scrim */
+#L3 .pgc:not(#_)::after{background:linear-gradient(rgba(8,20,24,.38) 0%,rgba(8,20,24,.7) 40%,rgba(8,20,24,.9) 100%)!important}
+#L3 .pgc h3:not(#_),#L3 .pgc p:not(#_){text-shadow:0 1px 3px rgba(0,0,0,.45)}
+@media(min-width:901px){html[data-pg=deals] body #L3 .q-phead .phf:not(#_)::after{background:linear-gradient(270deg,rgba(18,49,59,.96) 0%,rgba(18,49,59,.9) 45%,rgba(18,49,59,.25) 75%)!important}}
+html[data-pg=faq] body #L3 .q-phead .pht p:not(#_){text-shadow:0 1px 4px rgba(0,0,0,.6)}
+/* r3: phone: app screenshot big enough to read */
+@media(max-width:640px){html body #L3 .m-parts .pstage:not(#_):not(#_){height:472px!important}html body #L3 .m-parts .phone:not(#_):not(#_){width:236px!important;height:472px!important}}
+@media(max-width:640px){html[data-pg=app] body #L3 .q-break p:not(#_):not(#_){display:none!important}}
+/* r3: one footer legal row on every page */
+footer .ftx:not(#_){grid-column:1/-1;flex:0 0 100%;margin-top:18px!important;padding-top:18px!important;border-top:1px solid rgba(255,255,255,.2)!important;display:grid;gap:10px}
+footer .ftx nav:not(#_){display:flex;flex-wrap:wrap;gap:0 20px}footer .ftx a:not(#_){text-decoration:underline;font-weight:700}
+footer .ftx p:not(#_){font-size:14px!important;max-width:860px;opacity:.9}
+/* r3: money check list matches the good-to-know cards */
+#mMove .autips{list-style:none;margin:10px 0 6px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#mMove .autips li{background:#fff;border-left:4px solid #12313B;border-radius:4px;padding:12px 14px;font-size:15px;line-height:1.45;color:#22343A}
+#mMove .autips b{display:block;color:#0F2A31}
+@media(max-width:640px){#mMove .autips{grid-template-columns:1fr}}
+#mTips .autips li:not(#_){background:#fff;border-radius:4px}
+html[data-pg=flights] body .ff-ans a.lbtn.ghost:not(#_):not(#_):not(#_){background:transparent!important;color:#fff!important;border:1px solid rgba(242,184,75,.85)!important}
+
+#mMove .autips a{display:inline-block;padding:13px 0;margin:-13px 0}
+#L3 .wayrow .lab:not(#_):not(#_),.wayrow .lab:not(#_){color:rgba(255,255,255,.85)!important}
+/* r4: home at 1000-1299: form gets the full width under the headline */
+@media(max-width:1299px){section#top.hero .hero-l:not(#_):not(#_):not(#_){grid-template-columns:minmax(0,1fr)!important}section#top.hero .hero-l>#tripbar:not(#_){grid-column:1!important;grid-row:auto!important}}
+/* r4: More menu always readable */
+html body header .nmore>summary:not(#_):not(#_),html body header .nmore:not(#_):not(#_){color:#fff!important}
+@media(max-width:1299px){section#top.hero #tripbar:not(#_):not(#_){margin-top:22px!important}}
+/* r4: flights header: full-bleed photo behind the words (its own recipe, not photo-beside) */
+html[data-pg=flights] section.pg-h:not(#_){position:relative!important;overflow:hidden}
+html[data-pg=flights] section.pg-h .pgg:not(#_),html[data-pg=flights] section.pg-h .wrap:not(#_){position:static!important}
+html[data-pg=flights] section.pg-h .pgf:not(#_):not(#_){display:block!important;position:absolute!important;inset:0!important;margin:0!important;width:auto!important;height:auto!important;max-width:none!important;border-radius:0!important;z-index:0;box-shadow:none!important;border:0!important}
+html[data-pg=flights] section.pg-h .pgf img:not(#_):not(#_){width:100%!important;height:100%!important;object-fit:cover;object-position:50% 72%;border-radius:0!important;aspect-ratio:auto!important;transform:scaleX(-1);filter:saturate(.75)}
+html[data-pg=flights] section.pg-h .pgf:not(#_)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,49,59,.95) 0%,rgba(18,49,59,.86) 46%,rgba(18,49,59,.25) 64%,rgba(18,49,59,0) 80%)}
+html[data-pg=flights] section.pg-h .pgf figcaption:not(#_):not(#_){position:absolute!important;right:24px;left:auto!important;bottom:14px;top:auto!important;z-index:2}
+html[data-pg=flights] section.pg-h .pgt:not(#_){position:relative;z-index:1}
+html[data-pg=flights] body section.pg-h .pgf img:not(#_):not(#_):not(#_){position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;min-height:0!important}
+html[data-pg=flights] body section.pg-h .pgf:not(#_):not(#_):not(#_){aspect-ratio:auto!important;height:100%!important}
+/* r4: meaning lines for the numbers in the app screens */
+#L3 .m-parts .pst .pstep:nth-child(4):not(#_):not(#_):after{content:"Real screens from the app. \"Trust\" (0 to 100) shows how well a route's monthly pattern has held up in past years; \"Trust 25+\" hides routes below 25. \"Smart pick\" puts the quietest, most reliable months first."}
+#L3 .m-parts .pst .pstep:nth-child(5):not(#_):not(#_):after{content:"Real screens from the app. \"Trust\" (0 to 100) shows how well a route's monthly pattern has held up in past years. \"/mo\" is passengers a month on that route."}
+/* r4: a lone visible panel in a two-up row takes the full row */
+main.pg .g2:has(>.panel[style*="display: none"]) > .panel:not(#_):not(#_):not(#_):not(#_){grid-column:1/-1!important}
+@media(min-width:1000px) and (max-width:1299px){main.pg .g2:has(>.panel[style*="display: none"]):not(#_):not(#_):not(#_):not(#_){display:block!important}}
+/* r4: link arrows never wrap alone */
+main.pg a.lbtn:not(#_),main.pg .wsrc a:not(#_){white-space:nowrap}
+/* r4: flat website buttons and tidy step titles */
+#L3 a:not(#_):not(#_),#L3 button:not(#_):not(#_),main.pg a.lbtn:not(#_),main.pg button:not(#_){box-shadow:none!important}
+#L3 .stk .stp h3:not(#_):not(#_){line-height:1.25!important}
+html[data-pg=plan] body #L3 section.q-planhead:not(#_):not(#_){padding-bottom:14px!important}html[data-pg=plan] body #L3 section.stk:not(#_):not(#_){padding-top:14px!important}
+/* r4: phone plan: counts are hidden there, so is the note about them */
+@media(max-width:640px){#L3 .stk:not(#_):not(#_)::after{display:none!important}}
+/* r4: star buttons readable on any photo */
+#L3 .wc .star:not(#_),#L3 .wc button[aria-label*="tar"]:not(#_),#L3 .wc .wstar:not(#_){background:rgba(18,49,59,.82)!important;color:#F2B84B!important;border-color:rgba(255,255,255,.4)!important}
+/* r4: Pick-a-page tiles: titles all sit on one line from the bottom */
+#L3 .pgc:not(#_):not(#_){display:flex!important;flex-direction:column;justify-content:flex-end}
+#L3 .pgc>div:not(#_):not(#_){margin-top:auto}
+#L3 .pgc>div p:not(#_){min-height:2.9em}
+/* r4: FAQ header words on a dark enough ground */
+@media(min-width:641px){html[data-pg=faq] body #L3 .q-phead .phf:not(#_)::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(18,49,59,.55),rgba(18,49,59,.82))!important;display:block!important}}
+#L3 .pgc:not(#_):not(#_):not(#_){align-items:stretch!important}#L3 .pgc>div:not(#_):not(#_):not(#_){width:100%!important;max-width:none!important;box-sizing:border-box;margin-left:0!important;margin-right:0!important}
+@media(min-width:641px){html[data-pg=faq] body #L3 .q-phead .phf:not(#_):not(#_)::after{z-index:1!important}html[data-pg=faq] body #L3 .q-phead .pht:not(#_):not(#_){position:relative;z-index:2}}
+/* r4: weather header: words first, then a wide harbour panorama across the page (third head recipe) */
+@media(min-width:1300px){html[data-pg=weather] body section.pg-h .pgf:not(#_):not(#_)::after,html[data-pg=weather] body section.pg-h .pgf:not(#_):not(#_)::before{display:none!important}html[data-pg=weather] body section.pg-h .pgf:not(#_):not(#_),html[data-pg=weather] body section.pg-h .pgf img:not(#_):not(#_){-webkit-mask-image:none!important;mask-image:none!important}
+html[data-pg=weather] body section.pg-h .pgg:not(#_):not(#_){display:block!important}
+ html[data-pg=weather] body section.pg-h .pgt:not(#_):not(#_){max-width:none;display:grid!important;grid-template-columns:minmax(0,820px) 1fr;column-gap:40px;align-items:end}html[data-pg=weather] body section.pg-h .pgt>*:not(#_){grid-column:1}html[data-pg=weather] body section.pg-h .pgt>.pick:not(#_):not(#_){grid-column:2;grid-row:1/4;justify-self:end;align-self:end;width:300px}
+ html[data-pg=weather] body section.pg-h .pgf:not(#_):not(#_):not(#_){display:block!important;position:relative!important;width:100%!important;max-width:none!important;height:230px!important;aspect-ratio:auto!important;margin:26px 0 0!important}
+ html[data-pg=weather] body section.pg-h .pgf img:not(#_):not(#_):not(#_){width:100%!important;height:100%!important;object-fit:cover;object-position:50% 55%;aspect-ratio:auto!important}}
+@media(min-width:641px) and (max-width:1299px){main.pg .tdg:not(#_):not(#_):not(#_){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* r5: app head photo fills its column to the content edge */
+@media(min-width:901px){html[data-pg=app] body #L3 .q-phead .phf:not(#_):not(#_){width:100%!important;justify-self:stretch!important}
+ html[data-pg=app] body #L3 .q-phead .phf img:not(#_):not(#_){height:340px!important}}
+#L3 .q-phead .qwrap.phg:not(#_):not(#_){max-width:1488px!important}
+html[data-pg=app] body #L3 .q-break .tag-glass:not(#_):not(#_){display:none!important}
+#fly .fl-eb:not(#_):not(#_){display:inline-flex!important;align-items:center;gap:8px;background:rgba(8,22,28,.62);padding:5px 12px 5px 5px;border-radius:4px}
+/* r5: phone home: no dark gap above the planner */
+@media(max-width:640px){section#top.hero .wrap:not(#_):not(#_):not(#_){padding-top:36px!important}}
+/* r5: phone deals: cards same height, short descriptions */
+@media(max-width:640px){html body #L3 .dlist>li.deal:not(#_):not(#_):not(#_){align-self:stretch!important}
+ #L3 .dlist .deal .ac:not(#_):not(#_):not(#_){margin-top:auto!important;padding-top:14px}
+ #L3 .dlist .deal p:not(#_):not(#_),#L3 .dlist .deal .what:not(#_){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
+/* r5: flights photo covers the right half only, so the source stays sharp */
+@media(min-width:1000px){html[data-pg=flights] body section.pg-h .pgf:not(#_):not(#_):not(#_){left:auto!important;right:0!important;width:52%!important}
+ html[data-pg=flights] body section.pg-h .pgf:not(#_):not(#_)::after{background:linear-gradient(90deg,rgba(29,85,105,1) 0%,rgba(29,85,105,.55) 22%,rgba(29,85,105,0) 45%)!important}
+ html[data-pg=flights] body section.pg-h .pgf img:not(#_):not(#_):not(#_){transform:none!important;filter:none!important;object-position:20% 70%!important}}
+/* r5: weather app rows share fixed columns, with or without a rating */
+@media(min-width:1200px){#wApps .apps>.wapp:not(#_):not(#_):not(#_){grid-template-columns:230px minmax(0,1fr) 170px!important}}
+/* r5: help problem tabs on one line; tools directory rows breathe; buttons have side room */
+
+main.pg .tdc:not(#_){margin-bottom:26px}
+main.pg a.lbtn:not(#_):not(#_),#L3 .lbtn:not(#_):not(#_){padding-left:22px!important;padding-right:22px!important}
+/* r5: ways cards: words always on a dark ground */
+#L3 .wc .wcc:not(#_):not(#_){background:linear-gradient(rgba(8,20,24,0),rgba(8,20,24,.78) 30%,rgba(8,20,24,.92))!important}
+#L3 .wc:not(#_)::after{background:linear-gradient(rgba(8,20,24,.15),rgba(8,20,24,.55) 45%,rgba(8,20,24,.9))!important}
+/* r5: help "What happened?" is a dropdown up to 1299 wide (five long labels don't fit a narrow column) */
+@media(min-width:641px){#L3 .q-kit .thm-sel.thm-sel-ph:has(+.kseg):not(#_):not(#_):not(#_){display:flex!important;flex-direction:column;align-items:stretch;gap:6px;font-weight:700;margin:6px 0 10px}
+ #L3 .q-kit .thm-sel.thm-sel-ph:has(+.kseg) select:not(#_){min-height:48px;width:100%;padding:10px 12px;border-radius:4px;border:1px solid rgba(18,49,59,.3);background:#fff;color:#14262C;font:inherit;font-weight:600}
+ #L3 .q-kit .kseg.thm-selrow-ph:not(#_):not(#_):not(#_):not(#_){display:none!important}}
+@media(max-width:640px){main.pg .tdc button span:not(#_):not(#_){display:block!important;font-size:13px;line-height:1.35}}
+
+/* r6: top deal cards: equal height, buttons on one line at the bottom, text trimmed to a steady length */
+#L3 .dlist>li.deal:nth-child(-n+3) p:not(#_):not(#_){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* r6 A7: website controls, not app chips */
+/* Ways: "Who's going" is a plain checkbox list */
+#L3 .qchips:not(#_):not(#_){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px 28px!important;overflow:visible!important}
+@media(max-width:999px){#L3 .qchips:not(#_):not(#_){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+#L3 .qchips .chip:not(#_):not(#_):not(#_){background:transparent!important;border:0!important;border-bottom:1px solid rgba(18,49,59,.14)!important;border-radius:0!important;box-shadow:none!important;justify-content:flex-start!important;text-align:left!important;padding:10px 0!important;min-height:44px;gap:12px!important;color:#12313B!important;font-weight:600;white-space:normal}
+#L3 .qchips .chip svg:not(#_):not(#_),#L3 .qchips .chip .ico:not(#_){display:none!important}
+#L3 .qchips .chip:not(#_):not(#_)::before{content:"";flex:none;width:20px;height:20px;border:2px solid #12313B;border-radius:3px;background:#fff;box-sizing:border-box}
+#L3 .qchips .chip[aria-pressed=true]:not(#_):not(#_)::before,#L3 .qchips .chip.on:not(#_):not(#_)::before{background:#12313B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23F2B84B' stroke-width='3'/%3E%3C/svg%3E") center/16px no-repeat}
+/* Ways activity photos: square tick box, not a round app ring */
+#L3 .bento .bt i:not(#_):not(#_){border-radius:3px!important}
+/* Home "Your way": text tabs with an underline, not boxed chips */
+.wayrow .wchips>*:not(#_):not(#_):not(#_){background:transparent!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;color:#fff!important;box-shadow:none!important;font-weight:600}
+.wayrow .wchips>.on:not(#_):not(#_):not(#_),.wayrow .wchips>[aria-pressed=true]:not(#_):not(#_):not(#_){border-bottom-color:#F2B84B!important;color:#F2B84B!important;background:transparent!important}
+.wayrow .wchips>* svg:not(#_):not(#_){display:none!important}
+/* Tools: ways to travel as a plain list with a star at the end */
+#qft .qfj-types>*:not(#_):not(#_):not(#_){background:transparent!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.22)!important;border-radius:0!important;box-shadow:none!important}
+#qft .qfj-types>* *:not(#_):not(#_){border-radius:0!important;background:transparent!important;border-color:transparent!important}
+/* r6: phone home: quick links and figures stack inside the margins instead of running off the edge */
+@media(max-width:640px){.shorts>.wrap:not(#_):not(#_):not(#_){display:grid!important;grid-template-columns:1fr!important;gap:8px!important;overflow:visible!important;padding-left:18px!important;padding-right:18px!important}
+ .shorts>.wrap>.short:not(#_):not(#_){width:auto!important;min-width:0!important;flex:none!important}
+ .band>.wrap:not(#_):not(#_):not(#_){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 18px!important;overflow:visible!important;padding-left:18px!important;padding-right:18px!important}
+ .band>.wrap>.stat:not(#_):not(#_){width:auto!important;min-width:0!important;flex:none!important;border:0!important;padding:0!important}
+ .band>.wrap>.stat:last-child:not(#_):not(#_){grid-column:1/-1}}
+/* r6: phone page tiles: two across, readable titles, short line hidden */
+@media(max-width:640px){#L3 .pgrid:not(#_):not(#_):not(#_){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #L3 .pgc:not(#_):not(#_):not(#_){min-height:132px!important;height:auto!important}
+ #L3 .pgc>div:not(#_):not(#_):not(#_){padding:14px!important}
+ #L3 .pgc h3:not(#_):not(#_){font-size:19px!important;line-height:1.15!important}
+ #L3 .pgc p:not(#_):not(#_){display:none!important}
+ #L3 .pgc .go:not(#_):not(#_){margin-top:10px}}
+/* r6: deals likes are tick boxes at every width; on phone a two-column list, not a swipe row */
+#dlLikes.chips-row>button:not(#_):not(#_):not(#_){gap:10px!important;min-height:44px;color:#12313B!important;font-weight:600}
+@media(max-width:640px){#dlLikes.chips-row:not(#_):not(#_):not(#_){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible!important;gap:0 16px!important}
+ #dlLikes.chips-row>button:not(#_):not(#_):not(#_)::before{content:"";flex:none;width:20px;height:20px;border:2px solid #12313B;border-radius:3px;background:#fff;box-sizing:border-box}
+ #dlLikes.chips-row>button[aria-pressed=true]:not(#_):not(#_):not(#_)::before{background:#12313B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23F2B84B' stroke-width='3'/%3E%3C/svg%3E") center/16px no-repeat}
+ #L3 .q-phead .pnav:not(#_):not(#_){padding-left:18px!important;scroll-padding-left:18px!important}
+ #fly .fl-eb:not(#_):not(#_):not(#_){background:none!important;padding:0!important}}
+@media(max-width:640px){#dlLikes.chips-row>button:not(#_):not(#_):not(#_){white-space:normal!important;text-align:left!important;min-width:0!important;width:auto!important;font-size:15px}}
+@media(max-width:640px){.fly-how:not(#_):not(#_):not(#_){display:block!important}.fly-how>div:not(#_):not(#_){width:auto!important;max-width:none!important}}
+@media(min-width:901px){html[data-pg=app] body #L3 .q-phead .phf:not(#_):not(#_):not(#_){height:340px!important;aspect-ratio:auto!important}html[data-pg=app] body #L3 .q-phead .phf img:not(#_):not(#_):not(#_){height:100%!important}}
+@media(min-width:641px) and (max-width:1299px){html[data-pg=app] body #L3 section.m-cta:not(#_):not(#_){min-height:340px!important}}
+/* R7: Who's going = 12 options, even rows at every width */
+/* R7: phone figures = one even list, number left, meaning right */
+@media(max-width:640px){.band>.wrap:not(#_):not(#_):not(#_):not(#_){grid-template-columns:1fr!important;gap:0!important}
+ .band>.wrap>.stat:not(#_):not(#_):not(#_){display:flex!important;align-items:baseline!important;justify-content:space-between!important;gap:12px!important;padding:11px 0!important;border-bottom:1px solid rgba(255,255,255,.2)!important;text-align:left!important}
+ .band>.wrap>.stat:last-child:not(#_):not(#_):not(#_){grid-column:auto;border-bottom:0!important}
+ .band>.wrap>.stat>span:not(#_):not(#_){text-align:right!important;margin:0!important}}
+/* R7: deal cards share row lines (subgrid), so title, box and buttons line up with no empty band; values wrap, never cut */
+#L3 .dlist .deal .sv b:not(#_),#L3 .dlist .deal .sv strong:not(#_){display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;white-space:normal!important;text-overflow:clip!important}
+@media(min-width:641px){#L3 .dlist>li.deal:nth-child(-n+3):not(#_):not(#_):not(#_){display:grid!important;grid-template-rows:subgrid!important;grid-row:span 4!important;row-gap:14px!important;align-content:start!important;grid-template-columns:minmax(0,1fr)!important}
+ #L3 .dlist>li.deal:nth-child(-n+3)>*:not(#_):not(#_){grid-column:1/-1!important}
+ #L3 .dlist>li.deal:nth-child(-n+3)>.sv:not(#_):not(#_){align-self:start!important;justify-self:start!important;margin:0!important}
+ #L3 .dlist>li.deal:nth-child(-n+3)>.ac:not(#_):not(#_):not(#_):not(#_){margin-top:0!important;padding-top:2px!important;align-self:end!important}}
+@media(max-width:640px){#L3 .dlist>li.deal:nth-child(-n+3)>.sv:not(#_):not(#_){margin-top:auto!important}
+ #L3 .dlist>li.deal:nth-child(-n+3)>.ac:not(#_):not(#_):not(#_):not(#_){margin-top:14px!important;padding-top:0!important}}
+/* R7: phone: no page-button strip under the head (the menu button holds every page) */
+@media(max-width:640px){#L3 .q-phead .pnav:not(#_):not(#_):not(#_){display:none!important}}
+/* R7: Day by day kinds: equal tabs that wrap, never cut off */
+main.pg #best .chips-row:not(#_):not(#_):not(#_){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0 14px!important;overflow:visible!important;flex-wrap:nowrap!important;mask-image:none!important;-webkit-mask-image:none!important}
+main.pg #best .chips-row>button:not(#_):not(#_):not(#_){white-space:normal!important;text-align:left!important;justify-content:flex-start!important;align-items:flex-end!important;min-width:0!important;width:auto!important;flex:none!important;line-height:1.3!important;padding-left:2px!important;padding-right:2px!important}
+@media(max-width:640px){main.pg #best .chips-row:not(#_):not(#_):not(#_){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* R7 A5: Day by day leads with its own trip kit (actions), not a photo */
+html[data-pg=trip] body section.pg-h .pgg:not(#_):not(#_):not(#_){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,500px)!important;gap:56px!important;align-items:center!important}
+html[data-pg=trip] body section.pg-h .pga:not(#_){position:relative;z-index:1;background:#fff;color:#12313B;border-radius:4px;padding:24px 26px 22px;border-top:4px solid #F2B84B;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+html[data-pg=trip] .pga-h:not(#_){display:block;font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#1D5569}
+html[data-pg=trip] .pga-p:not(#_):not(#_){font-size:15px!important;line-height:1.5!important;color:#3B5560!important;margin:6px 0 16px!important;max-width:none!important}
+html[data-pg=trip] .pga .tbar:not(#_):not(#_){display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;margin:0!important}
+html[data-pg=trip] .pga .tbar .lbtn:not(#_):not(#_):not(#_){width:100%!important;margin:0!important;justify-content:center!important;text-align:center!important;white-space:normal!important;min-height:48px;padding:10px 14px!important}
+html[data-pg=trip] .pga .tbar #bAdd:not(#_):not(#_):not(#_){background:#F2B84B!important;color:#12313B!important;border-color:#F2B84B!important}
+html[data-pg=trip] .pga .tbar .st:not(#_){grid-column:1/-1;font-size:14px;color:#3B5560}
+html[data-pg=trip] .pga .tbar .st:empty:not(#_){display:none}
+@media(max-width:999px){html[data-pg=trip] body section.pg-h .pgg:not(#_):not(#_):not(#_){grid-template-columns:minmax(0,1fr)!important;gap:22px!important}}
+@media(max-width:640px){html[data-pg=trip] body section.pg-h .pga:not(#_){padding:18px 16px}}
+html[data-pg=trip] body section.pg-h .pgt:not(#_):not(#_){max-width:none!important}
+html[data-pg=trip] body section.pg-h .pgt h1:not(#_):not(#_){max-width:none!important}
+@media(min-width:1300px){main.pg #best .chips-row:not(#_):not(#_):not(#_):not(#_){grid-template-columns:repeat(4,auto)!important;justify-content:start!important;gap:0 30px!important}}
+/* R7 A5: Money leads with one full-width photo and centred words (no side photo like Tools) */
+@media(min-width:641px){html[data-pg=money] body section.pg-h:not(#_):not(#_){position:relative!important;overflow:hidden!important}
+ html[data-pg=money] body section.pg-h .pgg:not(#_):not(#_):not(#_){display:block!important;position:static!important}
+ html[data-pg=money] body section.pg-h .wrap:not(#_):not(#_){position:static!important}
+ html[data-pg=money] body section.pg-h .pgf:not(#_):not(#_):not(#_){display:block!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;max-width:none!important;margin:0!important;border-radius:0!important;box-shadow:none!important;z-index:0;aspect-ratio:auto!important}
+ html[data-pg=money] body section.pg-h .pgf img:not(#_):not(#_):not(#_){position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:50% 60%!important;border-radius:0!important;aspect-ratio:auto!important;transform:none!important;filter:none!important}
+ html[data-pg=money] body section.pg-h .pgf:not(#_):not(#_)::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;background:linear-gradient(180deg,rgba(18,49,59,.72) 0%,rgba(18,49,59,.62) 45%,rgba(18,49,59,.86) 100%)!important;-webkit-mask-image:none!important;mask-image:none!important}
+ html[data-pg=money] body section.pg-h .pgf figcaption:not(#_):not(#_){position:absolute!important;right:24px!important;left:auto!important;bottom:14px!important;top:auto!important;z-index:2}
+ html[data-pg=money] body section.pg-h .pgt:not(#_):not(#_):not(#_){position:relative!important;z-index:1;max-width:860px!important;margin:0 auto!important;text-align:center!important;padding:64px 0 72px!important}
+ html[data-pg=money] body section.pg-h .pgt .crumb:not(#_):not(#_){justify-content:center!important}
+ html[data-pg=money] body section.pg-h .pgt p:not(#_):not(#_){margin-left:auto!important;margin-right:auto!important;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+ html[data-pg=money] body section.pg-h .pgt h1:not(#_):not(#_){text-shadow:0 2px 18px rgba(0,0,0,.35)}
+ html[data-pg=money] body section.pg-h .pick:not(#_):not(#_){display:flex!important;justify-content:center!important}}
+/* R7 A5: Questions leads with words only on the light page colour: a reading page, not another photo head */
+@media(min-width:641px){html[data-pg=faq] body #L3 .q-phead:not(#_):not(#_):not(#_){background:#F6F1E7!important;background-image:none!important;color:#12313B!important;min-height:0!important;height:auto!important}
+ html[data-pg=faq] body #L3 .q-phead .phf:not(#_):not(#_):not(#_){display:none!important}
+ html[data-pg=faq] body #L3 .q-phead .phg:not(#_):not(#_):not(#_){display:block!important;min-height:0!important;height:auto!important;padding:64px 24px 34px!important;position:relative!important;border-bottom:1px solid rgba(18,49,59,.16)}
+ html[data-pg=faq] body #L3 .q-phead .pht:not(#_):not(#_):not(#_){position:relative!important;inset:auto!important;transform:none!important;text-align:left!important;max-width:1000px!important;margin:0!important;padding:0!important;color:#12313B!important;background:none!important}
+ html[data-pg=faq] body #L3 .q-phead .pht h1:not(#_):not(#_):not(#_){color:#12313B!important;text-shadow:none!important;text-align:left!important;margin-left:0!important}
+ html[data-pg=faq] body #L3 .q-phead .pht .qlead:not(#_):not(#_):not(#_){color:#3B5560!important;text-shadow:none!important;text-align:left!important;margin-left:0!important;max-width:720px!important}
+ html[data-pg=faq] body #L3 .q-phead .crumb:not(#_):not(#_):not(#_){justify-content:flex-start!important}
+ html[data-pg=faq] body #L3 .q-phead .crumb *:not(#_):not(#_):not(#_){color:#12313B!important;text-shadow:none!important}
+ html[data-pg=faq] body #L3 .q-phead .phg::after:not(#_),html[data-pg=faq] body #L3 .q-phead::after{display:none!important}}
+@media(min-width:641px){html[data-pg=faq] body #L3 .q-phead .phg:not(#_):not(#_):not(#_):not(#_){max-width:none!important;margin:0!important;padding:52px max(40px,calc((100vw - 1392px)/2)) 34px!important;border-bottom:0}}
+/* R7 A5: Tools leads with a split headline (big title left, words and place right), no photo: unlike Help */
+@media(min-width:1000px){html[data-pg=tools] body section.pg-h:not(#_):not(#_){position:relative!important;overflow:hidden!important}
+ html[data-pg=tools] body section.pg-h .wrap:not(#_):not(#_),html[data-pg=tools] body section.pg-h .pgg:not(#_):not(#_){position:static!important}
+ html[data-pg=tools] body section.pg-h .pgf:not(#_):not(#_):not(#_){display:block!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;max-width:none!important;margin:0!important;border-radius:0!important;box-shadow:none!important;z-index:0;aspect-ratio:auto!important}
+ html[data-pg=tools] body section.pg-h .pgf img:not(#_):not(#_):not(#_){position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:50% 40%!important;border-radius:0!important;aspect-ratio:auto!important;transform:none!important}
+ html[data-pg=tools] body section.pg-h .pgf:not(#_):not(#_)::after{content:""!important;display:block!important;position:absolute!important;inset:0!important;background:linear-gradient(90deg,rgba(18,49,59,.9) 0%,rgba(18,49,59,.62) 52%,rgba(18,49,59,.86) 100%)!important;-webkit-mask-image:none!important;mask-image:none!important}
+ html[data-pg=tools] body section.pg-h .pgf figcaption:not(#_):not(#_){position:absolute!important;right:24px!important;left:auto!important;bottom:14px!important;top:auto!important;z-index:2}
+ html[data-pg=tools] body section.pg-h .pgt:not(#_):not(#_):not(#_):not(#_):not(#_){z-index:1}
+ html[data-pg=tools] body section.pg-h .pgt h1:not(#_):not(#_),html[data-pg=tools] body section.pg-h .pgt p:not(#_):not(#_){text-shadow:0 2px 14px rgba(0,0,0,.4)}
+ html[data-pg=tools] body section.pg-h .pgg:not(#_):not(#_):not(#_){display:block!important;min-height:0!important}
+ html[data-pg=tools] body section.pg-h .pgt:not(#_):not(#_):not(#_){display:grid!important;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)!important;column-gap:56px!important;align-items:end!important;max-width:none!important;width:auto!important;margin:0!important;padding:34px 0 44px!important;position:relative!important;left:auto!important;right:auto!important}
+ html[data-pg=tools] body section.pg-h .pgt>.crumb:not(#_):not(#_){grid-column:1/-1;margin-bottom:10px}
+ html[data-pg=tools] body section.pg-h .pgt>h1:not(#_):not(#_){grid-column:1;grid-row:2/4;margin:0!important;max-width:none!important}
+ html[data-pg=tools] body section.pg-h .pgt>p:not(#_):not(#_){grid-column:2;grid-row:2;margin:0 0 18px!important;max-width:none!important}
+ html[data-pg=tools] body section.pg-h .pgt>.pick:not(#_):not(#_){grid-column:2;grid-row:3;margin:0!important}}
+@media(max-width:1199px){#qft .qfj-types>*:last-child:nth-child(7):not(#_):not(#_):not(#_){grid-column:1/-1!important;justify-content:center!important}}
+/* R7: the builder on home reads as the same trip as the bar in the film, ready to change */
+body #tripbar.tripbar:not(#_):not(#_)::before{content:"Your trip so far. Change anything, then update.";grid-column:1/-1;display:block;font-size:14px;font-weight:700;color:#12313B;letter-spacing:0;padding:2px 2px 4px}
+@media(min-width:1000px){html[data-pg=flights] body section.pg-h .pgt>p:not(#_):not(#_):not(#_){max-width:min(600px,calc(48vw - 48px))!important}}
+/* R7: page tiles: titles line up at the top of every tile, buttons at the bottom; even dark scrim for the words */
+@media(min-width:641px){#L3 .pgc:not(#_):not(#_):not(#_):not(#_){justify-content:flex-start!important}
+ #L3 .pgc>div:not(#_):not(#_):not(#_):not(#_){margin-top:0!important;flex:1 1 auto!important;display:flex!important;flex-direction:column!important}
+ #L3 .pgc>div p:not(#_):not(#_){min-height:0!important}
+ #L3 .pgc>div .go:not(#_):not(#_):not(#_){margin-top:auto!important;align-self:flex-start}
+ #L3 .pgc>div>*:nth-last-child(2):not(#_){margin-bottom:14px}}
+#L3 .pgc:not(#_):not(#_)::after{background:linear-gradient(rgba(8,20,24,.78) 0%,rgba(8,20,24,.7) 50%,rgba(8,20,24,.88) 100%)!important}
+@media(min-width:641px) and (max-width:1299px){#L3 .pgc:not(#_):not(#_):not(#_):not(#_){height:auto!important}#L3 .pgc>div p:not(#_):not(#_):not(#_){min-height:4.4em!important}}
+/* R7: ways carousel sits inside the page edges: four whole cards on a laptop, the bar under them */
+#L3 .pin>.wbar:not(#_):not(#_):not(#_){position:relative!important;left:auto!important;right:auto!important;margin-left:max(24px,calc((100vw - 1392px)/2))!important;margin-right:0!important;width:calc(100% - 2*max(24px,calc((100vw - 1392px)/2)))!important;max-width:none!important}
+@media(min-width:1300px){#L3 .pin>.wbar:not(#_):not(#_):not(#_):not(#_){width:min(1392px,calc(100% - 48px))!important;margin-left:auto!important;margin-right:auto!important}}
+/* R7: Granite Belt phone cards: one steady height, no tall empty band under the row */
+@media(max-width:640px){#L3 .gb-grid:not(#_):not(#_){align-items:stretch!important}
+ #L3 .gb-grid>.gb-card .gb-go:not(#_):not(#_){margin-top:auto!important}
+ #L3 .gb-grid>.gb-card:not(#_):not(#_){flex-direction:column!important}}
+@media(min-width:1000px) and (max-width:1299px){main.pg #mTips.th-split:not(#_):not(#_):not(#_):not(#_){display:block!important}main.pg #mTips.th-split>.pnh:not(#_):not(#_){margin-bottom:16px!important;max-width:none!important}}
+@media(max-width:640px){html[data-pg=trip] .pga-p:not(#_):not(#_):not(#_){display:none!important}
+ html[data-pg=trip] body section.pg-h .pga:not(#_):not(#_){padding:14px 14px 14px!important}
+ html[data-pg=trip] .pga-h:not(#_){margin-bottom:10px}
+ html[data-pg=trip] .pga .tbar .lbtn:not(#_):not(#_):not(#_):not(#_){min-height:44px!important;padding:8px 8px!important;font-size:14px!important;white-space:nowrap!important}
+ html[data-pg=trip] .pga .tbar .st:not(#_):not(#_){font-size:13px}}
+@media(max-width:640px){html[data-pg=trip] .pga .tbar .st:not(#_):not(#_):not(#_){display:none!important}}
+@media(min-width:1000px) and (max-width:1299px){html[data-pg=tools] body section.pg-h .pgt:not(#_):not(#_):not(#_):not(#_){padding:6px 0 20px!important}html[data-pg=tools] body section.pg-h .pgt>h1:not(#_):not(#_):not(#_){font-size:44px!important}}
+@media(min-width:1000px) and (max-width:1299px){html[data-pg=flights] body section.pg-h .pgf:not(#_):not(#_):not(#_):not(#_){width:44%!important}html[data-pg=flights] body section.pg-h .pgt>p:not(#_):not(#_):not(#_):not(#_){max-width:520px!important}}
+@media(min-width:1000px) and (max-width:1299px){html[data-pg=tools] body section.pg-h .pgt:not(#_):not(#_):not(#_):not(#_){grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;column-gap:40px!important}}
+/* R8: travel-way rows end level: 4 across, the "all ways" link takes the last two places */
+@media(min-width:641px) and (max-width:1199px){#qft .qfj-types>*:last-child:nth-child(7):not(#_):not(#_):not(#_):not(#_){grid-column:span 2!important;justify-self:stretch!important;width:100%!important;text-align:left!important;padding-left:13px!important}}
+/* R8: Day by day kit card opens with its photo */
+html[data-pg=trip] .pga-f:not(#_):not(#_){position:relative;display:block;margin:-24px -26px 18px;height:170px;overflow:hidden;border-radius:0}
+html[data-pg=trip] .pga-f img:not(#_):not(#_){width:100%!important;height:100%!important;object-fit:cover;object-position:50% 55%;display:block;border-radius:0!important;max-height:none!important}
+html[data-pg=trip] .pga-f figcaption:not(#_):not(#_){position:absolute;left:12px;bottom:10px;background:rgba(18,49,59,.85);color:#fff;font-size:12px;font-weight:600;padding:4px 8px;border-radius:3px}
+@media(max-width:640px){html[data-pg=trip] .pga-f:not(#_):not(#_){margin:-14px -14px 12px;height:110px}}
+/* R8: Questions: light head with its photo set in on the right */
+@media(min-width:641px){html[data-pg=faq] body #L3 .q-phead .phg:not(#_):not(#_):not(#_):not(#_):not(#_){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,44%)!important;gap:48px!important;align-items:center!important}
+ html[data-pg=faq] body #L3 .q-phead .phf:not(#_):not(#_):not(#_):not(#_){display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:250px!important;margin:0!important;border-radius:4px!important;overflow:hidden!important;aspect-ratio:auto!important;max-width:none!important;z-index:0}
+ html[data-pg=faq] body #L3 .q-phead .phf img:not(#_):not(#_):not(#_):not(#_){position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:4px!important;transform:none!important;filter:none!important;opacity:1!important}
+ html[data-pg=faq] body #L3 .q-phead .phf:not(#_):not(#_):not(#_)::after,html[data-pg=faq] body #L3 .q-phead .phf:not(#_):not(#_):not(#_)::before{display:none!important}
+ html[data-pg=faq] body #L3 .q-phead .phf figcaption:not(#_):not(#_):not(#_){position:absolute!important;left:12px!important;bottom:10px!important;right:auto!important;top:auto!important;z-index:2}}
+/* R8: film chapter dots stay visible over any frame */
+#fly .fl-meter:not(#_){background:rgba(8,20,24,.55);padding:10px 7px;border-radius:999px}
+#fly .fl-meter span:not(#_):not(#_){box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+/* R8: deals phone: the top three keep their own height, no empty band */
+@media(max-width:640px){#L3 .dlist:not(#_):not(#_){align-items:flex-start!important}#L3 .dlist>li.deal:nth-child(-n+3)>.sv:not(#_):not(#_):not(#_){margin-top:0!important}}
+/* R8: flights phone: filter and sort rows both run full width in equal parts */
+@media(max-width:640px){main.pg .ff-tools>div:not(#_):not(#_){display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px!important;width:100%}main.pg .ff-tools>div>.wchip:not(#_):not(#_){width:100%!important;justify-content:center;text-align:center;white-space:normal}}
+/* R8: Ways "things to do" tiles: solid tick boxes */
+#L3 .bento .bt i:not(#_):not(#_){background:rgba(255,255,255,.95)!important;border:2px solid #fff!important;color:#12313B!important}
+/* R8: phone footer links: three even columns with room between */
+@media(max-width:640px){footer nav[aria-label=Footer]:not(#_):not(#_):not(#_){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0 16px!important;width:100%!important}}
+/* R8: deals phone: the filter is the same dropdown as on a laptop (no chip strip) */
+@media(max-width:640px){#L3 label.thm-sel:has(+#dlFilters):not(#_):not(#_){display:flex!important}#L3 #dlFilters.chips-row:not(#_):not(#_):not(#_){display:none!important}
+ #L3 .dlist>li.deal:nth-child(-n+3):not(#_):not(#_):not(#_){align-self:flex-start!important}}
+/* R8: every dropdown on the website looks like the PLACE picker */
+#L3 select:not(#_):not(#_),main.pg select:not(#_):not(#_){-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%2312313B' stroke-width='2.4'/%3E%3C/svg%3E") right 14px center/16px no-repeat!important;border:1px solid rgba(18,49,59,.3)!important;border-radius:4px!important;min-height:48px;padding:10px 42px 10px 14px!important;font-weight:600;color:#12313B!important;font-size:16px}
+html body #L3 select:not(#_):not(#_):not(#_),html body main.pg select:not(#_):not(#_):not(#_){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%2312313B' stroke-width='2.4'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 14px center!important;background-size:16px!important;padding-right:42px!important}
+@media(max-width:640px){html[data-pg=deals] #L3 .q-intro .qi1:not(#_):not(#_){font-size:17px!important;line-height:1.4!important}
+ html[data-pg=trip] .pga-f:not(#_):not(#_):not(#_){height:86px}}
+@media(max-width:640px){main.pg #best .chips-row>button:not(#_):not(#_):not(#_):not(#_){min-height:44px!important;padding-top:6px!important;padding-bottom:6px!important}
+ html[data-pg=trip] .pga-f:not(#_):not(#_):not(#_):not(#_){height:76px}}
+@media(max-width:640px){html[data-pg=flights] main.pg .ff-h p:not(#_):not(#_){font-size:14px!important;line-height:1.45!important}html[data-pg=flights] main.pg .ff-tools:not(#_):not(#_){gap:8px!important}}
+/* R8: help cards: the closing button sits at the foot of its card */
+@media(min-width:641px) and (max-width:1299px){#L3 .kgrid:not(#_):not(#_){align-items:start!important}}
+#L3 .kgrid>.kc:not(#_):not(#_){justify-content:flex-start!important}
+@media(max-width:640px){#L3 .pgc:not(#_):not(#_):not(#_):not(#_):not(#_){min-height:112px!important}}
+@media(max-width:640px){#L3 label.thm-sel:not(#_):not(#_):not(#_){flex-direction:row!important;align-items:center!important;gap:12px!important;width:100%!important;box-sizing:border-box}#L3 label.thm-sel>span:not(#_):not(#_){flex:none!important}#L3 label.thm-sel>select:not(#_):not(#_):not(#_){flex:1 1 auto!important;width:auto!important;max-width:none!important;min-width:0!important}}
+@media(min-width:641px) and (max-width:1299px){#L3 .dlist>li.deal .ac>a:not(#_):not(#_):not(#_),#L3 .dlist>li.deal .ac>button:not(#_):not(#_):not(#_){padding-left:12px!important;padding-right:12px!important;font-size:14px!important}#L3 .dlist>li.deal .ac:not(#_):not(#_):not(#_):not(#_){gap:6px!important;flex-wrap:nowrap!important}}
+/* R9: Help head is shorter (no stat row), and skips the pull-quote strip that Deals also uses */
+@media(min-width:1000px){html[data-pg=help] body #L3 .q-phead .phg:not(#_):not(#_):not(#_){min-height:300px!important}}
+html[data-pg=help] body #L3 .q-intro:not(#_):not(#_){display:none!important}
+/* R9: things-to-do tiles: an empty white box until picked, then a navy box with a gold tick */
+#L3 .bento .bt[aria-pressed=false] i svg:not(#_):not(#_){opacity:0!important}
+#L3 .bento .bt[aria-pressed=true] i:not(#_):not(#_):not(#_){background:#12313B!important;border-color:#F2B84B!important;color:#F2B84B!important}
+@media(min-width:641px) and (max-width:1199px){#wApps .apps>.wapp>b:not(#_):not(#_){font-size:15px!important;white-space:nowrap}#wApps .apps>.wapp:not(#_):not(#_):not(#_):not(#_){grid-template-columns:196px minmax(0,1fr) auto!important}}
+/* R9: Granite Belt: place notes and trip stops are shown in full, never cut with dots */
+body #L3 .q-gb .gb-wh:not(#_):not(#_){display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+/* R9: Questions photo runs to the page edge, the full height of the head */
+@media(min-width:641px){html[data-pg=faq] body #L3 .q-phead .phg:not(#_):not(#_):not(#_):not(#_):not(#_){align-items:stretch!important}
+ html[data-pg=faq] body #L3 .q-phead .pht:not(#_):not(#_):not(#_):not(#_){align-self:center!important}
+ html[data-pg=faq] body #L3 .q-phead .phf:not(#_):not(#_):not(#_):not(#_):not(#_){width:auto!important;align-self:stretch!important;height:auto!important;min-height:300px!important;margin:-78px calc(-1 * max(40px,calc((100vw - 1392px)/2))) -56px 0!important;border-radius:0!important}
+ html[data-pg=faq] body #L3 .q-phead .phf img:not(#_):not(#_):not(#_):not(#_):not(#_){border-radius:0!important}}
+input[type=date][data-empty]:not(:focus)::-webkit-datetime-edit{color:transparent}
+input[type=date][data-empty]:not(:focus){color:transparent}
+/* R10: button grids on small laptops: labels wrap inside the padding instead of touching the edges */
+@media(max-width:1199px){main.pg .pnb>a.lbtn:not(#_):not(#_):not(#_),main.pg .pnb>button.lbtn:not(#_):not(#_):not(#_){white-space:normal!important;padding:10px 14px!important;line-height:1.25!important;text-align:center!important;justify-content:center!important}}
+/* R10: things-to-do tiles: a clear outlined tick box with a dark backing, not a blank white square */
+#L3 .bento .bt i:not(#_):not(#_):not(#_){background:rgba(18,49,59,.55)!important;border:2px solid #fff!important;border-radius:4px!important;width:30px!important;height:30px!important}
+#L3 .bento .bt[aria-pressed=true] i:not(#_):not(#_):not(#_):not(#_){background:#F2B84B!important;border-color:#F2B84B!important;color:#12313B!important}
+@media(min-width:641px) and (max-width:1199px){#L3 .livebox.thm-folded>.thm-open:not(#_):not(#_):not(#_){justify-self:stretch!important;width:100%!important;text-align:center!important}}
+@media(max-width:640px){body #L3 .q-gb .gb-loops:not(#_){align-items:flex-start}body #L3 .q-gb .gb-loops>li:not(#_){align-self:flex-start}}
+@media(max-width:640px){#L3 .dlist>li.deal .wt:not(#_):not(#_){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}#L3 .dlist>li.deal>.ac:not(#_):not(#_){display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}#L3 .dlist>li.deal>.ac>a:not(#_):not(#_){margin:0}#L3 .dlist:not(#_):not(#_){align-items:stretch}#L3 .dlist>li.deal:not(#_):not(#_){align-self:stretch}#L3 .dlist>li.deal>.sv:not(#_):not(#_){margin-bottom:14px}}
+@media(max-width:640px){#L3 .dlist>li.deal>.ac>a:not(#_):not(#_):not(#_){flex:1 1 0;min-width:0;width:auto!important;white-space:nowrap;font-size:14px;padding:12px 8px;text-align:center;min-height:44px}}
+.band .stat b i:not(#_):not(#_){color:#FFD36E!important;font-style:normal}
+#L3 .q-ways .wc:not(#_):not(#_)::after{background:linear-gradient(rgba(8,20,24,0) 0%,rgba(8,20,24,0) 38%,rgba(8,20,24,.45) 70%,rgba(8,20,24,.7))!important}
+#L3 .q-ways .wc>.wcc:not(#_):not(#_){background:linear-gradient(rgba(8,20,24,0),rgba(8,20,24,.62) 38%,rgba(8,20,24,.86))!important}
+/* R11 money: its own body, headline over a 4-across card row (not heading-left like weather and trip) */
+@media(min-width:1000px){html[data-pg=money] main.pg :is(#mMove,#mTips).th-split:not(#_):not(#_):not(#_){display:block!important}html[data-pg=money] main.pg :is(#mMove,#mTips)>.pnh:not(#_):not(#_){display:flex;align-items:baseline;gap:24px;flex-wrap:wrap;margin:0 0 18px;max-width:none}html[data-pg=money] main.pg :is(#mMove,#mTips)>.pnh h2:not(#_){margin:0}html[data-pg=money] main.pg :is(#mMove,#mTips)>.pnh .sub:not(#_){margin:0;max-width:none}html[data-pg=money] main.pg :is(#mMove,#mTips) .autips:not(#_):not(#_){grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(min-width:1000px) and (max-width:1299px){html[data-pg=money] main.pg :is(#mMove,#mTips) .autips:not(#_):not(#_){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* R11 weather: apps list and map run full width under their heading */
+@media(min-width:1000px){html[data-pg=weather] main.pg :is(#wApps,#wMap).th-split:not(#_):not(#_):not(#_){display:block!important}html[data-pg=weather] main.pg :is(#wApps,#wMap)>.pnh:not(#_):not(#_){display:flex;align-items:baseline;gap:24px;flex-wrap:wrap;margin:0 0 14px}html[data-pg=weather] main.pg :is(#wApps,#wMap)>.pnh h2:not(#_){margin:0}html[data-pg=weather] main.pg :is(#wApps,#wMap)>.pnh .sub:not(#_){margin:0;max-width:none}}
+#L3 label>i:empty+input:not(#_):not(#_){padding-left:14px!important}
+@media(max-width:640px){header.top .logo:not(#_):not(#_){font-size:17px!important}header.top .btn.gold:not(#_):not(#_){font-size:14.5px!important;padding:10px 14px!important}}
+@media(max-width:700px){#L3 .q-ways .qwhead>label.srch:not(#_):not(#_){display:flex!important;width:100%!important;max-width:none!important;margin:14px 0 0!important;min-height:48px}#L3 .q-ways .qwhead:not(#_){flex-wrap:wrap}}
+@media(max-width:640px){html[data-pg=money] section.pg-h .pgt>p:not(#_):not(#_){display:block!important;font-size:15px;line-height:1.45;margin:8px auto 14px}}
+/* R11 phone: pages as one swipe row of photo cards, not a 2x3 launcher grid */
+@media(max-width:640px){#L3 .pgrid:not(#_):not(#_):not(#_){display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-right:-18px;padding:0 18px 6px 0;scrollbar-width:none;grid-template-columns:none!important}#L3 .pgrid>.pgc:not(#_):not(#_):not(#_){flex:0 0 74%;scroll-snap-align:start;min-height:176px!important;height:auto!important}#L3 .pgrid>.pgc p:not(#_):not(#_){display:block!important;font-size:14px;line-height:1.4;margin:6px 0 12px;min-height:0!important}}
+@media(min-width:1000px){:is(html[data-pg=weather],html[data-pg=money]) main.pg .panel.th-split>.pnh:not(#_):not(#_):not(#_){position:static!important;top:auto!important}}
+html[data-pg=help] #L3 .phf img:not(#_):not(#_){object-position:0% 50%!important}
+#fly .fl-trust{margin:0;font:500 13.5px/1.4 Inter,system-ui,sans-serif;color:rgba(255,255,255,.82);max-width:460px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#fly .fl-row:has(.fl-trust){display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+@media(max-width:640px){#fly .fl-trust{font-size:12.5px;max-width:none}}

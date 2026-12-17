@@ -1,0 +1,231 @@
+/* Studio Hull, Travel Hull to 80 (option B). Palette PL23 Lagoon & Persimmon only:
+   lagoon #1D5569, persimmon #1D5569, petrol #1D5569, red earth #1D5569, moss #12313B, flight yellow kept.
+   Each page: its own colour lead from that palette and its own header layout. Every header keeps a topic photo. */
+
+/* HOME: the block under the flight leaves the old royal blue for lagoon + a persimmon glow */
+html[data-pg=home] section#top.hero{background:radial-gradient(60% 70% at 88% 8%,rgba(224,123,62,.38),transparent 62%),linear-gradient(160deg,#1D5569 0%,#1D5569 55%,#1D5569 100%)!important}
+html[data-pg=home] body header.top,html[data-pg=home] body header.top.solid{background:#1D5569!important;background-image:none!important;box-shadow:none!important}
+html[data-pg=home] header.top a,html[data-pg=home] header.top .nav a,html[data-pg=home] header.top b,html[data-pg=home] header.top small{color:#fff!important}
+html[data-pg=home] #heroFacts{color:#FCD34D!important}
+html[data-pg=home] #tripbar{box-shadow:0 18px 40px rgba(8,40,50,.35)!important}
+html[data-pg=home] #tripbar button[type=submit]{background:#1D5569!important;color:#fff!important}
+
+/* the top bar takes each page's colour instead of the same navy everywhere */
+html[data-pg=plan] body header.top,html[data-pg=plan] body header.top.solid{background:#1D5569!important;background-image:none!important}
+html[data-pg=ways] body header.top,html[data-pg=ways] body header.top.solid{background:#1D5569!important;background-image:none!important}
+html[data-pg=deals] body header.top,html[data-pg=deals] body header.top.solid{background:#12313B!important;background-image:none!important}
+html[data-pg=help] body header.top,html[data-pg=help] body header.top.solid{background:#1D5569!important;background-image:none!important}
+html[data-pg=faq] body header.top,html[data-pg=faq] body header.top.solid,html[data-pg=app] body header.top,html[data-pg=app] body header.top.solid{background:#8E3F22!important;background-image:none!important}
+
+/* WAYS: full-width photo header with a lagoon wash (text left) */
+html[data-pg=ways] .q-phead{background:#1D5569!important}
+html[data-pg=ways] .q-phead{position:relative;overflow:hidden}
+html[data-pg=ways] .q-phead .qwrap{position:static!important;min-height:520px}
+html[data-pg=ways] .q-phead .phf{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;transform:none!important;border-radius:0!important;margin:0!important;z-index:0;box-shadow:none!important}
+html[data-pg=ways] .q-phead .phf img{width:100%!important;height:100%!important;object-fit:cover;border-radius:0!important}
+html[data-pg=ways] .q-phead .phf figcaption,html[data-pg=ways] .q-phead .phf .cap{display:none}
+html[data-pg=ways] .q-phead .phf:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,49,59,.94) 0%,rgba(18,49,59,.62) 42%,rgba(18,49,59,0) 72%)}
+html[data-pg=ways] .q-phead .pht{position:relative;z-index:1;padding-top:40px}
+
+/* DEALS: photo on the left, tilted the other way, moss lead */
+html[data-pg=deals] .q-phead .qwrap{display:flex!important;flex-direction:row-reverse!important;gap:60px;align-items:center}
+html[data-pg=deals] .q-phead .phf{transform:rotate(-3deg)!important}
+
+/* HELP: centred title, then a wide photo band (petrol lead) */
+html[data-pg=help] .q-phead{background:#1D5569!important}
+html[data-pg=help] .q-phead .qwrap{display:flex!important;flex-direction:column!important;align-items:center;text-align:center}
+html[data-pg=help] .q-phead .pht{max-width:980px;margin:0 auto}
+html[data-pg=help] .q-phead .pht .stats,html[data-pg=help] .q-phead .pht [class*=chip]{justify-content:center}
+html[data-pg=help] .q-phead .phf{width:100%!important;max-width:none!important;transform:none!important;margin-top:26px}
+html[data-pg=help] .q-phead .phf img{height:260px!important;object-fit:cover;width:100%!important}
+
+/* FAQ: photo behind the whole header with a red-earth wash, text centred */
+html[data-pg=faq] .q-phead{background:#1D5569!important}
+html[data-pg=faq] .q-phead{position:relative;overflow:hidden}
+html[data-pg=faq] .q-phead .qwrap{position:static!important;display:flex!important;justify-content:center;text-align:center;min-height:460px;align-items:center}
+html[data-pg=faq] .q-phead .phf{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;transform:none!important;border-radius:0!important;margin:0!important;z-index:0;box-shadow:none!important}
+html[data-pg=faq] .q-phead .phf img{width:100%!important;height:100%!important;object-fit:cover;border-radius:0!important}
+html[data-pg=faq] .q-phead .phf figcaption,html[data-pg=faq] .q-phead .phf .cap{display:none}
+html[data-pg=faq] .q-phead .phf:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,49,59,.62) 0%,rgba(18,49,59,.86) 100%)}
+html[data-pg=faq] .q-phead .pht{position:relative;z-index:1;max-width:980px;margin:0 auto}
+
+/* phone: everything stacks; photos stay full width */
+@media (max-width:800px){
+ html[data-pg=deals] .q-phead .qwrap{flex-direction:column!important;gap:22px}
+ html[data-pg=ways] .q-phead .qwrap,html[data-pg=faq] .q-phead .qwrap{min-height:0}
+ html[data-pg=ways] .q-phead .phf:after{background:linear-gradient(180deg,rgba(18,49,59,.55) 0%,rgba(18,49,59,.92) 70%)}
+ html[data-pg=help] .q-phead .phf img{height:180px!important}
+}
+/* keep everything in the photo headers above the photo */
+html[data-pg=ways] .q-phead>*:not(.qwrap),html[data-pg=ways] .q-phead .qwrap>*:not(.phf),html[data-pg=faq] .q-phead>*:not(.qwrap),html[data-pg=faq] .q-phead .qwrap>*:not(.phf){position:relative;z-index:1}
+
+/* never-again auto-check fixes (11 Dec) */
+main#L3.thv2,footer{background-color:#EADBC0!important}            /* warm sandstone base, not pastel cream or light blue */
+a.btn.gold{color:#0F2A31!important}                                        /* dark text on the yellow "Get the app" */
+html[data-pg=home] #tripbar button[type=submit],button.btn.gold{background:#1D5569!important;color:#fff!important} /* red earth, readable white text */
+section:has(h2.mega){background-color:#1D5569}                             /* app teaser keeps a petrol base under its photo */
+span.ff-k,span.mo,.ff-ans.q,button.ff-row{--ffg:#1D5569}span.ff-k,span.mo{color:#1D5569!important}.ff-ans.q em,.ff-ans em{background:#1D5569!important}
+a.wapp.off span{color:#fff!important}#wMap a{color:#0B5E5A!important}
+#tripbar select,#tripbar .field{min-width:0}#tripbar select{text-overflow:clip!important}
+
+/* rule A1: home after the flight stays about 2.5 screens (11 Dec, second pass) */
+body[data-page=home] #L3 .m-cta{display:none!important}
+@media (max-width:1279px){html[data-pg=home] #heroStill,html[data-pg=home] #heroVid{height:150px!important}
+html[data-pg=home] #top .wrap{padding-top:186px!important;padding-bottom:26px!important}}
+@media (min-width:1280px){html[data-pg=home] #top .wrap{padding-top:40px!important;padding-bottom:30px!important}}
+html[data-pg=home] #tripbar{margin-top:18px!important}
+html[data-pg=home] .shorts{padding-bottom:14px!important}
+html[data-pg=home] .q-pages{padding-top:36px!important;padding-bottom:40px!important}
+html[data-pg=home] .q-pages .pgrid{margin-top:16px!important;grid-template-columns:repeat(3,1fr)!important;grid-auto-rows:220px;gap:14px!important}
+html[data-pg=home] .q-pages .pgc,html[data-pg=home] .q-pages .pgc.big{grid-column:auto!important;height:auto!important;min-height:0!important}
+footer .wrap{padding-top:26px!important;padding-bottom:22px!important}
+@media (max-width:800px){
+ html[data-pg=home] #heroStill,html[data-pg=home] #heroVid{height:120px!important}
+ html[data-pg=home] #top .wrap{padding-top:150px!important}
+ html[data-pg=home] .q-pages .pgrid{grid-template-columns:1fr 1fr!important;grid-auto-rows:170px;gap:10px!important}
+ html[data-pg=home] .q-pages .pgc p{display:none}
+}
+/* A1 third pass: tighter trip form, slim stats strip, data sources live in the footer */
+html[data-pg=home] .trust{display:none!important}
+@media (min-width:801px){
+ html[data-pg=home] #tripbar .field.kind{grid-column:auto!important}
+ html[data-pg=home] #tripbar>.btn{grid-column:1 / -1!important}
+ html[data-pg=home] #tripbar .field.wide,html[data-pg=home] #tripbar .field:nth-child(2),html[data-pg=home] #tripbar .field:nth-child(3),html[data-pg=home] #tripbar .field:nth-child(4){grid-column:span 1}
+}
+html[data-pg=home] .band .stat{padding:10px 12px!important}
+html[data-pg=home] .band .stat b{font-size:26px!important}
+html[data-pg=home] .q-pages .pgrid{grid-auto-rows:196px}
+html[data-pg=home] .q-pages h2.qbig{margin-bottom:0!important}
+footer .ftx{margin-top:8px!important;padding-top:10px!important}
+@media (max-width:800px){
+ html[data-pg=home] .band .wrap{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:6px!important}
+ html[data-pg=home] .band .stat{padding:8px!important;min-width:0!important}
+ html[data-pg=home] .band .stat b{font-size:20px!important}
+ html[data-pg=home] .band .stat u{font-size:13px!important}
+ html[data-pg=home] .band .stat span{font-size:12px!important;letter-spacing:.02em!important}
+ html[data-pg=home] .q-pages .pgrid{grid-auto-rows:150px}
+}
+/* A1 fourth pass */
+@media (max-width:1279px){html[data-pg=home] .hero-foot{position:absolute!important;left:34px;right:34px;top:118px;margin:0!important;display:flex;justify-content:space-between;align-items:center;z-index:3}}
+html[data-pg=home] #clipCap{color:#fff!important;text-shadow:0 1px 4px rgba(0,0,0,.8);background:rgba(15,42,49,.72);padding:3px 8px;border-radius:6px}
+html[data-pg=home] #clipCap:empty{background:none}
+@media (min-width:801px){
+ html[data-pg=home] #tripbar{grid-template-columns:repeat(4,1fr)!important}
+ html[data-pg=home] #tripbar .field.kind{grid-column:span 2!important}
+}
+@media (max-width:800px){
+ html[data-pg=home] .hero-foot{left:20px;right:20px;top:92px}
+ html[data-pg=home] #tripbar .field.kind{grid-column:span 1!important}
+ html[data-pg=home] #tripbar{grid-template-columns:1fr 1fr!important}
+ html[data-pg=home] .band .wrap{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:6px!important;scrollbar-width:none}
+ html[data-pg=home] .band .stat{flex:0 0 auto!important;width:auto!important}
+ html[data-pg=home] .q-pages .pgrid{grid-template-columns:repeat(3,1fr)!important;grid-auto-rows:150px;gap:8px!important}
+ html[data-pg=home] .q-pages .pgc h3{font-size:16px!important;line-height:1.15!important}
+ html[data-pg=home] .q-pages .pgc>div{padding:10px!important}
+ html[data-pg=home] .q-pages .pgc .go{font-size:12px!important;padding:5px 10px!important}
+}
+@media (min-width:801px){
+ footer .wrap{flex-wrap:wrap!important;align-items:center!important;row-gap:8px!important}
+ footer .wrap>div:first-child{flex:0 0 34%!important}
+ footer .wrap>nav{flex:1 1 0!important;display:flex;flex-wrap:wrap;gap:6px 16px}
+ footer .wrap>.ftx{flex:0 0 100%!important}
+ html[data-pg=home] #top .hero-l p{max-width:880px!important}
+ html[data-pg=home] .q-pages{padding-top:26px!important;padding-bottom:28px!important}
+ html[data-pg=home] .q-pages .pgrid{grid-auto-rows:176px}
+ html[data-pg=home] .shorts .short{padding-top:10px!important;padding-bottom:10px!important}
+ html[data-pg=home] .band .stat{padding:8px 12px!important}
+ html[data-pg=home] .band .stat span{display:inline-block;margin-left:6px}
+}
+html[data-pg=home] .q-pages .pgrid>.pgc{height:176px!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important}
+@media (min-width:1280px){html[data-pg=home] .q-pages .pgrid>.pgc{height:210px!important}}
+@media (max-width:800px){html[data-pg=home] .q-pages .pgrid>.pgc{height:150px!important}}
+html[data-pg=home] .q-pages .pgrid{grid-template-rows:none!important;grid-auto-rows:auto!important}
+/* contrast fixes, second gate run */
+html body header.top a.btn.gold,html[data-pg] body header.top a.btn.gold{color:#0F2A31!important}
+html body header.top .nav a.on{color:#7A5200!important;background:#FFF4D6!important}
+html[data-pg=home] body header.top .nav a.on,html[data-pg=plan] body header.top .nav a.on,html[data-pg=ways] body header.top .nav a.on,html[data-pg=deals] body header.top .nav a.on,html[data-pg=help] body header.top .nav a.on,html[data-pg=app] body header.top .nav a.on,html[data-pg=faq] body header.top .nav a.on{color:#0F2A31!important;background:#FFD36E!important}
+h2 em,.ff-ans em{color:inherit}
+h2>em{color:#1D5569!important;background:none!important}
+#thFly span>em{background:#1D5569!important}
+#fly .fl-bar .f b{overflow:visible!important}
+h2>em:not(#_){color:#1D5569!important;background:none!important}
+html[data-pg] body header.top.solid .nav a.on.on,html[data-pg] body.below header.top.solid .nav a.on.on{color:#0F2A31!important;background:#FFD36E!important}
+figure.sc figcaption{background:rgba(15,42,49,.92)!important;color:#fff!important}
+#L3 .pin{background:#1D5569!important}#L3 .pin,#L3 .pin *{color:#fff!important}
+#L3 figure.sc figcaption:not(#_),#L3 figure.sc .when:not(#_){background:rgba(15,42,49,.92)!important;color:#fff!important}
+#L3 .pin:not(#_),#L3 .pin *:not(#_){color:#fff!important}
+#L3 a.btn.sun.sm:not(#_){color:#0F2A31!important}
+#L3 .q-intro:not(#_){background:#EADBC0!important}#L3 .q-intro .qi1:not(#_){color:#1D5569!important}#L3 .q-intro .qi2:not(#_){color:#203A44!important}
+#L3 .q-break:not(#_){background-color:#1D5569!important}
+.m-cta em:not(#_){color:#FFD36E!important}
+#L3 span.when:not(#_):not(#__){color:#1D5569!important;background:#fff!important}
+#L3 .q-break h2>em:not(#_):not(#__),#L3 .m-cta h2>em:not(#_):not(#__){color:#FFD36E!important}
+.th-hide{display:none!important}
+.th-morebtn{display:block;grid-column:1/-1;margin:10px 0 4px;padding:10px 18px;border-radius:999px;border:0;background:#1D5569;color:#fff;font:600 15px/1.2 inherit;cursor:pointer}
+/* tool pages (flights, weather, money, tools, my plan): petrol header band, not pale blue; shorter */
+section.pg-h:not(#_){background:#1D5569!important;background-image:linear-gradient(135deg,#1D5569 0%,#1D5569 100%)!important;padding-top:26px!important;padding-bottom:22px!important}
+section.pg-h h1{color:#fff!important}section.pg-h p,section.pg-h a{color:#F3E3C3!important}
+section.pg-h h1 em,section.pg-h h1 span{color:#FFB37A!important}
+section.pg-h .pick label,section.pg-h .pick span{color:#F3E3C3!important}
+main.pg{padding-top:20px!important;padding-bottom:30px!important}
+@media (max-width:1199px){header.top .logo small,header.top .logo .tag{display:none!important}}
+/* menu pages: tighter (rule A1) */
+#L3>section.q-sec:not(#_){padding-top:40px!important;padding-bottom:40px!important}
+#L3>section.q-intro:not(#_){padding-top:22px!important;padding-bottom:22px!important}
+#L3>section.m-parts:not(#_){padding-bottom:40px!important}
+#L3>section.q-phead:not(#_){padding-top:96px!important;padding-bottom:22px!important}
+html[data-pg=ways] .q-phead .qwrap.phg,html[data-pg=faq] .q-phead .qwrap.phg{min-height:300px!important}html[data-pg=ways] .q-phead .qwrap:not(.phg),html[data-pg=faq] .q-phead .qwrap:not(.phg){min-height:0!important}
+html[data-pg=help] .q-phead .phf img{height:150px!important}
+#L3 .q-next .nxa{padding-top:12px!important;padding-bottom:12px!important;min-height:0!important}
+#L3 .q-next .nxa img{height:72px!important;width:110px!important;aspect-ratio:auto!important;object-fit:cover}
+#L3 .q-next{padding-top:14px!important;padding-bottom:14px!important}
+
+/* Your plan: the 6 steps as a still grid, not a pinned scroller (rules A1, A2) */
+#L3 .stk:not(#_){height:auto!important;min-height:0!important;padding:28px 0 36px!important;background:#1D5569!important}
+#L3 .stk .pin:not(#_){position:static!important;height:auto!important;min-height:0!important;display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:0 14px!important;max-width:1240px;margin:0 auto;padding:0 24px!important;background:none!important}
+#L3 .stk .pin>*:not(.stage):not(.stx){display:none!important}
+#L3 .stk .stage:not(#_),#L3 .stk .stx:not(#_){display:contents!important}
+#L3 .stk .sc:not(#_){position:relative!important;inset:auto!important;transform:none!important;opacity:1!important;visibility:visible!important;height:150px!important;width:auto!important;margin:14px 0 0!important;border-radius:14px 14px 0 0!important;overflow:hidden;box-shadow:none!important;filter:none!important}
+#L3 .stk .sc img:not(#_){height:150px!important;width:100%!important;object-fit:cover}
+#L3 .stk .stp:not(#_){position:relative!important;inset:auto!important;transform:none!important;opacity:1!important;visibility:visible!important;height:auto!important;display:flex!important;flex-direction:column;gap:6px;padding:12px 14px 14px!important;background:#FFF8EC!important;border-radius:0 0 14px 14px;color:#203A44!important}
+#L3 .stk .stp *:not(#_){color:#203A44}
+#L3 .stk .stp h3:not(#_){font-size:20px!important;margin:0!important;color:#0F2A31!important}
+#L3 .stk .stp .n:not(#_),#L3 .stk .stp .tags:not(#_){display:none!important}
+#L3 .stk .stp p:not(#_){font-size:14px!important;margin:0!important}
+#L3 .stk .stp .btn:not(#_){align-self:flex-start;background:#1D5569!important;color:#fff!important}
+#L3 .stk .stp .g-nums:not(#_){gap:14px}
+#L3 .stk .stage>.sc:nth-child(1):not(#_){grid-column:1;grid-row:1}#L3 .stk .stx>.stp:nth-child(1):not(#_){grid-column:1;grid-row:2}
+#L3 .stk .stage>.sc:nth-child(2):not(#_){grid-column:2;grid-row:1}#L3 .stk .stx>.stp:nth-child(2):not(#_){grid-column:2;grid-row:2}
+#L3 .stk .stage>.sc:nth-child(3):not(#_){grid-column:3;grid-row:1}#L3 .stk .stx>.stp:nth-child(3):not(#_){grid-column:3;grid-row:2}
+#L3 .stk .stage>.sc:nth-child(4):not(#_){grid-column:1;grid-row:3}#L3 .stk .stx>.stp:nth-child(4):not(#_){grid-column:1;grid-row:4}
+#L3 .stk .stage>.sc:nth-child(5):not(#_){grid-column:2;grid-row:3}#L3 .stk .stx>.stp:nth-child(5):not(#_){grid-column:2;grid-row:4}
+#L3 .stk .stage>.sc:nth-child(6):not(#_){grid-column:3;grid-row:3}#L3 .stk .stx>.stp:nth-child(6):not(#_){grid-column:3;grid-row:4}
+@media (max-width:800px){#L3 .stk .pin:not(#_){grid-template-columns:1fr 1fr!important;padding:0 12px!important;gap:0 10px!important}#L3 .stk .stage>.sc:nth-child(1):not(#_){grid-column:1;grid-row:1}#L3 .stk .stx>.stp:nth-child(1):not(#_){grid-column:1;grid-row:2}#L3 .stk .stage>.sc:nth-child(2):not(#_){grid-column:2;grid-row:1}#L3 .stk .stx>.stp:nth-child(2):not(#_){grid-column:2;grid-row:2}#L3 .stk .stage>.sc:nth-child(3):not(#_){grid-column:1;grid-row:3}#L3 .stk .stx>.stp:nth-child(3):not(#_){grid-column:1;grid-row:4}#L3 .stk .stage>.sc:nth-child(4):not(#_){grid-column:2;grid-row:3}#L3 .stk .stx>.stp:nth-child(4):not(#_){grid-column:2;grid-row:4}#L3 .stk .stage>.sc:nth-child(5):not(#_){grid-column:1;grid-row:5}#L3 .stk .stx>.stp:nth-child(5):not(#_){grid-column:1;grid-row:6}#L3 .stk .stage>.sc:nth-child(6):not(#_){grid-column:2;grid-row:5}#L3 .stk .stx>.stp:nth-child(6):not(#_){grid-column:2;grid-row:6}#L3 .stk .sc:not(#_),#L3 .stk .sc img:not(#_){height:100px!important}#L3 .stk .stp p:not(#_),#L3 .stk .stp .g-nums:not(#_){display:none!important}#L3 .stk .stp h3:not(#_){font-size:16px!important}}
+#L3 .stk .stp p:not(#_):not(#__),#L3 .stk .stp .g-nums *:not(#_):not(#__){color:#203A44!important;opacity:1!important}
+#L3 .stk .stp .g-nums b:not(#_):not(#__){color:#1D5569!important}
+#L3 .stk .stp .when:not(#_):not(#__){display:none!important}
+#L3 .q-next .nxa em:not(#_){background:none!important}
+html[data-pg=help] #L3 .q-phead .phf:not(#_){aspect-ratio:auto!important;height:auto!important;min-height:0!important;max-height:none!important}
+/* Ways: the 17 ways scroll sideways by swipe, not by a long pinned scroll (A1) */
+#L3 .q-ways:not(#_){height:auto!important;min-height:0!important;padding:34px 0 30px!important}
+#L3 .q-ways .pin:not(#_){position:static!important;height:auto!important;min-height:0!important;padding:0!important;display:block!important}
+#L3 .q-ways .qwhead:not(#_){margin-bottom:16px}
+#L3 .q-ways .wtrack:not(#_){transform:none!important;overflow-x:auto!important;scroll-snap-type:x mandatory;padding:4px 40px 14px!important;gap:14px;scrollbar-width:thin}
+#L3 .q-ways .wc:not(#_){transform:none!important;scroll-snap-align:start;height:330px!important;flex:0 0 300px!important;width:300px!important}
+#L3 .q-terra .bento:not(#_){grid-auto-rows:118px!important}
+#L3 .q-terra .bento .bt:not(#_),#L3 .q-terra .bento .bt img:not(#_){height:118px!important}
+@media (max-width:800px){#L3 .q-ways .wtrack:not(#_){padding:4px 16px 14px!important}#L3 .q-ways .wc:not(#_){flex-basis:250px!important;width:250px!important;height:300px!important}}
+/* Deals: shorter (A1) - one-line chip rows you swipe, top 4 deals, then Show all */
+#L3 .q-deals .chips-row:not(#_){flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:thin;padding-bottom:6px}
+#L3 .q-deals .chips-row .wchip:not(#_){flex:0 0 auto!important}
+#L3 .q-deals .how3q .rv:not(#_){padding:10px 12px!important}
+#L3 .q-deals .how3q:not(#_){margin:10px 0!important}
+#L3 .q-deals .dlist:not(:has(>li.deal:nth-child(9)))>li.deal:nth-child(n+5):not(#_){display:none!important}
+@media (min-width:901px){
+ #L3 .q-deals .dlist:not(#_){grid-template-columns:repeat(3,1fr)!important}
+ #L3 .q-deals .dlist>li.deal:first-child:not(#_){grid-column:1 / -1!important;max-height:300px}
+}
+/* The app: five parts switch by tab, no long pinned scroll (A1, A2) */
+#L3 .m-parts .pp:not(#_){height:auto!important;min-height:0!important}
+#L3 .m-parts .pin:not(#_){position:static!important;height:auto!important;min-height:0!important;padding:30px 0 10px!important}
+#L3 .m-parts .ptab>*{cursor:pointer}

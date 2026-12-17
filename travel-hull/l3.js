@@ -22,7 +22,7 @@ function draw(fi){if(!first)size();const i=Math.floor(fi),n=near(i);if(n<0)retur
  if(y>.5){const fh=h*.08,g=ctx.createLinearGradient(0,y,0,y+fh);g.addColorStop(0,C);g.addColorStop(1,C+'00');ctx.fillStyle=g;ctx.fillRect(0,y-2,cw,fh+2)}
  shown=key;if(!first){first=1;cv.style.visibility='visible'}}
 function prog(){const r=A.getBoundingClientRect(),t=Math.max(1,A.offsetHeight-innerHeight);return cl(-r.top/t)}
-function op(p,s,e){const f=Math.min(.05,(e-s)*.3);if(p<s||p>e)return 0;if(s>0&&p<s+f)return(p-s)/f;if(e<1&&p>e-f)return(e-p)/f;return 1}
+function op(p,s,e){const f=Math.min(.025,(e-s)*.2);if(p<s||p>e)return 0;if(s>0&&p<s+f)return(p-s)/f;if(e<1&&p>e-f)return(e-p)/f;return 1}
 function setClip(){vid.src=vsrc();vid.play().catch(()=>{})}
 function head(){if(top)top.classList.toggle('solid',A.getBoundingClientRect().bottom<innerHeight-8)}
 function req(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;head();const r=A.getBoundingClientRect();if(r.bottom<-40){if(!vid.paused)vid.pause();return}
@@ -33,17 +33,17 @@ function req(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;head();const r
  cv.style.filter=lift>0?'brightness('+br.toFixed(2)+') saturate('+sat.toFixed(2)+')':'';
  fog.style.opacity=(lift*.3*(1-part)).toFixed(3);
  cv.style.mixBlendMode=thru>=1?'screen':'normal';cv.style.opacity=(1-part).toFixed(3);poster.style.opacity=thru>=1?0:1;
- vid.style.opacity=thru.toFixed(3);vid.style.transform='scale('+(1.3-.3*part).toFixed(3)+')';vid.style.filter=part<.98?'blur('+((1-part)*6).toFixed(1)+'px)':'';
+ vid.style.opacity=thru.toFixed(3);vid.style.transform='scale('+(1.3-.3*part).toFixed(3)+')';const bp=ez(cl((p-.56)/.06));vid.style.filter=bp<.98?'blur('+((1-bp)*6).toFixed(1)+'px)':'';
  scrim.style.opacity=(1-cl((p-.47)/.08)).toFixed(3);hsc.style.opacity=(1-cl((p-.09)/.07)).toFixed(3);shade.style.opacity=part.toFixed(3);tag.style.opacity=p>.86?1:0;
  if(p>.3&&!vid.getAttribute('src'))setClip();if(p>.5&&vid.paused&&vid.getAttribute('src'))vid.play().catch(()=>{});if(p<.3&&!vid.paused)vid.pause();
- let act=0;chs.forEach((c,i)=>{const o=op(p,+c.dataset.s,+c.dataset.e);if(o>.45)act=i;c.style.opacity=o.toFixed(3);c.style.visibility=o>.01?'visible':'hidden';c.style.transform='translateY('+((1-o)*18).toFixed(1)+'px)'});
+ let act=0;chs.forEach((c,i)=>{const on=p>=+c.dataset.s&&p<+c.dataset.e;if(on)act=i;c.classList.toggle('fl-on',on)});
  dots.forEach((d,i)=>d.classList.toggle('on',i===act))})}
-function flyTo(p,ms){cancelAnimationFrame(auto);const t0p=A.getBoundingClientRect().top+scrollY,trav=A.offsetHeight-innerHeight,from=scrollY,to=t0p+trav*p,t0=performance.now();document.documentElement.style.scrollBehavior='auto';(function step(t){const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;scrollTo(0,from+(to-from)*e);if(k<1)auto=requestAnimationFrame(step);else document.documentElement.style.scrollBehavior=''})(t0)}
+function flyTo(p,ms){cancelAnimationFrame(auto);const t0p=A.getBoundingClientRect().top+scrollY,trav=A.offsetHeight-innerHeight,from=scrollY,to=t0p+trav*p,t0=performance.now();document.documentElement.style.scrollBehavior='auto';let last=null;(function step(t){if(last!==null&&Math.abs(scrollY-last)>6){document.documentElement.style.scrollBehavior='';return}/* any other scroll (scrollbar, keys, links) takes over from the autoplay */const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;scrollTo(0,from+(to-from)*e);last=scrollY;if(k<1)auto=requestAnimationFrame(step);else document.documentElement.style.scrollBehavior=''})(t0)}
 function stopAuto(){cancelAnimationFrame(auto);document.documentElement.style.scrollBehavior=''}
 $('#flGo').onclick=()=>flyTo(.94,12000);$('#flAgain').onclick=()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,0);setTimeout(()=>flyTo(.94,12000),400)};
 ['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,stopAuto,{passive:true}));
 // the fly-in plays by itself when the page opens (once the opening frames are in); any scroll, tap, click or key stops it
-(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash||scrollY>40)return;let gone=0;const off=()=>{gone=1};['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,off,{passive:true,once:true}));const all=[];for(let i=0;i<N;i++)all.push(load(i).catch(()=>{}));Promise.race([Promise.all(all.slice(0,40)),new Promise(r=>setTimeout(r,4000))]).then(()=>setTimeout(()=>{if(!gone&&scrollY<40){if(!vid.getAttribute('src')){vid.preload='auto';vid.src=vsrc();vid.load()}flyTo(.94,14000)}},1200))})();
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash||scrollY>40)return;let gone=0;const off=()=>{gone=1};['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,off,{passive:true,once:true}));const all=[];for(let i=0;i<N;i++)all.push(load(i).catch(()=>{}));Promise.race([Promise.all(all.slice(0,40)),new Promise(r=>setTimeout(r,4000))]).then(()=>setTimeout(()=>{if(!gone&&scrollY<40&&A.offsetHeight>innerHeight*1.5){if(!vid.getAttribute('src')){vid.preload='auto';vid.src=vsrc();vid.load()}flyTo(.94,14000)}},1200))})();
 addEventListener('scroll',req,{passive:true});addEventListener('resize',()=>{size();req()});
 
 // the trip bar on the flight shows what the real trip builder holds, and every part of it jumps to the builder
