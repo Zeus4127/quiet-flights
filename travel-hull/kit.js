@@ -34,9 +34,15 @@ K.addEventListener('click',function(e){var j=e.target.closest('[data-tojump]');i
 var CK='th_cost';var cf=$('[data-cost]',K),st={};try{st=JSON.parse(localStorage.getItem(CK)||'{}')}catch(e){}
 $$('[data-c]',cf).forEach(function(i){var k=i.getAttribute('data-c');if(st[k]!==undefined){if(i.type=='checkbox')i.checked=st[k];else i.value=st[k]}else{var dv={fare:199,people:2,bag:35,seat:12,carry:0,card:1.2};if(dv[k]!==undefined)i.value=dv[k]}});
 function money(n){return 'A$'+(Math.round(n*100)/100).toLocaleString('en-AU',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
-function cost(){var v={};$$('[data-c]',cf).forEach(function(i){var k=i.getAttribute('data-c');v[k]=i.type=='checkbox'?i.checked:Math.max(0,parseFloat(i.value)||0)});try{localStorage.setItem(CK,JSON.stringify(v))}catch(e){}
- var legs=v.ret?2:1,ppl=Math.max(1,v.people||1),fare=v.fare*ppl,extras=(v.bag+v.seat+v.carry)*legs*ppl,sub=fare+extras,fee=sub*v.card/100,tot=sub+fee;
- $('[data-ctot]',K).textContent=money(tot);$('[data-cpp]',K).textContent=money(tot/ppl);$('[data-cext]',K).textContent=fare?'+'+Math.round((extras+fee)/fare*100)+'%':'0%'}
+function cost(){var v={},n={},msg='';$$('[data-c]',cf).forEach(function(i){var k=i.getAttribute('data-c');if(i.type=='checkbox'){n[k]=v[k]=i.checked;return}v[k]=i.value;
+  /* extras left blank count as nothing; the fare and number of people are needed */
+  var r=THFX.num(i.value),need=k=='fare'||k=='people',w=r.blank&&!need?'':THFX.why(r,!need);if(!w&&k=='people'&&r.v%1)w='Use a whole number.';
+  i.setAttribute('aria-invalid',w?'true':'false');if(w&&!msg)msg=i.parentNode.querySelector('span').textContent+': '+w;n[k]=r.v||0});
+ try{localStorage.setItem(CK,JSON.stringify(v))}catch(e){}
+ var m=$('[data-cmsg]',K);m.textContent=msg;m.hidden=!msg;
+ if(msg){['ctot','cpp','cext'].forEach(function(x){$('[data-'+x+']',K).textContent='\u2013'});return}
+ var legs=n.ret?2:1,ppl=n.people,fare=n.fare*ppl,extras=(n.bag+n.seat+n.carry)*legs*ppl,sub=fare+extras,fee=sub*n.card/100,tot=sub+fee;
+ $('[data-ctot]',K).textContent=money(tot);$('[data-cpp]',K).textContent=money(tot/ppl);$('[data-cext]',K).textContent='+'+Math.round((extras+fee)/fare*100)+'%'}
 cf.addEventListener('input',cost);cost();
 // 03 rights
 var R=[

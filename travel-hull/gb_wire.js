@@ -19,13 +19,15 @@ function today(v,N){
  if(v.hours==='2nd-sunday')return o?{b:t12(v.time[0])+' to '+t12(v.time[1]),s:'On today'}:{b:'2nd Sunday',s:t12(v.time[0])+' to '+t12(v.time[1])};
  if(o===false)return {b:'Closed today',s:week(v)};
  var h=v.hours[DK[N.d.getUTCDay()]];var on=G.isOpen(v.id,N.d,N.hm);
+ if(G.unconfirmedDay(v,N.d))return {b:'Check before you go',s:'Today’s hours not confirmed'};
+ if(!h[1])return {b:'Check before you go',s:'Opens '+t12(h[0])+', closing time not listed'};
  return {b:(on?'Open now':'Today')+', '+t12(h[0])+(h[1]?' to '+t12(h[1]):''),s:week(v)}}
 function week(v){if(typeof v.hours!=='object'||!v.hours)return '';var open=DK.filter(function(k){return v.hours[k]});
  if(open.length===7)return 'Open every day';var shut=DK.filter(function(k){return !v.hours[k]}).map(function(k){return DAYS[DK.indexOf(k)].slice(0,3)});return 'Closed '+shut.join(', ')}
 function stc(b){return /^Open now/.test(b)||/^Always/.test(b)||/^On today/.test(b)?'on':/^Closed|closed today/.test(b)?'off':/not confirmed|^Check/.test(b)?'unk':'mid'}
 function card(ty,h3,wh,wt,svS,svB,href,cat){return '<li class="gb-card" data-cat="'+esc(cat||'')+'"><span class="gb-ty">'+esc(ty)+'</span><h3>'+esc(h3)+'</h3><p class="gb-wh">'+esc(wh)+(wt?' · '+esc(wt):'')+'</p><p class="gb-st" data-st="'+stc(svB)+'"><b>'+esc(svB)+'</b>'+(svS?'<small>'+esc(svS)+'</small>':'')+'</p>'+(href?'<a class="gb-go" href="'+esc(href)+'" target="_blank" rel="noopener">Official listing →</a>':'')+'</li>'}
 function evrow(e){var a=new Date(e.from+'T00:00:00Z'),M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];var when=e.from===e.to?fmt(e.from):fmt(e.from)+' to '+fmt(e.to);
- return '<li class="gb-ev'+(e.ok?'':' gb-unk')+'"><span class="gb-date"><b>'+a.getUTCDate()+'</b>'+M[a.getUTCMonth()]+'</span><div><h3>'+esc(e.n)+'</h3><p>'+esc(e.where)+' · '+esc(when)+(e.ok?'':' · check exact dates with the host')+'</p>'+(e.src?'<a class="gb-go" href="'+esc(e.src)+'" target="_blank" rel="noopener">Official listing →</a>':'')+'</div></li>'}
+ return '<li class="gb-ev'+(e.ok?'':' gb-unk')+'"><span class="gb-date"><b>'+a.getUTCDate()+'</b>'+M[a.getUTCMonth()]+'</span><div><h3>'+esc(e.n)+'</h3><p>'+esc(e.where)+' · '+esc(when)+(e.time?' · '+esc(e.time):'')+(e.ok?'':' · check exact dates with the host')+'</p>'+(e.note?'<p class="gb-evn">'+esc(e.note)+'</p>':'')+(e.src?'<a class="gb-go" href="'+esc(e.src)+'" target="_blank" rel="noopener">Official listing →</a>':'')+'</div></li>'}
 function fold(html,n,key){var m=html.match(/<li class="gb-(card|ev)/g)||[];if(m.length<=n)return html;var i=0;html=html.replace(/<li class="gb-(card|ev)/g,function(x,k){i++;return i>n?'<li data-gbx hidden class="gb-'+k:x});return html+'<button type="button" class="gb-more" data-gbmore="'+key+'">Show all '+m.length+'</button>'}
 function venues(f){var N=now(),ids=f==='now'?G.open(N.d,N.hm).map(function(v){return v.id}):f==='montue'?G.openMonTue().map(function(v){return v.id}):null;
  var list=G.venues.filter(function(v){if(ids)return ids.indexOf(v.id)>=0;if(f==='all')return true;if(f==='wine')return v.cat==='wine'||v.cat==='beer';if(f==='culture')return v.cat==='art'||v.cat==='history'||v.cat==='town';return v.cat===f});

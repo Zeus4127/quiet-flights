@@ -58,13 +58,13 @@
   w.appendChild(d);document.addEventListener('click',function(e){if(d.open&&!e.target.closest('.thm-menu'))d.open=false});}
  /* 16 Dec r4 (rule A7): a website, not an app. Rounded app pills and bubbly cards become squarer website parts:
     small things (buttons, tags) get 6px corners, panels and cards 10px. Circles (step numbers, dots) and the flight film stay as they are. */
- function webSkin(){var all=document.querySelectorAll('body *');for(var i=0;i<all.length;i++){var e=all[i];
+ function webSkin(){return;/* rough A: skin owns shapes and chips */var all=document.querySelectorAll('body *');for(var i=0;i<all.length;i++){var e=all[i];
    if(e.closest('#fly,.phone,.thm-menu,header.top .logo,svg'))continue;var cs=getComputedStyle(e);var r=Math.max(parseFloat(cs.borderTopLeftRadius)||0,parseFloat(cs.borderTopRightRadius)||0,parseFloat(cs.borderBottomLeftRadius)||0,parseFloat(cs.borderBottomRightRadius)||0);if(e.offsetHeight>=80&&cs.boxShadow!=='none'&&!e.matches('.thm-keepsh')){e.style.setProperty('box-shadow','none','important');if(!(parseFloat(cs.borderTopWidth)>0)&&/rgba?\((2[3-5]\d), ?(2[3-5]\d), ?(2[2-5]\d)(, ?1)?\)/.test(cs.backgroundColor))e.style.setProperty('border','1px solid rgba(18,49,59,.14)','important');}if(r<=4)continue;
    var w=e.offsetWidth,h=e.offsetHeight;if(!w||!h)continue;if(Math.abs(w-h)<6&&r>=Math.min(w,h)/2-3&&Math.min(w,h)<=64)continue;
    e.style.setProperty('border-radius','4px','important');}}
  var skinT=0;function skinSoon(){clearTimeout(skinT);skinT=setTimeout(webSkin,250)}
  /* 0b + A7: a long single-choice chip row becomes a plain dropdown on laptops (an even, website control) */
- function chipSelect(sel,label,ph){var row=document.querySelector(sel);if(!row)return;var w=row.previousElementSibling;
+ function chipSelect(sel,label,ph){return;/* rough A: skin owns shapes and chips */var row=document.querySelector(sel);if(!row)return;var w=row.previousElementSibling;
   if(!w||!w.classList||!w.classList.contains('thm-sel')){w=document.createElement('label');w.className='thm-sel'+(ph?' thm-sel-ph':'');w.innerHTML='<span>'+label+'</span><select></select>';row.parentNode.insertBefore(w,row);
    w.querySelector('select').addEventListener('change',function(){var b=row.querySelectorAll('button')[+this.value];if(b)b.click()});
    new MutationObserver(function(){fill()}).observe(row,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed','class']});}
