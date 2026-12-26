@@ -10,14 +10,26 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function t12(h){if(!h)return '';var p=h.split(':'),n=+p[0],m=p[1];return (n%12||12)+(m!=='00'?':'+m:'')+(n<12?'am':'pm')}
 function now(){var d=new Date(),loc=new Date(d.toLocaleString('en-US',{timeZone:'Australia/Brisbane'}));
  var day=new Date(Date.UTC(loc.getFullYear(),loc.getMonth(),loc.getDate()));return {d:day,hm:('0'+loc.getHours()).slice(-2)+':'+('0'+loc.getMinutes()).slice(-2)}}
+var PH={'12-25':'Christmas Day','12-26':'Boxing Day','01-01':"New Year's Day",'01-26':'Australia Day'},GFD=['2027-03-26','2028-04-14'];
+function hol(d){var s=d.toISOString().slice(0,10);return PH[s.slice(5)]||(GFD.indexOf(s)>=0?'Good Friday':'')}
+function dm(s){var d=new Date(s+'T00:00:00Z');return DAYS[d.getUTCDay()].slice(0,3)+' '+d.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]}
+function why(v,d){var s=d.toISOString().slice(0,10),i,w=week(v,d);
+ if(v.shut)for(i=0;i<v.shut.length;i++)if(s>=v.shut[i][0]&&s<=v.shut[i][1]){var e=new Date(v.shut[i][1]+'T00:00:00Z');e.setUTCDate(e.getUTCDate()+1);
+  for(var k=0;k<14&&G.isOpen(v.id,e)===false;k++)e.setUTCDate(e.getUTCDate()+1);return 'Closed until '+dm(v.shut[i][1])+', back '+dm(e.toISOString().slice(0,10))}
+ var h=hol(d),c=v.closed||[],key={"Christmas Day":'christmas','Boxing Day':'boxing',"New Year's Day":'newyear','Good Friday':'goodfriday'}[h];
+ if(h&&key&&c.indexOf(key)>=0)return 'Closed for '+h+(w?'. Usually '+w.charAt(0).toLowerCase()+w.slice(1):'');
+ if(v.season&&!(hrs(v,d)[DK[d.getUTCDay()]]))return w;
+ if(v.season)return 'Out of season';
+ return w}
 function today(v,N){
  if(!v.ok||!v.hours)return {b:'Hours not confirmed',s:'Check before you drive'};
- if(v.hours==='always')return {b:'Always open',s:'Roadside stop'};
- if(v.hours==='daylight')return {b:'Daylight hours',s:'Open every day'};
+ var PHd=hol(N.d);
+ if(v.hours==='always')return PHd?{b:'Roadside stop',s:'Nothing published for '+PHd+', so check'}:{b:'Always open',s:'Roadside stop'};
+ if(v.hours==='daylight')return PHd?{b:'Daylight hours',s:'Nothing published for '+PHd+', so check'}:{b:'Daylight hours',s:'Open every day'};
  if(v.hours==='booking')return {b:'Booking only',s:'Booked nights'};
  var o=G.isOpen(v.id,N.d);
  if(v.hours==='2nd-sunday')return o?{b:t12(v.time[0])+' to '+t12(v.time[1]),s:'On today'}:{b:'2nd Sunday',s:t12(v.time[0])+' to '+t12(v.time[1])};
- if(o===false)return {b:'Closed today',s:week(v,N.d)};
+ if(o===false)return {b:'Closed today',s:why(v,N.d)};
  var H=hrs(v,N.d),h=H[DK[N.d.getUTCDay()]];var on=G.isOpen(v.id,N.d,N.hm);
  if(G.unconfirmedDay(v,N.d))return {b:'Check before you go',s:'Today’s hours not confirmed'};
  if(!h)return {b:'Check before you go',s:week(v,N.d)};
@@ -31,7 +43,7 @@ function card(ty,h3,wh,wt,svS,svB,href,cat){return '<li class="gb-card" data-cat
 function evrow(e){var a=new Date(e.from+'T00:00:00Z'),M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];var when=e.from===e.to?fmt(e.from):fmt(e.from)+' to '+fmt(e.to);
  return '<li class="gb-ev'+(e.ok?'':' gb-unk')+'"><span class="gb-date"><b>'+a.getUTCDate()+'</b>'+M[a.getUTCMonth()]+'</span><div><h3>'+esc(e.n)+'</h3><p>'+esc(e.where)+' · '+esc(when)+(e.time?' · '+esc(e.time):'')+(e.ok?'':' · check exact dates with the host')+'</p>'+(e.note?'<p class="gb-evn">'+esc(e.note)+'</p>':'')+(e.src?'<a class="gb-go" href="'+esc(e.src)+'" target="_blank" rel="noopener">Official listing →</a>':'')+'</div></li>'}
 function fold(html,n,key){var m=html.match(/<li class="gb-(card|ev)/g)||[];if(m.length<=n)return html;var i=0;html=html.replace(/<li class="gb-(card|ev)/g,function(x,k){i++;return i>n?'<li data-gbx hidden class="gb-'+k:x});return html+'<button type="button" class="gb-more" data-gbmore="'+key+'">Show all '+m.length+'</button>'}
-function venues(f){var N=now(),ids=f==='now'?G.open(N.d,N.hm).map(function(v){return v.id}):f==='montue'?G.openMonTue().map(function(v){return v.id}):null;
+function venues(f){var N=now(),ids=f==='now'?G.open(N.d,N.hm).map(function(v){return v.id}):f==='montue'?G.openMonTue(N.d).map(function(v){return v.id}):null;
  var list=G.venues.filter(function(v){if(ids)return ids.indexOf(v.id)>=0;if(f==='all')return true;if(f==='wine')return v.cat==='wine'||v.cat==='beer';if(f==='culture')return v.cat==='art'||v.cat==='history'||v.cat==='town';return v.cat===f});
  if(!list.length)return '<p class="muted">Nothing confirmed open right now. Try another filter.</p>';
  return '<ol class="gb-grid">'+list.map(function(v){var t;try{t=today(v,N)}catch(e){t={b:'Check before you go',s:'Hours not shown'}}return card(CAT[v.cat]||v.cat,v.n,v.area,v.note,t.s,t.b,v.src,v.cat)}).join('')+'</ol>'}

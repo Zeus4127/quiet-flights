@@ -27,7 +27,7 @@ var V=[
 {id:'gbbrewery',n:'Granite Belt Brewery',cat:'beer',area:'Stanthorpe',hours:wk({all:['10:00',null]}),ok:true,note:'No word yet on New Year\'s Day, so check before you go. Open daily from 10am. Closing time not listed.',src:GBWC+'venue/granite-belt-brewery'},
 {id:'brassmonkey',n:'Brass Monkey Brew House',cat:'beer',area:'Severnlea',hours:wk({thu:['10:00','18:00'],fri:['10:00','18:00'],sat:['10:00','18:00'],sun:['10:00','18:00'],mon:['10:00','18:00']}),ok:true,note:'No word yet on New Year\'s Day, so check before you go. Closed Tue and Wed. The listing shows "6:00 AM" for Mon and Thu; read as 6pm.',src:GBWC+'food-drink/brass-monkey-brew-house'},
 // C. Food and farms
-{id:'suttons',n:"Sutton's Juice Factory, Cidery and Shed Cafe",cat:'food',area:'Thulimbah',hours:wk({all:['09:30','16:30']}),closed:['christmas','boxing'],ok:true,note:'Closed Christmas Day and Boxing Day.',src:GBWC+'food-drink/suttons-juice-factory-cider-and-shed-cafe/'},
+{id:'suttons',n:"Sutton's Juice Factory, Cidery and Shed Cafe",cat:'food',area:'Thulimbah',hours:wk({all:['09:30','16:30']}),closed:['christmas','boxing'],ok:true,note:'Closed Christmas Day and Boxing Day. Nothing published for Australia Day (26 January), so check.',src:GBWC+'food-drink/suttons-juice-factory-cider-and-shed-cafe/'},
 {id:'cheese',n:'Stanthorpe Cheese',cat:'food',area:'Thulimbah',hours:wk({all:['09:30','16:00']}),closed:['christmas','boxing','goodfriday'],ok:true,note:'Closed Christmas Day, Boxing Day, Good Friday and Anzac Day. Nothing published for New Year\'s Day, so check. Nothing published for Australia Day (26 January), so check.',src:GBWC+'listing/stanthorpe-cheese'},
 {id:'bramble',n:'The Bramble Patch',cat:'food',area:'Glen Aplin',hours:wk({thu:A,fri:A,sat:A,sun:A,mon:A}),closed:['christmas','boxing','newyear','goodfriday'],ok:true,note:'Closed Tue and Wed. The listing is undated, so phone first.',src:'https://www.qica.com.au/the-bramble-patch'},
 {id:'ashbern',n:'Ashbern Farms strawberry picking',cat:'food',area:'Stanthorpe',hours:wk({fri:['08:00','15:00'],sat:['08:00','15:00'],sun:['08:00','15:00']}),season:['10','05'],closed:['christmas','boxing','newyear','goodfriday'],shut:[['2027-01-26','2027-01-26']],ok:true,note:'Fri, Sat and Sun 8am to 3pm in picking season (about October to May, depending on the crop). Closed on public holidays.',src:'https://ashbernfarms.com.au/visit/'},
@@ -169,7 +169,7 @@ function isClosedDate(v,d){var s=iso(d);if(v.shut)for(var i=0;i<v.shut.length;i+
  if(v.season){var mo=s.slice(5,7);if(v.season[0]>v.season[1]?(mo<v.season[0]&&mo>v.season[1]):(mo<v.season[0]||mo>v.season[1]))return true}return false}
 /* true only when hours are confirmed: no closing time, daylight-only, or a day the note says is not confirmed, is never "open now" */
 function unconfirmedDay(v,d){var md=iso(d).slice(5),t=v.note||'';return (md==='12-25'&&/Christmas Day( hours)? not confirmed|No word yet on Christmas Day/.test(t))||(md==='01-01'&&/New Year's Day, so check/.test(t))||(md==='01-26'&&/Australia Day \(26 January\), so check/.test(t))}
-function openOn(v,d,hhmm){if(!v.ok||!v.hours||v.hours==='booking')return null;if(v.hours==='always')return true;if(v.hours==='daylight')return hhmm?null:true;
+function openOn(v,d,hhmm){if(!v.ok||!v.hours||v.hours==='booking')return null;if(v.hours==='always')return /^(12-25|12-26|01-01|01-26)$/.test(iso(d).slice(5))||GF.indexOf(iso(d))>=0?null:true;if(v.hours==='daylight')return hhmm?null:true;
  if(isClosedDate(v,d))return false;
  if(unconfirmedDay(v,d))return null;
  if(v.hours==='2nd-sunday'){var ok=d.getUTCDay()===0&&d.getUTCDate()>7&&d.getUTCDate()<=14;if(!ok)return false;return hhmm?(hhmm>=v.time[0]&&hhmm<v.time[1]):true}
@@ -179,7 +179,7 @@ return {unconfirmedDay:unconfirmedDay,checked:'2026-12-26',lead:'Granite Belt',f
  venues:V,events:E,loops:LOOPS,byId:byId,
  open:function(d,hhmm){d=d||new Date();return V.filter(function(v){return openOn(v,d,hhmm)===true})},
  unsure:function(){return V.filter(function(v){return !v.ok||v.hours===null})},
- openMonTue:function(){var mon=new Date(Date.UTC(2027,0,4)),tue=new Date(Date.UTC(2027,0,5));return V.filter(function(v){return v.hours!=='always'&&v.hours!=='daylight'&&openOn(v,mon)===true&&openOn(v,tue)===true})},
+ openMonTue:function(d){d=d||new Date();var mon=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()));if(mon.getUTCDay()===2)mon.setUTCDate(mon.getUTCDate()-1);else while(mon.getUTCDay()!==1)mon.setUTCDate(mon.getUTCDate()+1);var tue=new Date(mon.getTime()+864e5);return V.filter(function(v){return v.hours!=='always'&&v.hours!=='daylight'&&openOn(v,mon)===true&&openOn(v,tue)===true})},
  isOpen:function(id,d,hhmm){var v=byId(id);return v?openOn(v,d,hhmm):null},
  events:E,between:function(a,b){return E.filter(function(e){return e.to>=a&&e.from<=b})},
  loopCheck:function(id,d){var L=LOOPS.filter(function(l){return l.id===id})[0];if(!L)return null;var ids=L.stops||[].concat.apply([],L.days);

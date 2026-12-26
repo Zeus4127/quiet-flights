@@ -748,3 +748,6 @@ html[data-pg=faq] body #L3 .q-phead .qlead:not(#_){margin-left:auto!important;ma
 section.pg-h .chips-row:not(#_):not(#_){display:none!important}
 html[data-pg=ways] #L3 section.q-ways:not(#_){background:#1D5569!important;background-image:none!important}
 @media(max-width:640px){body #L3 .m-parts .pstage:not(#_){height:320px!important}body #L3 .m-parts .phone:not(#_):not(#_){height:320px!important;width:160px!important}#L3 .m-parts .pstep:not(#_):after{font-size:13px;margin-top:8px}#L3 .kgrid:not(#_):not(#_)>.kc{margin-bottom:8px!important}}
+/* Tool tabs on a phone: three to a row, so Documents' advice and emergency numbers sit near the top (Dell check, 26 Dec) */
+@media(max-width:640px){.qft-tools:not(#_):not(#_):not(#_){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0 10px!important}
+.qft-tools:not(#_):not(#_):not(#_)>*{white-space:normal!important;line-height:1.2!important;font-size:13.5px!important;padding:8px 2px 7px!important;min-height:44px!important;align-items:center}}

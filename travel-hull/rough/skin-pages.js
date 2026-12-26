@@ -18,7 +18,7 @@ var d=document;
 function rgb(c){var m=(c||'').match(/[\d.]+/g);return m?{r:+m[0],g:+m[1],b:+m[2],a:m.length>3?+m[3]:1}:null}
 function lum(c){function f(x){x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)}return .2126*f(c.r)+.7152*f(c.g)+.0722*f(c.b)}
 function ratio(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
-function back(el){while(el&&el.nodeType===1){var c=rgb(getComputedStyle(el).backgroundColor);if(c&&c.a>.5)return c;if(getComputedStyle(el).backgroundImage!=='none')return null;el=el.parentElement}return {r:245,g:240,b:229,a:1}}
+function back(el){while(el&&el.nodeType===1){var c=rgb(getComputedStyle(el).backgroundColor);if(c&&c.a>.5)return c;var bi=getComputedStyle(el).backgroundImage;if(bi!=='none'&&(/url\(/.test(bi)||/rgb\(|rgba\([^)]*,\s*(0?\.[5-9]\d*|1)\)/.test(bi)))return null;el=el.parentElement}return {r:245,g:240,b:229,a:1}}
 function mix(c,t,k){return {r:Math.round(c.r+(t.r-c.r)*k),g:Math.round(c.g+(t.g-c.g)*k),b:Math.round(c.b+(t.b-c.b)*k)}}
 var INK={r:20,g:51,b:42},WH={r:255,g:255,b:255};
 function run(){[].forEach.call(d.querySelectorAll('.toolbox, #qft'),function(box){
