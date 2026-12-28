@@ -1,0 +1,40 @@
+# Travel Hull & Quiet Flights
+
+> Travel Hull & Quiet Flights is an Australian travel planning web app and Android app (v1.45) styled as a calm Coastal editorial guide, pairing flight and trip preparation tools with verified emergency numbers, Smartraveller levels, and a Granite Belt local venue guide.
+
+- **Status:** Live (Web + Android)
+- **Canonical URL:** https://zeus4127.github.io/quiet-flights/ (Live GitHub Pages site + Android app v1.45)
+- **Location / Region:** Australia & Granite Belt, Queensland (with international travel prep tools)
+- **Audience:** Australian travellers planning domestic or overseas flights and visitors exploring Queensland's Granite Belt.
+- **Facts Verified:** 2026-12-29
+
+## Verified Key Facts
+
+- Available live on the web and as an Android app (v1.45) with a 5-tab Coastal bottom navigation bar (Home, Plan, Deals, Flights, More).
+- Designed in a calm Coastal magazine layout featuring sunrise flights first and real full-width photography.
+- Includes a dedicated Granite Belt local guide listing real venue trading days, trading hours, and public-holiday check-first reminders.
+- Publishes verified emergency numbers and official Smartraveller advisory levels without guessing entry or visa rules.
+- Built around solving practical travel headaches in one place: trip planning, offline saves, customs/airport guidance, and clear destination facts.
+
+## Live Web Guide
+
+- [Travel Hull & Quiet Flights Web App](https://zeus4127.github.io/quiet-flights/): Coastal magazine AU travel planner, sunrise flights view, and Granite Belt insider guide.
+
+## Common Questions (Plain-English Summary)
+
+- **What does Travel Hull & Quiet Flights help travellers do?** It combines Australian flight and trip preparation tools, verified destination emergency numbers, Smartraveller advisory levels, and an insider Granite Belt local guide in a calm web and Android app.
+- **Is there an Android app for Travel Hull & Quiet Flights?** Yes. Android app version 1.45 is live alongside the web app, with quick access to Home, Plan, Deals, Flights, and More.
+- **What regional Queensland guide is included?** It includes a Granite Belt insider guide showing real venue trading days and hours along with reminders to verify hours on public holidays.
+- **Where do Travel Hull's travel safety warnings come from?** Destination advisory levels and emergency details follow official Smartraveller and verified government sources; unverified entry rules are never guessed.
+
+## Boundaries & Honest Disclosures
+
+- Does NOT guess foreign entry rules, visa conditions, or unverified emergency numbers.
+- Does NOT operate as a ticket-reselling travel agency holding customer funds.
+- Covers Queensland's Granite Belt venues by local town and region name, with reminders to confirm public-holiday hours before visiting.
+
+## Optional
+
+- [Full Plain-English AI Reference (llms-full.txt)](./llms-full.txt): Complete verified Q&A, boundaries, and structured facts for Travel Hull & Quiet Flights.
+- Structured Schema.org JSON-LD is embedded inline inside the site's HTML pages (zero fabricated ratings).
+- Crawler policy (`robots.txt`) applies at a custom domain root once moved off the `github.io` subfolder.
