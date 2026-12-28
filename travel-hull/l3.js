@@ -2,13 +2,13 @@
 (function(){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const N=104,END=.72,A=$('#fly');if(!A)return;
-const cv=$('#fly canvas'),ctx=cv.getContext('2d',{alpha:false}),chs=$$('#fly .fl-ch'),dots=$$('#fly .fl-meter span'),imgs=new Array(N),ok=new Set(),ld=new Map();
+const cv=$('#fly canvas'),ctx=cv.getContext('2d',{alpha:false}),chs=$$('#fly .fl-ch'),dots=$$('#fly .fl-meter span'),imgs=new Array(N),ok=new Set(),bad=new Set(),ld=new Map();
 const vid=$('#flVid'),fog=$('#fly .fl-fog'),hsc=$('#fly .fl-hsc'),scrim=$('#fly .fl-scrim'),shade=$('#fly .fl-shade'),tag=$('#flTag'),poster=$('#fly .fl-poster'),top=$('.top');
 let shown=-1,raf=0,intro=8,auto=0,snapT=0;
 const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>x*x*(3-2*x);
 const url=i=>'fr/frame-'+String(i+1).padStart(3,'0')+'.webp';
 const vsrc=()=>'fl/city'+(innerWidth>=1000?'-4k':'-720')+'.mp4';
-function load(i){i=Math.max(0,Math.min(N-1,i));if(ok.has(i))return Promise.resolve();if(ld.has(i))return ld.get(i);const p=new Promise((res,rej)=>{const im=new Image();im.onload=()=>{(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{imgs[i]=im;ok.add(i);ld.delete(i);res()})};im.onerror=()=>{ld.delete(i);rej()};im.src=url(i)});ld.set(i,p);return p}
+function load(i){i=Math.max(0,Math.min(N-1,i));if(ok.has(i))return Promise.resolve();if(bad.has(i))return Promise.reject();if(ld.has(i))return ld.get(i);const p=new Promise((res,rej)=>{const im=new Image();im.onload=()=>{(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{imgs[i]=im;ok.add(i);ld.delete(i);res()})};im.onerror=()=>{bad.add(i);ld.delete(i);rej()};im.src=url(i)});ld.set(i,p);return p}
 let first=0;function near(t){if(ok.has(t))return t;const M=(first&&shown<0)?N:4;for(let d=1;d<M;d++){if(t-d>=0&&ok.has(t-d))return t-d;if(t+d<N&&ok.has(t+d))return t+d}return -1}
 function size(){const d=Math.min(devicePixelRatio||1,1.5),w=Math.round(cv.clientWidth*d),h=Math.round(cv.clientHeight*d);if(w&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h;shown=-1;req()}}
 function draw(fi){if(!first)size();const i=Math.floor(fi),n=near(i);if(n<0)return;const n2=Math.min(N-1,n+1),fa=(n===i&&ok.has(n2)&&n2>n)?fi-i:0,key=n+fa;if(Math.abs(key-shown)<.004)return;const im=imgs[n],iw=im.naturalWidth,ih=im.naturalHeight,cw=cv.width,ch=cv.height,sc=Math.max(cw/iw,ch/ih);
@@ -26,7 +26,7 @@ function op(p,s,e){const f=Math.min(.025,(e-s)*.2);if(p<s||p>e)return 0;if(s>0&&
 function setClip(){vid.src=vsrc();vid.play().catch(()=>{})}
 function head(){if(top)top.classList.toggle('solid',A.getBoundingClientRect().bottom<innerHeight-8)}
 function req(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;head();const r=A.getBoundingClientRect();if(r.bottom<-40){if(!vid.paused)vid.pause();return}
- const p=prog();let f=cl(p/END)*(N-1);if(p<.02)f=Math.max(f,intro);const fl=Math.floor(f);load(fl).then(req).catch(()=>{});if(fl+1<N)load(fl+1).then(req).catch(()=>{});draw(f);clearTimeout(snapT);if(f%1>.01)snapT=setTimeout(()=>draw(Math.round(f)),140);
+ const p=prog();let f=cl(p/END)*(N-1);if(p<.02)f=Math.max(f,intro);const fl=Math.floor(f);if(!bad.has(fl)&&!(ok.size===0&&bad.size>=6))load(fl).then(req).catch(()=>{});if(fl+1<N&&!bad.has(fl+1)&&!(ok.size===0&&bad.size>=6))load(fl+1).then(req).catch(()=>{});draw(f);clearTimeout(snapT);if(f%1>.01)snapT=setTimeout(()=>draw(Math.round(f)),140);
  // sunrise cloud lifts to bright cloud, then the cloud frames sit as "screen" over the 4K clip so the gaps open onto the place
  const lift=ez(cl((p-.42)/.11)),thru=cl((p-.53)/.03),part=ez(cl((p-.56)/.15));
  const br=1+.55*lift-1.05*part,sat=1-.5*lift;
@@ -43,7 +43,7 @@ function stopAuto(){cancelAnimationFrame(auto);document.documentElement.style.sc
 $('#flGo').onclick=()=>flyTo(.94,12000);$('#flAgain').onclick=()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,0);setTimeout(()=>flyTo(.94,12000),400)};
 ['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,stopAuto,{passive:true}));
 // the fly-in plays by itself when the page opens (once the opening frames are in); any scroll, tap, click or key stops it
-(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash||scrollY>40)return;let gone=0;const off=()=>{gone=1};['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,off,{passive:true,once:true}));const all=[];for(let i=0;i<N;i++)all.push(load(i).catch(()=>{}));Promise.race([Promise.all(all.slice(0,40)),new Promise(r=>setTimeout(r,4000))]).then(()=>setTimeout(()=>{if(!gone&&scrollY<40&&A.offsetHeight>innerHeight*1.5){if(!vid.getAttribute('src')){vid.preload='auto';vid.src=vsrc();vid.load()}flyTo(.94,14000)}},1200))})();
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash||scrollY>40)return;let gone=0;const off=()=>{gone=1};['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,off,{passive:true,once:true}));const all=[];for(let i=0;i<6;i++)all.push(load(i).catch(()=>{}));Promise.race([Promise.all(all),new Promise(r=>setTimeout(r,4000))]).then(()=>setTimeout(()=>{if(!gone&&scrollY<40&&ok.size>0&&A.offsetHeight>innerHeight*1.5){if(!vid.getAttribute('src')){vid.preload='auto';vid.src=vsrc();vid.load()}flyTo(.94,14000)}},1200))})();
 addEventListener('scroll',req,{passive:true});addEventListener('resize',()=>{size();req()});
 
 // the trip bar on the flight shows what the real trip builder holds, and every part of it jumps to the builder
@@ -56,7 +56,7 @@ addEventListener('load',()=>setTimeout(sync,400));setTimeout(sync,1500);setInter
 
 (async function(){const q=[8,9,10,11,12,13];for(let c=0;c<q.length;c+=5)await Promise.allSettled(q.slice(c,c+5).map(load));$('#fly .fl-load').classList.add('ok');size();req();
  const t0=performance.now();(function push(t){intro=Math.min(13,8+(t-t0)/420);req();if(intro<13)requestAnimationFrame(push)})(t0);
- const rest=[];for(let i=0;i<N;i++)if(!ok.has(i))rest.push(i);let c=0;(function pump(){if(c>=rest.length){if(!vid.getAttribute('src'))setTimeout(()=>{if(!vid.getAttribute('src')){vid.preload='auto';setClip();vid.pause()}},300);return}const b=rest.slice(c,c+4);c+=4;Promise.allSettled(b.map(load)).finally(()=>setTimeout(pump,10))})()})();
+ const rest=[];for(let i=0;i<N;i++)if(!ok.has(i)&&!bad.has(i))rest.push(i);let c=0;(function pump(){if(c>=rest.length||(ok.size===0&&bad.size>=6)){if(ok.size>0&&!vid.getAttribute('src'))setTimeout(()=>{if(!vid.getAttribute('src')){vid.preload='auto';setClip();vid.pause()}},300);return}const b=rest.slice(c,c+4);c+=4;Promise.allSettled(b.map(load)).finally(()=>setTimeout(pump,10))})()})();
 })();
 
 /* ================= Design options: colours per section, layouts, page background, saved looks ================= */

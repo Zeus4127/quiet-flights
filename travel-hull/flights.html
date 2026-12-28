@@ -569,6 +569,15 @@ html,body{overflow-x:clip}
 <script defer src="th80m.js"></script>
 <link rel="stylesheet" href="rough/skin.css">
 <link rel="stylesheet" href="rough/skin-pages.css">
+<style id="flights-ovf-fix">
+html,body{max-width:100%!important;overflow-x:clip!important}
+@media(max-width:999px){
+  main.pg .wrap{max-width:100%!important;overflow-x:clip}
+  main.pg .g2:not(#_):not(#_):not(#_){max-width:100%!important;width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important;overflow-x:clip!important}
+  main.pg .g2>*:not(#_):not(#_){max-width:100%!important;box-sizing:border-box!important}
+  .pick .chips-row,.wchips,.filters{max-width:100%;overflow-x:auto}
+}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">

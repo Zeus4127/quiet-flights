@@ -555,7 +555,7 @@ html,body{overflow-x:clip}
 .key{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}
 .key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .toolbox{--bg:#062F3A;--panel:rgba(255,255,255,.07);--edge:rgba(255,255,255,.16);--line:rgba(255,255,255,.16);--text:#F3F7F7;--muted:#B9D0D3;--dim:#9DB9BD;
-  --acc:#F4B740;--volt:#F4B740;--up:#6FE0B8;--warn:#F4B740;--bad:#FF8A7A;--sans:var(--bf,Inter,system-ui,sans-serif);--mono:ui-monospace,Menlo,monospace;
+  --acc:#F4B740;--volt:#F4B740;--up:#6FE0B8;--warn:#F4B740;--bad:#E69938;--sans:var(--bf,Inter,system-ui,sans-serif);--mono:ui-monospace,Menlo,monospace;
   background:linear-gradient(160deg,var(--deep3),var(--deep) 70%);color:var(--text);border-radius:var(--r,22px);padding:20px 20px 28px;box-shadow:var(--shadow);min-height:420px;overflow:hidden}
 .toolbox .qfx-panel{display:block;min-height:0;padding:0}
 .toolbox .qfe-head{margin:0 0 6px;padding:0;background:none}
@@ -590,6 +590,7 @@ html,body{overflow-x:clip}
 <script defer src="th80m.js"></script>
 <link rel="stylesheet" href="rough/skin.css">
 <link rel="stylesheet" href="rough/skin-pages.css">
+<link rel="stylesheet" href="travel-companion.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -606,6 +607,7 @@ html,body{overflow-x:clip}
   <figure class="pgf"><img src="m/au-hike-sisters.webp" alt="Walkway bridge at the Three Sisters, Blue Mountains" decoding="async"><figcaption>Three Sisters, Blue Mountains, NSW</figcaption></figure>
 </div></section>
 <main class="pg"><div class="wrap">
+<div id="thCompanion" data-thc-mode="full"></div>
 <div class="toolbox" id="toolBox"><p class="tl-wait" id="tlWait">Loading the tools…</p></div>
 <p class="muted" style="margin-top:14px">Everything you type here stays on this device. The same tools are in the Travel Hull phone app.</p>
 <section class="tdir" aria-labelledby="tdirH"><h2 id="tdirH">Every tool, and when you'll want it</h2><p class="sub">Tap one to open it above.</p><div class="tdg"><div class="tdc"><h3>Before you go</h3><ul><li><button type="button" data-tgo="pack"><b>Packing</b><span>A packing list for where you're going.</span></button></li><li><button type="button" data-tgo="docs"><b>Documents</b><span>Passport expiry, and if it has the 6 months left that many countries ask for.</span></button></li><li><button type="button" data-tgo="bags"><b>Baggage</b><span>Cabin and checked bag limits for each airline.</span></button></li><li><button type="button" data-tgo="money"><b>Money</b><span>Convert dollars at the latest rate, even offline.</span></button></li><li><button type="button" data-tgo="time"><b>Time zones</b><span>Home time and local time side by side.</span></button></li></ul></div><div class="tdc"><h3>On the way</h3><ul><li><button type="button" data-tgo="trip"><b>My trip</b><span>Pick how you're travelling and follow the steps.</span></button></li><li><button type="button" data-tgo="arrive"><b>Arriving</b><span>Entry rules for the country you land in.</span></button></li><li><button type="button" data-tgo="wallet"><b>Wallet</b><span>Boarding passes, bookings and passport photos, kept on this phone.</span></button></li><li><button type="button" data-tgo="show"><b>Show this</b><span>Your hotel's card, big enough to show a driver.</span></button></li><li><button type="button" data-tgo="weather"><b>Weather</b><span>The forecast for your place or your flight.</span></button></li></ul></div><div class="tdc"><h3>While you're there</h3><ul><li><button type="button" data-tgo="near"><b>Around me</b><span>What's close to you, or to a place you pick.</span></button></li><li><button type="button" data-tgo="way"><b>Find my way</b><span>Save a spot, like where you parked, and get back to it with no signal.</span></button></li><li><button type="button" data-tgo="phrases"><b>Phrases</b><span>Key phrases for the country, and how to say them.</span></button></li><li><button type="button" data-tgo="notes"><b>Notes</b><span>Type or record what a local tells you.</span></button></li><li><button type="button" data-tgo="spend"><b>Spending</b><span>Add costs as you go and see the total.</span></button></li></ul></div><div class="tdc"><h3>If something goes wrong</h3><ul><li><button type="button" data-tgo="help"><b>Trouble?</b><span>Who to call, including 24-hour consular help.</span></button></li><li><button type="button" data-tgo="tips"><b>Local tips</b><span>Tipping, manners and SIM cards for 45 countries, and what to do if something is lost.</span></button></li><li><button type="button" data-tgo="share"><b>Share trip</b><span>Send family an “I'm safe” message.</span></button></li></ul></div></div></section>
@@ -702,5 +704,6 @@ drawPicker();render();
 </script>
 <script src="l3.js"></script>
 <script src="rough/skin-pages.js"></script>
+<script src="travel-companion.js"></script>
 </body>
 </html>

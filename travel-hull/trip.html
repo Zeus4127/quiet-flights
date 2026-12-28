@@ -600,6 +600,16 @@ html,body{overflow-x:clip}
 <script defer src="th80m.js"></script>
 <link rel="stylesheet" href="rough/skin.css">
 <link rel="stylesheet" href="rough/skin-pages.css">
+<link rel="stylesheet" href="travel-companion.css">
+<style id="trip-ovf-fix">
+html,body{max-width:100%!important;overflow-x:clip!important}
+@media(max-width:999px){
+  main.pg .wrap{max-width:100%!important;overflow-x:clip}
+  main.pg .g2:not(#_):not(#_):not(#_){max-width:100%!important;width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important;overflow-x:clip!important}
+  main.pg .g2>*:not(#_):not(#_){max-width:100%!important;box-sizing:border-box!important}
+  .pick .chips-row,.wchips,.filters{max-width:100%;overflow-x:auto}
+}
+</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -617,6 +627,7 @@ html,body{overflow-x:clip}
   <aside class="pga" aria-label="Trip kit"><span class="pga-h">Your trip kit</span><p class="pga-p">Add each booking, or paste the confirmation email and we fill it in. Then keep it for no signal.</p><div class="tbar"><button type="button" class="lbtn" id="bAdd">+ Add to my plan</button><button type="button" class="lbtn alt" id="bPaste">Paste a booking email</button><button type="button" class="lbtn alt" id="bOff">Save for offline</button><button type="button" class="lbtn alt" id="bPrint">Print or save as PDF</button><span class="st" id="offSt"></span></div></aside>
 </div></section>
 <main class="pg"><div class="wrap">
+<div id="thCompanion" data-thc-mode="strip"></div>
 
 <div id="days"></div>
 <div class="panel" id="best"></div>
@@ -863,5 +874,6 @@ drawPicker();render();
 </script>
 <script src="l3.js"></script>
 <script src="rough/skin-pages.js"></script>
+<script src="travel-companion.js"></script>
 </body>
 </html>
