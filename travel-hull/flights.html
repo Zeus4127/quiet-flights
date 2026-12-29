@@ -569,6 +569,7 @@ html,body{overflow-x:clip}
 <script defer src="th80m.js"></script>
 <link rel="stylesheet" href="rough/skin.css">
 <link rel="stylesheet" href="rough/skin-pages.css">
+<link rel="stylesheet" href="airport_pack.css">
 <style id="flights-ovf-fix">
 html,body{max-width:100%!important;overflow-x:clip!important}
 @media(max-width:999px){
@@ -594,6 +595,8 @@ html,body{max-width:100%!important;overflow-x:clip!important}
   <figure class="pgf"><img src="m/hero-k-plane-1.jpg" alt="Wing over the clouds, seen from a window seat" decoding="async"><figcaption>From the window seat</figcaption></figure>
 </div></section>
 <main class="pg"><div class="wrap">
+<div id="thFlightHeatmap"></div>
+<div id="thAirportPack"></div>
 <div class="fly-how">
   <div><b>Quiet months</b><span>Real airline figures show which months planes on your route fly emptiest: better odds of a spare seat and softer fares.</span></div>
   <div><b>Your routes</b><span>Want every route from your own airports, ranked best month first? <a href="../app/index.html#flights">Open the full route finder →</a></span></div>
@@ -665,5 +668,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
 <script src="l3f.js"></script>
 <script src="l3.js"></script>
 <script src="rough/skin-pages.js"></script>
+<script src="airport_pack.js"></script>
+<script src="flights_heatmap.js"></script>
 </body>
 </html>

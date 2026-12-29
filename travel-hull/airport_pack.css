@@ -1,0 +1,1345 @@
+/* Travel Hull — Wave 14F: Airport-Mode Pack, Airplane-Mode Wallet Card & 12-Month AU School-Holiday Heatmap
+   Strictly honours the approved Coastal Magazine palette:
+   Sand paper (#F5F0E5), Warm cream card (#FCF9F2), Eucalyptus green (#163A2F / #14332A),
+   Harbour blue (#1F5C8C), Warm amber/gold (#B57614 / #F4B740 / #F6E5C0), Fraunces serif + Inter sans.
+   ZERO purple/pink, 0px horizontal overflow across 390 / 800 / 1366px, >=48px touch targets. */
+
+.thap-shell,
+.thap-wallet,
+.thap-home-dock,
+.thhm-shell {
+  --ap-paper: var(--ed-paper, #F5F0E5);
+  --ap-paper2: var(--ed-paper2, #EAE1CD);
+  --ap-card: var(--ed-card, #FCF9F2);
+  --ap-deep: var(--ed-deep, #163A2F);
+  --ap-deep2: #0C201A;
+  --ap-ink: var(--ed-ink, #14332A);
+  --ap-mut: var(--ed-mut, #4C5F55);
+  --ap-rule: var(--ed-rule, #C9BC9F);
+  --ap-blue: var(--ed-clay, #1F5C8C);
+  --ap-blue-bg: #DCEAF4;
+  --ap-green-bg: #DCEEE5;
+  --ap-green-ink: #124432;
+  --ap-amber-bg: #F6E5C0;
+  --ap-amber-ink: #5C3D00;
+  --ap-gold: #F4B740;
+  --ap-serif: var(--ed-serif, Fraunces, Georgia, serif);
+  --ap-sans: var(--ed-sans, Inter, system-ui, sans-serif);
+  box-sizing: border-box;
+  max-width: 100%;
+  color: var(--ap-ink);
+  font-family: var(--ap-sans);
+}
+
+.thap-shell *,
+.thap-wallet *,
+.thap-home-dock *,
+.thhm-shell * {
+  box-sizing: border-box;
+}
+
+.thap-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Compact Fold Accordions (<details>, keeps flights.html & trip.html concise) ===== */
+.thap-fold {
+  margin: 0 0 16px;
+  border: 1px solid var(--ap-rule, #C9BC9F);
+  border-top: 3px solid var(--ap-deep, #163A2F);
+  border-radius: 4px;
+  background: var(--ap-card, #FCF9F2);
+  box-shadow: 0 1px 0 rgba(20, 51, 42, 0.08), 0 12px 24px -22px rgba(20, 51, 42, 0.28);
+  color: var(--ap-ink, #14332A);
+  font-family: var(--ap-sans, Inter, system-ui, sans-serif);
+}
+
+.thap-fold.is-airplane-fold {
+  background: var(--ap-deep, #163A2F);
+  border-color: #F4B740;
+  color: #F5F0E5;
+}
+
+.thap-fold-sum {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  padding: 14px 18px;
+  min-height: 60px !important;
+  cursor: pointer;
+  user-select: none;
+}
+
+.thap-fold-sum::-webkit-details-marker {
+  display: none;
+}
+
+.thap-fold-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.thap-fold-copy strong {
+  font: 600 clamp(17px, 2vw, 22px)/1.2 var(--ap-serif, Fraunces, Georgia, serif);
+  color: inherit;
+}
+
+.thap-fold-copy strong em {
+  font-style: italic;
+  color: var(--ap-blue, #1F5C8C);
+}
+
+.thap-fold.is-airplane-fold .thap-fold-copy strong em,
+.thap-fold.is-airplane-fold .thap-eyebrow {
+  color: #F4B740 !important;
+}
+
+.thap-fold-meta {
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--ap-mut, #4C5F55);
+}
+
+.thap-fold.is-airplane-fold .thap-fold-meta {
+  color: rgba(245, 240, 229, 0.88);
+}
+
+.thap-fold-cta {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px !important;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ap-deep, #163A2F);
+  background: var(--ap-deep, #163A2F);
+  color: #FBF6EA;
+  font: 600 13.5px/1 var(--ap-sans, Inter, system-ui, sans-serif);
+  white-space: nowrap;
+}
+
+.thap-fold[open] > .thap-fold-sum {
+  border-bottom: 1px solid var(--ap-rule, #C9BC9F);
+}
+
+.thap-fold[open] > .thap-fold-sum .thap-fold-cta {
+  background: transparent;
+  color: var(--ap-ink, #14332A);
+}
+
+.thap-fold.is-airplane-fold > .thap-fold-sum .thap-fold-cta {
+  background: #F4B740;
+  border-color: #F4B740;
+  color: #1F1400;
+}
+
+.thap-shell.is-nested,
+.thhm-shell.is-nested,
+.thap-wallet.is-nested {
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 0 4px 4px !important;
+  box-shadow: none !important;
+}
+
+.thap-err {
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  border-radius: 4px;
+  border-left: 4px solid #8A5F00;
+  background: #F6E5C0;
+  color: #5C3D00;
+  font: 700 14.5px/1.4 var(--ap-sans, Inter, system-ui, sans-serif);
+}
+
+/* ===== Shared Section Header ===== */
+.thap-shell,
+.thhm-shell {
+  margin: 0 0 36px;
+  padding: 26px 28px;
+  background: var(--ap-card);
+  border: 1px solid var(--ap-rule);
+  border-top: 4px solid var(--ap-deep);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(20, 51, 42, 0.08), 0 18px 36px -28px rgba(20, 51, 42, 0.32);
+}
+
+.thap-head,
+.thhm-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 24px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.thap-eyebrow,
+.thhm-eyebrow {
+  display: inline-block;
+  margin: 0 0 6px;
+  font: 700 12px/1.25 var(--ap-sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ap-blue);
+}
+
+.thap-head h2,
+.thhm-head h2 {
+  margin: 0 0 6px !important;
+  font: 500 clamp(26px, 3vw, 40px)/1.08 var(--ap-serif) !important;
+  color: var(--ap-ink) !important;
+  letter-spacing: -0.02em;
+}
+
+.thap-head h2 em,
+.thhm-head h2 em {
+  font-style: italic;
+  color: var(--ap-blue) !important;
+}
+
+.thap-sub,
+.thhm-sub {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ap-mut);
+  max-width: 68ch;
+}
+
+/* ===== Controls Bar ===== */
+.thap-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  background: var(--ap-paper2);
+  border: 1px solid var(--ap-rule);
+  border-radius: 4px;
+}
+
+.thap-picker {
+  flex: 1 1 240px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.thap-picker label {
+  font: 700 12px/1.2 var(--ap-sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ap-mut);
+}
+
+.thap-select {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 34px 8px 12px !important;
+  border: 1px solid var(--ap-rule) !important;
+  border-bottom: 2px solid var(--ap-ink) !important;
+  border-radius: 4px !important;
+  background-color: var(--ap-card) !important;
+  color: var(--ap-ink) !important;
+  font: 600 16px/1.25 var(--ap-sans) !important;
+  max-width: 100%;
+}
+
+.thap-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.thap-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px !important;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ap-deep);
+  background: var(--ap-deep);
+  color: #FBF6EA;
+  font: 600 15px/1.1 var(--ap-sans);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.12s;
+}
+
+.thap-btn:hover {
+  background: var(--ap-blue);
+  border-color: var(--ap-blue);
+}
+
+.thap-btn.alt {
+  background: transparent;
+  color: var(--ap-ink);
+  border-color: var(--ap-ink);
+}
+
+.thap-btn.alt:hover {
+  background: var(--ap-paper2);
+  color: var(--ap-ink);
+  border-color: var(--ap-ink);
+}
+
+.thap-btn.blue {
+  background: var(--ap-blue);
+  border-color: var(--ap-blue);
+  color: #FFF8EF;
+}
+
+.thap-btn.blue:hover {
+  background: var(--ap-deep);
+  border-color: var(--ap-deep);
+}
+
+.thap-btn.sm {
+  min-height: 44px !important;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.thap-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--ap-paper2);
+  color: var(--ap-ink);
+  font: 600 13px/1.25 var(--ap-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.thap-pill.is-ok {
+  background: var(--ap-green-bg);
+  color: var(--ap-green-ink);
+}
+
+.thap-pill.is-warn {
+  background: var(--ap-amber-bg);
+  color: var(--ap-amber-ink);
+}
+
+.thap-pill.is-blue {
+  background: var(--ap-blue-bg);
+  color: #133B5C;
+}
+
+.thap-pill.is-dark {
+  background: var(--ap-deep);
+  color: #FBF6EA;
+}
+
+/* ===== Airport-Mode Pack Cards Grid ===== */
+.thap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.thap-card {
+  background: #FFFFFF;
+  border: 1px solid var(--ap-rule);
+  border-radius: 4px;
+  padding: 18px 20px;
+  min-width: 0;
+}
+
+.thap-card h3 {
+  margin: 0 0 8px !important;
+  font: 500 22px/1.18 var(--ap-serif) !important;
+  color: var(--ap-ink) !important;
+}
+
+.thap-card p {
+  margin: 0 0 10px;
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--ap-mut);
+}
+
+.thap-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* Smartraveller Advisory Banner */
+.thap-adv {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 4px;
+  border-left: 4px solid var(--ap-deep);
+  background: var(--ap-green-bg);
+  color: var(--ap-green-ink);
+  margin-bottom: 12px;
+}
+
+.thap-adv.is-caution {
+  border-left-color: #9A6700;
+  background: var(--ap-amber-bg);
+  color: var(--ap-amber-ink);
+}
+
+.thap-adv.is-au {
+  border-left-color: var(--ap-blue);
+  background: var(--ap-blue-bg);
+  color: #133B5C;
+}
+
+.thap-adv b {
+  font: 700 15.5px/1.3 var(--ap-sans);
+}
+
+.thap-adv small {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.thap-adv a {
+  color: inherit !important;
+  font-weight: 700;
+  text-decoration: underline;
+  align-self: flex-start;
+}
+
+/* Emergency Digits List with 1-Tap Copy */
+.thap-sos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.thap-sos-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--ap-card);
+  border: 1px solid var(--ap-rule);
+  border-radius: 4px;
+  flex-wrap: wrap;
+}
+
+.thap-sos-num {
+  font: 800 20px/1.1 var(--ap-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ap-deep);
+  text-decoration: none;
+  margin-right: 8px;
+}
+
+.thap-sos-lbl {
+  font-size: 14.5px;
+  color: var(--ap-mut);
+}
+
+.thap-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px !important;
+  min-width: 76px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ap-ink);
+  background: #FFFFFF;
+  color: var(--ap-ink);
+  font: 600 13.5px/1 var(--ap-sans);
+  cursor: pointer;
+}
+
+.thap-copy-btn:hover {
+  background: var(--ap-deep);
+  border-color: var(--ap-deep);
+  color: #FBF6EA;
+}
+
+.thap-consular {
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: var(--ap-paper);
+  border: 1px solid var(--ap-rule);
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ap-ink);
+}
+
+/* Quick Facts Strip (Plug / Voltage / Drive / Water / Currency) */
+.thap-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.thap-fact {
+  padding: 10px 12px;
+  background: var(--ap-card);
+  border: 1px solid var(--ap-rule);
+  border-radius: 4px;
+  min-width: 0;
+}
+
+.thap-fact span {
+  display: block;
+  font: 700 11.5px/1.2 var(--ap-sans);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ap-mut);
+  margin-bottom: 3px;
+}
+
+.thap-fact b {
+  display: block;
+  font: 700 16px/1.25 var(--ap-sans);
+  color: var(--ap-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.thap-fact small {
+  display: block;
+  font-size: 13px;
+  color: var(--ap-mut);
+  margin-top: 2px;
+}
+
+/* Biosecurity & TRS Calculator */
+.thap-list {
+  margin: 8px 0 12px;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ap-ink);
+}
+
+.thap-list li {
+  margin: 5px 0;
+}
+
+.thap-trs-box {
+  padding: 14px 16px;
+  background: var(--ap-card);
+  border: 1px solid var(--ap-rule);
+  border-radius: 4px;
+  margin-top: 10px;
+}
+
+.thap-trs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 8px 0 10px;
+}
+
+.thap-input {
+  min-height: 48px;
+  padding: 8px 12px !important;
+  border: 1px solid var(--ap-rule) !important;
+  border-bottom: 2px solid var(--ap-ink) !important;
+  border-radius: 4px !important;
+  background: #FFFFFF !important;
+  color: var(--ap-ink) !important;
+  font: 600 16px/1.2 var(--ap-sans) !important;
+  font-variant-numeric: tabular-nums;
+  width: 150px;
+  max-width: 100%;
+}
+
+.thap-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.thap-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px !important;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ap-rule);
+  background: #FFFFFF;
+  color: var(--ap-ink);
+  font: 600 14px/1 var(--ap-sans);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.thap-chip[aria-pressed="true"],
+.thap-chip:hover {
+  background: var(--ap-deep);
+  border-color: var(--ap-deep);
+  color: #FBF6EA;
+}
+
+.thap-trs-out {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.thap-trs-kpi {
+  padding: 10px 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--ap-rule);
+  border-radius: 4px;
+}
+
+.thap-trs-kpi span {
+  display: block;
+  font: 700 11px/1.2 var(--ap-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ap-mut);
+}
+
+.thap-trs-kpi b {
+  display: block;
+  margin-top: 3px;
+  font: 800 20px/1.15 var(--ap-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ap-deep);
+}
+
+.thap-trs-kpi.is-gold {
+  background: var(--ap-green-bg);
+  border-color: #9CC7B1;
+}
+
+.thap-trs-kpi.is-gold b {
+  color: var(--ap-green-ink);
+}
+
+/* Fair Prices + Currency Mini-Helper */
+.thap-fx-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.thap-fx-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--ap-card);
+  border: 1px solid var(--ap-rule);
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.thap-fx-item b {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ap-ink);
+}
+
+.thap-spots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.thap-spot {
+  padding: 5px 10px;
+  background: var(--ap-paper);
+  border: 1px solid var(--ap-rule);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--ap-ink);
+}
+
+/* ===== Airplane-Mode Wallet Card (trip.html) ===== */
+.thap-wallet {
+  margin: 0 0 28px;
+  padding: 22px 24px;
+  background: var(--ap-card);
+  border: 2px solid var(--ap-deep);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(20, 51, 42, 0.08), 0 18px 36px -28px rgba(20, 51, 42, 0.32);
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.thap-wallet.is-airplane {
+  background: var(--ap-deep) !important;
+  border-color: var(--ap-gold) !important;
+  color: #F5F0E5 !important;
+  box-shadow: 0 0 0 3px rgba(244, 183, 64, 0.35), 0 20px 40px -24px rgba(12, 32, 26, 0.65);
+}
+
+.thap-wallet-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--ap-rule);
+}
+
+.thap-wallet.is-airplane .thap-wallet-top {
+  border-bottom-color: rgba(245, 240, 229, 0.24);
+}
+
+.thap-wallet-title {
+  margin: 4px 0 0 !important;
+  font: 500 clamp(22px, 2.6vw, 32px)/1.12 var(--ap-serif) !important;
+  color: var(--ap-ink) !important;
+}
+
+.thap-wallet.is-airplane .thap-wallet-title,
+html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg .thap-wallet.is-airplane h2.thap-wallet-title,
+.thap-wallet.is-airplane .thap-wallet-sub {
+  color: #F5F0E5 !important;
+}
+
+.thap-wallet-sub {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  color: var(--ap-mut);
+}
+
+.thap-wallet-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--ap-green-bg);
+  color: var(--ap-green-ink);
+  font: 700 12px/1.2 var(--ap-sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.thap-wallet.is-airplane .thap-wallet-badge {
+  background: var(--ap-gold);
+  color: #1F1400;
+}
+
+.thap-wallet-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ap-ink);
+  background: #FFFFFF;
+  color: var(--ap-ink);
+  font: 600 14.5px/1 var(--ap-sans);
+  cursor: pointer;
+}
+
+.thap-wallet.is-airplane .thap-wallet-toggle {
+  background: var(--ap-gold);
+  border-color: var(--ap-gold);
+  color: #1F1400;
+}
+
+.thap-wallet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.thap-wallet-tile {
+  padding: 14px 16px;
+  border-radius: 4px;
+  background: #FFFFFF;
+  border: 1px solid var(--ap-rule);
+  min-width: 0;
+}
+
+.thap-wallet.is-airplane .thap-wallet-tile {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(245, 240, 229, 0.24);
+  color: #F5F0E5;
+}
+
+.thap-wallet-tile small {
+  display: block;
+  font: 700 11.5px/1.2 var(--ap-sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ap-mut);
+  margin-bottom: 6px;
+}
+
+.thap-wallet.is-airplane .thap-wallet-tile small {
+  color: var(--ap-gold);
+}
+
+.thap-wallet-tile b {
+  display: block;
+  font: 700 17px/1.3 var(--ap-sans);
+  color: var(--ap-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.thap-wallet.is-airplane .thap-wallet-tile b,
+.thap-wallet.is-airplane .thap-wallet-tile span,
+.thap-wallet.is-airplane .thap-wallet-tile a {
+  color: #F5F0E5 !important;
+}
+
+.thap-wallet-tile span {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ap-mut);
+  margin-top: 4px;
+}
+
+.thap-wallet-sos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.thap-wallet-sos button {
+  min-height: 44px !important;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ap-rule);
+  background: var(--ap-paper);
+  color: var(--ap-ink);
+  font: 700 14px/1 var(--ap-sans);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.thap-wallet.is-airplane .thap-wallet-sos button {
+  background: #F5F0E5;
+  border-color: #F5F0E5;
+  color: #14332A;
+}
+
+.thap-wallet-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ap-rule);
+  font-size: 13.5px;
+  color: var(--ap-mut);
+}
+
+.thap-wallet.is-airplane .thap-wallet-foot {
+  border-top-color: rgba(245, 240, 229, 0.24);
+  color: rgba(245, 240, 229, 0.88);
+}
+
+/* ===== Compact Home Dock (index.html) ===== */
+.thap-home-dock {
+  margin: 0 var(--gut, 24px) 28px;
+  padding: 20px 24px;
+  background: var(--ap-card);
+  border: 1px solid var(--ap-rule);
+  border-left: 5px solid var(--ap-deep);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(20, 51, 42, 0.08), 0 14px 30px -24px rgba(20, 51, 42, 0.3);
+}
+
+.thap-dock-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.thap-dock-top h2 {
+  margin: 4px 0 0 !important;
+  font: 500 clamp(22px, 2.4vw, 30px)/1.12 var(--ap-serif) !important;
+  color: var(--ap-ink) !important;
+}
+
+.thap-dock-top h2 em {
+  font-style: italic;
+  color: var(--ap-blue) !important;
+}
+
+.thap-dock-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+.thap-dock-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ===== 12-Month AU School-Holiday Heatmap + Multi-Hub Airline Builder (flights.html) ===== */
+.thhm-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  align-items: flex-end;
+  padding: 16px 18px;
+  background: var(--ap-paper2);
+  border: 1px solid var(--ap-rule);
+  border-radius: 4px;
+  margin-bottom: 18px;
+}
+
+.thhm-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.thhm-group-lbl {
+  font: 700 11.5px/1.2 var(--ap-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ap-mut);
+}
+
+.thhm-hubs,
+.thhm-nights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.thhm-hub {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 48px !important;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ap-rule);
+  background: var(--ap-card);
+  color: var(--ap-ink);
+  font: 700 14.5px/1 var(--ap-sans);
+  cursor: pointer;
+}
+
+.thhm-hub small {
+  font-weight: 500;
+  font-size: 12.5px;
+  color: var(--ap-mut);
+}
+
+.thhm-hub[aria-pressed="true"] {
+  background: var(--ap-deep);
+  border-color: var(--ap-deep);
+  color: #FBF6EA;
+}
+
+.thhm-hub[aria-pressed="true"] small {
+  color: var(--ap-gold);
+}
+
+.thhm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  color: var(--ap-ink);
+}
+
+.thhm-leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+
+.thhm-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid rgba(20, 51, 42, 0.25);
+  display: inline-block;
+}
+
+.thhm-swatch.is-shoulder {
+  background: var(--ap-green-bg);
+  border-color: #163A2F;
+}
+
+.thhm-swatch.is-neutral {
+  background: #FCF9F2;
+  border-color: #9E8E6E;
+}
+
+.thhm-swatch.is-busy {
+  background: #F1E4D1;
+  border-color: #9A6700;
+}
+
+.thhm-swatch.is-peak {
+  background: var(--ap-amber-bg);
+  border-color: #9A6700;
+}
+
+.thhm-swatch.is-wet {
+  background: var(--ap-blue-bg);
+  border-color: #1F5C8C;
+}
+
+.thhm-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.thhm-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 104px;
+  padding: 12px 13px;
+  border-radius: 4px;
+  border: 1.5px solid var(--ap-rule);
+  background: #FFFFFF;
+  color: var(--ap-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+  min-width: 0;
+}
+
+.thhm-cell.is-shoulder {
+  background: var(--ap-green-bg);
+  border-color: #9CC7B1;
+}
+
+.thhm-cell.is-neutral {
+  background: #FCF9F2;
+  border-color: var(--ap-rule);
+}
+
+.thhm-cell.is-busy {
+  background: #F1E4D1;
+  border-color: #C9A978;
+}
+
+.thhm-cell.is-peak {
+  background: var(--ap-amber-bg);
+  border-color: #D7B46E;
+}
+
+.thhm-cell.is-wet {
+  background: var(--ap-blue-bg);
+  border-color: #96B9D6;
+}
+
+.thhm-cell:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -12px rgba(20, 51, 42, 0.45);
+}
+
+.thhm-cell[aria-pressed="true"] {
+  border-color: var(--ap-deep);
+  border-width: 2.5px;
+  box-shadow: 0 0 0 3px rgba(22, 58, 47, 0.18);
+}
+
+.thhm-cell-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.thhm-cell-top b {
+  font: 700 16px/1.15 var(--ap-serif);
+  color: var(--ap-ink);
+}
+
+.thhm-cell-tag {
+  font: 700 11px/1.2 var(--ap-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(20, 51, 42, 0.1);
+  color: var(--ap-ink);
+  white-space: nowrap;
+}
+
+.thhm-cell.is-shoulder .thhm-cell-tag {
+  background: var(--ap-deep);
+  color: #FBF6EA;
+}
+
+.thhm-cell.is-neutral .thhm-cell-tag {
+  background: #EAE1CD;
+  color: var(--ap-ink);
+}
+
+.thhm-cell.is-busy .thhm-cell-tag {
+  background: #6B4A14;
+  color: #FFF8EB;
+}
+
+.thhm-cell.is-peak .thhm-cell-tag {
+  background: #8A5F00;
+  color: #FFF8EB;
+}
+
+.thhm-cell.is-wet .thhm-cell-tag {
+  background: var(--ap-blue);
+  color: #FFF8EF;
+}
+
+.thhm-cell-hol {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--ap-ink);
+}
+
+.thhm-cell-meta {
+  margin-top: auto;
+  font: 600 12px/1.25 var(--ap-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ap-mut);
+}
+
+/* Direct Multi-Hub Airline Deep-Link Panel */
+.thhm-builder {
+  padding: 20px 22px;
+  background: var(--ap-deep);
+  color: #F5F0E5;
+  border-radius: 4px;
+}
+
+.thhm-builder-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.thhm-builder h3,
+html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg .thhm-builder h3 {
+  margin: 0 0 4px !important;
+  font: 500 clamp(22px, 2.5vw, 30px)/1.12 var(--ap-serif) !important;
+  color: #F5F0E5 !important;
+}
+
+.thhm-builder h3 em,
+html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg .thhm-builder h3 em {
+  font-style: italic;
+  color: var(--ap-gold) !important;
+}
+
+.thhm-builder-sub {
+  margin: 0;
+  font-size: 15px;
+  color: rgba(245, 240, 229, 0.88);
+  font-variant-numeric: tabular-nums;
+}
+
+.thhm-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 12px;
+}
+
+.thhm-link,
+html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg a.thhm-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(245, 240, 229, 0.55);
+  background: rgba(245, 240, 229, 0.08);
+  color: #F5F0E5 !important;
+  font: 600 14.5px/1 var(--ap-sans);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.thhm-link.is-primary,
+html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg a.thhm-link.is-primary {
+  background: var(--ap-gold);
+  border-color: var(--ap-gold);
+  color: #1F1400 !important;
+}
+
+.thhm-link:hover,
+html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg a.thhm-link:hover {
+  background: #F5F0E5;
+  border-color: #F5F0E5;
+  color: #14332A !important;
+}
+
+.thhm-note {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(245, 240, 229, 0.84);
+}
+
+.thhm-warn {
+  margin: 10px 0 0;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: rgba(244, 183, 64, 0.16);
+  border: 1px solid rgba(244, 183, 64, 0.45);
+  color: #FFE4A3;
+  font-size: 14px;
+}
+
+/* Toast Notification */
+.thap-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 999;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--ap-deep2, #0C201A);
+  color: #FBF6EA;
+  border: 1.5px solid var(--ap-gold, #F4B740);
+  font: 600 14.5px/1.25 var(--ap-sans, Inter, system-ui, sans-serif);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+
+.thap-toast.is-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ===== Responsive Breakpoints (0px overflow at 390 / 800 / 1366px) ===== */
+@media (max-width: 960px) {
+  .thap-grid {
+    grid-template-columns: 1fr;
+  }
+  .thap-wallet-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .thhm-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .thap-fold {
+    margin: 0 0 10px;
+  }
+  .thap-fold-sum {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    min-height: 54px !important;
+  }
+  .thap-fold:not([open]) .thap-fold-copy .thap-eyebrow,
+  .thap-fold:not([open]) .thap-fold-copy .thap-fold-meta {
+    display: none;
+  }
+  .thap-fold-copy strong {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .thap-fold-cta {
+    width: auto;
+    padding: 0 12px;
+    font-size: 13px;
+    min-height: 44px !important;
+  }
+  .thap-shell,
+  .thhm-shell,
+  .thap-wallet {
+    padding: 16px 14px;
+  }
+  .thap-home-dock {
+    margin: 0 14px 20px;
+    padding: 16px;
+  }
+  .thap-wallet-grid,
+  .thap-facts,
+  .thap-trs-out,
+  .thap-fx-grid {
+    grid-template-columns: 1fr;
+  }
+  .thhm-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .thhm-cell {
+    padding: 10px;
+    min-height: 98px;
+  }
+  .thap-btn,
+  .thhm-link {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+  .thap-actions {
+    width: 100%;
+  }
+  .thap-shell button,
+  .thap-wallet button,
+  .thap-home-dock button,
+  .thhm-shell button,
+  .thap-shell a.thap-btn,
+  .thap-wallet a.thap-btn,
+  .thap-home-dock a.thap-btn,
+  .thhm-shell a.thhm-link,
+  .thap-shell select,
+  .thap-shell input,
+  .thap-home-dock select {
+    min-height: 44px !important;
+  }
+}

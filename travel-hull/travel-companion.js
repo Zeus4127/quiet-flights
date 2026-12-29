@@ -1,6 +1,6 @@
 /* Travel Hull — All-in-One Travel Companion (travel-companion.js)
    Unites 6 offline-first capabilities inside the approved Coastal Magazine look:
-     1. Private Travel Docs Safe (AES-256-GCM + PBKDF2-SHA256 310k PIN vault in IndexedDB, 100% on-device)
+     1. Private Travel Docs Safe (AES-256-GCM + PBKDF2-SHA256 310k passphrase vault in IndexedDB, 100% on-device)
      2. Offline Saves & Downloads Pack (verified CacheStorage + IndexedDB asset count, never fakes saved)
      3. 15-Language Verified Offline Phrase & Sign Deck (Everyday + Medical/Emergency + Signs/Menus, zero fake live API claims)
      4. 100% Offline Currency & Tipping Quick-Reference Card (Manual offline rate entered before flight + AU/NZ/US/EU/JP/Bali/Fiji tipping guide)

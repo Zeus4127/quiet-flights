@@ -601,6 +601,7 @@ html,body{overflow-x:clip}
 <link rel="stylesheet" href="rough/skin.css">
 <link rel="stylesheet" href="rough/skin-pages.css">
 <link rel="stylesheet" href="travel-companion.css">
+<link rel="stylesheet" href="airport_pack.css">
 <style id="trip-ovf-fix">
 html,body{max-width:100%!important;overflow-x:clip!important}
 @media(max-width:999px){
@@ -627,11 +628,16 @@ html,body{max-width:100%!important;overflow-x:clip!important}
   <aside class="pga" aria-label="Trip kit"><span class="pga-h">Your trip kit</span><p class="pga-p">Add each booking, or paste the confirmation email and we fill it in. Then keep it for no signal.</p><div class="tbar"><button type="button" class="lbtn" id="bAdd">+ Add to my plan</button><button type="button" class="lbtn alt" id="bPaste">Paste a booking email</button><button type="button" class="lbtn alt" id="bOff">Save for offline</button><button type="button" class="lbtn alt" id="bPrint">Print or save as PDF</button><span class="st" id="offSt"></span></div></aside>
 </div></section>
 <main class="pg"><div class="wrap">
+<div id="thAirportWallet"></div>
 <div id="thCompanion" data-thc-mode="strip"></div>
+<div id="thAirportPack"></div>
 
 <div id="days"></div>
 <div class="panel" id="best"></div>
-<div class="g2"><div class="panel" id="ideas"></div><div class="panel" id="deals2"></div></div>
+<details class="thap-fold" id="thTripExtras" data-th-fold="extras">
+  <summary class="thap-fold-sum"><div class="thap-fold-copy"><strong>Day trips, nearby ideas &amp; local deals</strong></div><span class="thap-fold-cta">Open ideas</span></summary>
+  <div class="g2"><div class="panel" id="ideas"></div><div class="panel" id="deals2"></div></div>
+</details>
 <dialog id="dlg" class="gd"><div class="gd-h"><div class="row"><span id="dProg"></span><button type="button" class="x" data-x aria-label="Close">×</button></div><div class="gd-bar"><i id="dBar"></i></div></div><div class="gd-b frm" id="dBody"></div><div class="gd-f" id="dFoot"></div></dialog>
 </div></main>
 <footer><div class="wrap">
@@ -861,6 +867,7 @@ document.addEventListener("click",function(e){
 $("dlg").addEventListener("click",function(e){if(e.target===this)this.close();});
 function saveOffline(){
   var st=$("offSt");
+  if(navigator.onLine===false){st.textContent="Connect to internet first to save pages offline.";return;}
   if(!("caches" in window)||!("serviceWorker" in navigator)){st.textContent="This browser can't save pages for offline. Use Print or save as PDF.";return;}
   st.textContent="Saving…";
   caches.open("th-pages").then(function(c){return c.addAll(["trip.html","index.html","weather.html","money.html","fonts/sora.woff2","fonts/inter.woff2"]);}).then(function(){
@@ -875,5 +882,6 @@ drawPicker();render();
 <script src="l3.js"></script>
 <script src="rough/skin-pages.js"></script>
 <script src="travel-companion.js"></script>
+<script src="airport_pack.js"></script>
 </body>
 </html>
