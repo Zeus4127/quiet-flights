@@ -54,7 +54,10 @@ $$('#fly [data-jump]').forEach(b=>b.addEventListener('click',e=>{e.preventDefaul
 ['fWay','fDest','fLeave','fNights'].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener('change',()=>setTimeout(sync,50))});
 addEventListener('load',()=>setTimeout(sync,400));setTimeout(sync,1500);setInterval(sync,4000);[150,600,1500].forEach(t=>setTimeout(sync,t));
 
-(async function(){const q=[8,9,10,11,12,13];for(let c=0;c<q.length;c+=5)await Promise.allSettled(q.slice(c,c+5).map(load));$('#fly .fl-load').classList.add('ok');size();req();
+const flLoad=$('#fly .fl-load');function hideLoad(){if(flLoad)flLoad.classList.add('ok')}
+if(poster){if(poster.complete&&poster.naturalWidth>0)hideLoad();else{poster.addEventListener('load',hideLoad,{once:true});poster.addEventListener('error',hideLoad,{once:true});}}
+setTimeout(hideLoad,600);
+(async function(){const q=[8,9,10,11,12,13];for(let c=0;c<q.length;c+=5)await Promise.allSettled(q.slice(c,c+5).map(load));hideLoad();size();req();
  const t0=performance.now();(function push(t){intro=Math.min(13,8+(t-t0)/420);req();if(intro<13)requestAnimationFrame(push)})(t0);
  const rest=[];for(let i=0;i<N;i++)if(!ok.has(i)&&!bad.has(i))rest.push(i);let c=0;(function pump(){if(c>=rest.length||(ok.size===0&&bad.size>=6)){if(ok.size>0&&!vid.getAttribute('src'))setTimeout(()=>{if(!vid.getAttribute('src')){vid.preload='auto';setClip();vid.pause()}},300);return}const b=rest.slice(c,c+4);c+=4;Promise.allSettled(b.map(load)).finally(()=>setTimeout(pump,10))})()})();
 })();

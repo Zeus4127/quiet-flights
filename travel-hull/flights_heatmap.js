@@ -210,14 +210,19 @@
     var bitreNote = '';
     var bitreShort = '';
     if (r && delta !== null) {
-      var full = Math.round(r.usual + delta);
       var rel = delta < 0
         ? Math.abs(delta).toFixed(1) + ' pts quieter'
         : delta > 0
           ? '+' + delta.toFixed(1) + ' pts busier'
           : 'usual fullness';
-      bitreNote = bitreFrom + ' BITRE guide: ' + full + '% full (' + rel + ')';
-      bitreShort = bitreFrom + ' BITRE: ' + full + '% (' + rel + ')';
+      if (r.noPct || r.usual == null) {
+        bitreNote = bitreFrom + ' BITRE rhythm: ' + rel;
+        bitreShort = bitreFrom + ' BITRE: ' + rel;
+      } else {
+        var full = Math.round(r.usual + delta);
+        bitreNote = bitreFrom + ' BITRE guide: ' + full + '% full (' + rel + ')';
+        bitreShort = bitreFrom + ' BITRE: ' + full + '% (' + rel + ')';
+      }
     }
 
     var tone = 'is-neutral';

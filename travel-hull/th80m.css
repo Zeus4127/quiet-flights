@@ -751,3 +751,4 @@ html[data-pg=ways] #L3 section.q-ways:not(#_){background:#1D5569!important;backg
 /* Tool tabs on a phone: three to a row, so Documents' advice and emergency numbers sit near the top (Dell check, 26 Dec) */
 @media(max-width:640px){.qft-tools:not(#_):not(#_):not(#_){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0 10px!important}
 .qft-tools:not(#_):not(#_):not(#_)>*{white-space:normal!important;line-height:1.2!important;font-size:13.5px!important;padding:8px 2px 7px!important;min-height:44px!important;align-items:center}}
+#L3 .dchart .ans b:not(#_){color:#1D5569!important}
