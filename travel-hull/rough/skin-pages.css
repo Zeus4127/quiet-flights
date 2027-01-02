@@ -169,6 +169,8 @@ html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main#L3 .q-kit pre
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main#L3 .q-kit :is(.thm-open,a.btn.qghost,button.btn){min-height:48px!important;border-radius:999px!important;border:1.5px solid var(--ed-ink)!important;background:transparent!important;color:var(--ed-ink)!important;box-shadow:none!important;font:600 16px var(--ed-sans)!important}
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main#L3 .q-kit :is(button.btn.sun,.kform+* button.btn){background:var(--ed-clay)!important;border-color:var(--ed-clay)!important;color:#fff!important}
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main#L3 .q-kit .ksrc,html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main#L3 .q-kit .ksrc *{color:var(--ed-mut)!important;font-size:14px}
+/* source links: each on its own lines, so wrapped links do not share a tap area */
+@media(max-width:999px){html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main#L3 .q-kit .ksrc a{display:block;width:fit-content;padding:4px 0}html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main#L3 .q-kit .ksrc .ksep{display:none}}
 /* app: words sit on a card under the film, never on the busy picture */
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main#L3 section:is(.q-break,.m-cta){position:relative!important;height:auto!important;min-height:0!important;padding:0 0 56px!important;background:var(--ed-paper)!important;overflow:visible!important}
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main#L3 section:is(.q-break,.m-cta)>video{display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:480px!important;object-fit:cover;opacity:1!important}
@@ -218,6 +220,8 @@ html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main#L3 .q-faq sum
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main#L3 .q-faq details p{font-size:16px;color:var(--ed-mut)!important}
 /* page strip links under the header card */
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main#L3 .q-phead .pnav a{background:transparent!important}
+@media(min-width:641px) and (max-width:900px){html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main#L3 .q-phead .pnav a{color:var(--ed-ink)!important;border-color:var(--ed-rule)!important}
+html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main#L3 .q-phead .pnav a.on{background:var(--ed-deep)!important;color:#FBF6EA!important;border-color:var(--ed-deep)!important}}
 @media(max-width:700px){html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main#L3 .q-phead .phf{height:390px!important}}
 
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) .pg-h .pgt{display:block!important}

@@ -1,6 +1,6 @@
-const CACHE="th-pages-20270102-r1";
+const CACHE="th-pages-20270102-r2";
 const PAGES=["./","index.html","trip.html","weather.html","money.html","tools.html","flights.html","airport_pack.css","airport_pack.js","flights_heatmap.js","travel-companion.css","travel-companion.js","l3.css","l3.js","l3f.js","fx.js","toolfix.js","th80.css","th80m.css","th90.css","th80.js","th80m.js","gb.css","gb_data.js","gb_wire.js","v2.css","v2data.js","v2.js","plane3d.js","pv_live.js","kit.js","pages.js","rough/skin.css","rough/skin-pages.css","rough/skin.js","rough/skin-pages.js","rough/fonts/fraunces.woff2","rough/fonts/fraunces-italic.woff2","../app/travel_kit.js","../app/travel_tools.js","../app/travel_notes.js","../app/travel_local.js","../app/travel_plan.js","../app/travel_near.js","../app/travel_arrive.js","../app/travel_vault.js","../app/travel_help.js","../app/travel_way.js","../app/travel_journey.js","../app/travel_baked.js","../app/travel_charts.js","fonts/sora.woff2","fonts/inter.woff2"];
-const BUILD="2027-01-02-r1";
+const BUILD="2027-01-02-r2";
 self.addEventListener("install",function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(PAGES);}).then(function(){return self.skipWaiting();}));});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("th-pages")===0&&k!==CACHE;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
 self.addEventListener("fetch",function(e){var u=new URL(e.request.url);

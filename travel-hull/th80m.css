@@ -199,6 +199,7 @@ main.pg .chips-row .wchip[style*="--deep"]{background:#1D5569!important;border-c
 @media(max-width:640px){
  main.pg :not([data-th-all]):has(>.th-morebtn)>.idea~.idea~.idea~.idea~.idea{display:none!important}
  main.pg #wApps .apps,main.pg .ways2{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px!important;margin-right:-18px!important;padding:0 18px 6px 0!important;scrollbar-width:none;align-items:stretch;grid-template-columns:none!important;list-style:none}
+ html[data-pg=weather] main.pg .g2{margin-right:-16px;padding-right:16px}html[data-pg=weather] main.pg #wApps .apps{margin-right:-16px!important;padding-right:16px!important}
  main.pg #wApps .apps>*,main.pg .ways2>li{flex:0 0 80%!important;scroll-snap-align:start;margin:0!important}
  main.pg .ways2>li{background:rgba(255,255,255,.7);border-radius:16px;padding:12px 14px!important}
 }
