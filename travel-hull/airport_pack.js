@@ -781,7 +781,7 @@
     var trsPillClass = isDom ? 'is-blue' : trs.eligible ? 'is-ok' : 'is-warn thap-num';
     var trsStatus = '<span class="thap-pill ' + trsPillClass + '" data-ap-trs-status="1">' + esc(trsStatusText(trs, isDom)) + '</span>';
 
-    var topSos = c.nums.slice(0, 2).map(function (p) { return p[0] + ' ' + p[1].split(' ')[0]; }).join(' · ');
+    var topSos = c.nums.map(function (p) { return p[0] + ' ' + p[1]; }).join(' · ');
     var saveErrBanner = state.lastSaveError
       ? '<div class="thap-err" role="alert" data-ap-save-err="1">' + esc(state.lastSaveError) + '</div>'
       : '';
@@ -924,7 +924,7 @@
         (booking.addr ? '<br>' + esc(booking.addr) : '') + '</span>'
       : '<b>No booking pinned yet</b><span>Add your hotel or flight below and it automatically pins here for offline immigration queues.</span>';
 
-    var topSos = c.nums.slice(0, 2).map(function (p) { return p[0] + ' ' + p[1].split(' ')[0]; }).join(' · ');
+    var topSos = c.nums.map(function (p) { return p[0] + ' ' + p[1]; }).join(' · ');
     var saveErrBanner = state.lastSaveError
       ? '<div class="thap-err" role="alert" data-ap-save-err="1">' + esc(state.lastSaveError) + '</div>'
       : '';
@@ -965,7 +965,7 @@
               '<small>Verified Emergency Digits (1-Tap Copy)</small>' +
               '<div class="thap-wallet-sos">' +
                 c.nums.map(function (pair) {
-                  return '<button type="button" data-ap-copy="' + esc(pair[0]) + '" data-ap-copy-lbl="' + esc(pair[1]) + '">' + esc(pair[0]) + ' · ' + esc(pair[1].split(' ')[0]) + '</button>';
+                  return '<button type="button" data-ap-copy="' + esc(pair[0]) + '" data-ap-copy-lbl="' + esc(pair[1]) + '">' + esc(pair[0]) + ' · ' + esc(pair[1]) + '</button>';
                 }).join('') +
               '</div>' +
               '<span>24h AU Consular: <strong class="thap-num">+61 2 6261 3305</strong></span>' +
@@ -1000,7 +1000,7 @@
     var d = findDest(state.destId);
     var c = COUNTRY[d[3]] || COUNTRY.AU;
     var saved = state.savedPacks[d[0]];
-    var topNums = c.nums.slice(0, 3).map(function (p) { return p[0] + ' ' + p[1].split(' ')[0]; }).join(' · ');
+    var topNums = c.nums.map(function (p) { return p[0] + ' ' + p[1]; }).join(' · ');
 
     el.innerHTML =
       '<section class="thap-home-dock" id="airport-pack-home" aria-label="Trip Prep and Airport-Mode Pack">' +
