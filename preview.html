@@ -58,7 +58,7 @@ footer a{color:var(--ink-3)}
       <a class="btn solid" href="app/">Open the web app</a>
       <a class="btn" href="QuietFlights.apk?v=1.45" download>Android app (APK, 89 MB)</a>
     </div>
-    <p class="small">About 2,900 routes in Australia, the USA, Europe, Japan and Brazil, with data built 13 Nov 2026 (AU domestic to Jul 2026, AU overseas to Jun 2026, USA to Jul 2026, Europe to Dec 2024, Japan to Mar 2024, Brazil to Sep 2026). Europe now shows its quiet months too. These are monthly averages from official airline statistics, not live seat counts.</p>
+    <p class="small">2,785 routes in Australia, the USA, Europe, Japan and Brazil, with data built 13 Nov 2026 and corrected 30 Dec 2026 (AU domestic to Jul 2026, AU overseas to Jun 2026, USA to Jul 2026, Europe to Dec 2024, Japan to Mar 2024, Brazil to Sep 2026). Europe now shows its quiet months too. These are monthly averages from official airline statistics, not live seat counts.</p>
     <p class="small"><b>New: one deals list.</b> The app opens on <b>Deals</b>: business and economy fares from Brisbane, Sydney, Melbourne, Perth and Adelaide that are well below other dates on the same route and cabin, in one list with a BUSINESS or ECONOMY badge, both cabins side by side where they overlap, and an All &middot; Business &middot; Economy filter. <b>Quiet seats</b> (the seat forecasts) is the other tab. For now the fares are <b>SAMPLE (made up)</b> until live prices are switched on, and they can't be booked. <a href="app/#deals">Open Deals</a>.</p>
   </section>
 
@@ -130,7 +130,7 @@ Would I use it before booking? </textarea>
   <section aria-labelledby="limits">
     <h2 id="limits">Good to know</h2>
     <ul>
-      <li>Forecasts are averages from past years, refreshed monthly. They aren't live seat counts or prices.</li>
+      <li>Forecasts are averages from past years, last built on the date shown above. They aren't live seat counts or prices.</li>
       <li>Some routes have no forecast yet, mostly routes with no recent data. Japan's data runs to March 2024.</li>
       <li>Upgrade-bid hints come from a small number of reports. Your own bid log stays on your device.</li>
       <li>Deals (business and economy) are SAMPLE data for now. Once live, they are cached fares that can change quickly: check the price before you pay. We may earn a commission on bookings made through a link.</li>
@@ -138,9 +138,11 @@ Would I use it before booking? </textarea>
   </section>
 </main>
 <footer class="wrap"><a href="./">Home</a> &middot; <a href="app/">Web app</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></footer>
+<script src="data/summary.js"></script>
 <script>
 (function(){
 var URL_='https://zeus4127.github.io/quiet-flights/preview.html';
+function dataDate(){var q=window.QF_SUMMARY;return q&&q.built_at?'data built '+q.built_at.slice(0,10)+(q.corrected_at?', corrected '+q.corrected_at:''):'data date not loaded';}
 function say(id,t){var m=document.getElementById(id);m.textContent=t;setTimeout(function(){m.textContent='';},4000);}
 function copy(t,id,ok){
   if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){say(id,ok);},function(){say(id,'Could not copy. Select the text and copy it yourself.');});}
@@ -155,7 +157,7 @@ try{var d=localStorage.getItem('qf_fb_draft');if(d)fb.value=d;}catch(e){}
 fb.addEventListener('input',function(){try{localStorage.setItem('qf_fb_draft',fb.value);}catch(e){}});
 document.getElementById('copyFb').onclick=function(){copy(fb.value,'fbMsg','Feedback copied.');};
 document.getElementById('ghBtn').onclick=function(){
-  var body=fb.value+'\n\n---\nPage: preview 14 Nov 2026 | Screen: '+screen.width+'x'+screen.height;
+  var body=fb.value+'\n\n---\nPage: preview, '+dataDate()+' | Screen: '+screen.width+'x'+screen.height;
   window.open('https://github.com/Zeus4127/quiet-flights/issues/new?title='+encodeURIComponent('Feedback')+'&body='+encodeURIComponent(body.slice(0,6000)),'_blank','noopener');
 };
 })();

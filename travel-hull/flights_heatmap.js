@@ -1,4 +1,4 @@
-/* Travel Hull — Wave 14F R2: 12-Month AU School-Holiday Calendar & Airline Link Builder
+/* Travel Hull: 12-Month AU School-Holiday Calendar & Airline Link Builder
    + Direct Multi-Hub Airline Deep-Link Builder (BNE | SYD | MEL | OOL)
    $0 API fees, zero ghost OTAs, cross-references 2026–2027 QLD/NSW/VIC/NZ school-holiday dates,
    mapped regional wet/dry seasons (never defaulting unmapped places), and BITRE load-factor rhythm

@@ -33,7 +33,7 @@ function home(){
 
   /* the journey page */
   var j=el('<div class="ed-journey"></div>');main.parentNode.insertBefore(j,main);
-  j.appendChild(el('<section class="ed-jhead"><nav class="ed-crumb" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span>How it works</nav><h1>Six steps, <em>one trip.</em></h1><p>Before you go, the way there, landing, while you’re there, and if it goes wrong.</p></section>'));
+  j.appendChild(el('<section class="ed-jhead"><figure class="ed-hph"><img src="m/au-wineglass.webp" alt="Wineglass Bay and the Hazards from the lookout"><figcaption>Wineglass Bay, Tasmania</figcaption></figure><div class="ed-hcard"><nav class="ed-crumb" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span>How it works</nav><h1>Six steps, <em>one trip.</em></h1><p>Before you go, the way there, landing, while you’re there, and if it goes wrong.</p></div></section>'));
   function split(id,cls,img,alt,eb,h,p,cap){return el('<section id="'+id+'" class="ed-split '+cls+'"><figure><img src="'+img+'" alt="'+alt+'"><figcaption>'+cap+'</figcaption></figure><div class="ed-tx"><p class="ed-eb">'+eb+'</p><h2>'+h+'</h2><p>'+p+'</p></div></section>')}
   j.appendChild(split('s1','','m/step-1-before-800.webp','A packed suitcase with a camera and passport','Step 1 · Before you go','Sorted before <em>you leave.</em>','Passport, visa, bookings and bags. Ticked off in the right order, weeks ahead.','Pack list and papers'));
   j.appendChild(el('<section id="s2" class="ed-band"><img src="m/au-ghan.webp" alt="The Ghan train crossing red outback country"><div class="ed-card"><p class="ed-eb">Steps 2 and 3 · Book smart, then the airport</p><h2>We line up <em>the way there.</em></h2><p>Flights, ferries, roads and transfers, with today’s deals and the rules for bags and boarding.</p></div><p class="ed-cap">The Ghan, outback Australia</p></section>'));
@@ -81,7 +81,7 @@ function plan(){
   if(!stk.dataset.ed){
     var st=qa('.stp',stk);if(!st.length)return;stk.dataset.ed=1;
     var glance=el('<div class="ed-steps"><div class="ed-it-h"><p class="ed-eb">Your itinerary</p><h2>Day by day, <em>door to door.</em></h2></div><ol></ol><div class="ed-stfoot"><a class="ed-btn ed-line" href="?p=steps">See all six steps in full</a></div></div>');
-    var head=el('<div class="ed-shead"><nav class="ed-crumb" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><a href="?p=plan">Your plan</a><span>/</span>Every step</nav><h1>Every step, <em>in full.</em></h1><p>Each step has its own tools. Open one to see what to do now.</p></div>');
+    var head=el('<div class="ed-shead"><figure class="ed-hph"><img src="m/au-sydney-train.webp" alt="A yellow Sydney train at the platform"><figcaption>A Sydney train at the platform</figcaption></figure><div class="ed-hcard"><nav class="ed-crumb" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><a href="?p=plan">Your plan</a><span>/</span>Every step</nav><h1>Every step, <em>in full.</em></h1><p>Each step has its own tools. Open one to see what to do now.</p></div></div>');
     var list=el('<ol class="ed-it"></ol>');
     st.forEach(function(s,i){
       var w=q('.when',s),when=w?w.textContent.trim():STEP[i][1];

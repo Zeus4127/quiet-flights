@@ -46,7 +46,7 @@ html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg .panel{bac
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg .panel h2{font-size:clamp(30px,3vw,46px)!important;margin:0 0 10px!important;line-height:1.08!important}
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg .panel .sub{font-size:16px!important;color:var(--ed-mut)!important}
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg p,html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg li{font-size:16px}
-html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg a:not(.lbtn):not(.btn):not(.mini):not(.wapp):not(.dlink){color:var(--ed-clay)}
+html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg a:not(.lbtn):not(.btn):not(.mini):not(.wapp):not(.dlink):not(:where(.thc-btn)){color:var(--ed-clay)}
 /* bold colour band */
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg .ed-bandc{background:var(--ed-deep)!important;box-shadow:0 0 0 100vmax var(--ed-deep)!important;clip-path:inset(0 -100vmax);border-top:0!important;padding:44px 0!important;color:#F5F0E5!important}
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg .ed-bandc.ed-blue{background:#1B4E76!important;box-shadow:0 0 0 100vmax #1B4E76!important}
@@ -86,7 +86,7 @@ html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) .pg-h~main.pg .map
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg .ff-ans{background:var(--ed-deep)!important;border-radius:var(--r)!important;box-shadow:var(--shadow)!important;color:#F5F0E5!important;border:0!important}
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg .ff-ans :is(h2,h3,p,b,span,div){color:#F5F0E5!important}
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg .ff-ans a.lbtn:not(.ghost){background:var(--ed-paper)!important;color:var(--ed-ink)!important;border-color:var(--ed-paper)!important}
-html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg .ff-ans a.lbtn.ghost{background:transparent!important;color:#F5F0E5!important;border-color:#F5F0E5!important}
+html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg .ff-ans :is(a,button).lbtn.ghost{background:transparent!important;color:#F5F0E5!important;border-color:#F5F0E5!important}
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg .ff-ans em,html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg .ff-ans .q{color:var(--ed-coral)!important}
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg .ff-ans .ff-meter{border-radius:var(--r)!important}
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v):not(#_u) main.pg :is(.ff-sp i.q,.ff-sp i.q.top){background:#1F5C8C!important}

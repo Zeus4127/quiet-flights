@@ -463,7 +463,7 @@ html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .stk>.ed-it{padding
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .ed-txt .stp .tags{display:flex!important;flex-wrap:wrap;gap:4px 14px;margin:0 0 14px;opacity:1!important}
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .ed-txt .stp .tags span{background:none!important;border:0!important;padding:0!important;font:italic 400 17px var(--ed-serif)!important;color:var(--ed-ink)!important}
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .ed-txt .stp>.when,html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .ed-txt .stp>.n{display:none!important}
-@media(max-width:700px){html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .stk>.ed-it{padding:0 0 8px}html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .stk>.ed-shead{padding:20px 20px 24px}}
+@media(max-width:700px){html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .stk>.ed-it{padding:0 0 8px}html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .stk>.ed-shead{padding:0 0 24px}}
 
 /* deals: filters in one row */
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .q-deals{padding:32px 0 40px}
@@ -592,11 +592,18 @@ html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .qnow .row .btn,htm
  html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .q-pages .pgrid>.pgc:nth-child(n){padding:8px 0!important}}
 
 @media(max-width:900px){html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) .ed-journey .ed-split{grid-template-columns:minmax(0,1fr)!important}html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) .ed-journey .ed-split figure{width:100html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v)!important;min-width:0;height:auto}}
-html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .stk>.ed-shead,html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) .ed-jhead{padding:44px var(--gut) 32px!important}
+/* journey and steps: same full-width photo header and card as the other pages */
+html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .stk>.ed-shead,html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) .ed-journey>.ed-jhead{padding:0 0 32px!important}
+html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .stk>.ed-shead .ed-hph,html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) .ed-journey>.ed-jhead .ed-hph{position:relative;width:100%;height:340px;margin:0}
+html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .stk>.ed-shead .ed-hph img,html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) .ed-journey>.ed-jhead .ed-hph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .stk>.ed-shead .ed-hph figcaption,html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) .ed-journey>.ed-jhead .ed-hph figcaption{position:absolute;right:var(--gut);left:auto;top:14px;bottom:auto;background:rgba(12,32,26,.7);color:#fff;font:italic 400 16px var(--ed-serif);padding:6px 14px}
+html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .stk>.ed-shead .ed-hcard,html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) .ed-journey>.ed-jhead .ed-hcard{position:relative;z-index:2;margin:-150px var(--gut) 0;width:min(720px,calc(100% - 2*var(--gut)));background:var(--ed-card);border-radius:var(--r);padding:24px 36px 26px;box-shadow:var(--shadow)}
+html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .stk>.ed-shead h1,html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) .ed-journey>.ed-jhead h1{font-size:clamp(42px,4.8vw,76px)!important;margin:4px 0 10px!important}
+@media(max-width:1100px){html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .stk>.ed-shead .ed-hph,html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) .ed-journey>.ed-jhead .ed-hph{height:300px}}
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .stk>.ed-shead p{margin:0!important}
-@media(max-width:700px){html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .stk>.ed-shead,html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) .ed-jhead{padding:22px 20px 24px!important}}
+@media(max-width:700px){html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .stk>.ed-shead,html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) .ed-journey>.ed-jhead{padding:0 0 24px!important}html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .stk>.ed-shead .ed-hph,html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) .ed-journey>.ed-jhead .ed-hph{height:240px}html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .stk>.ed-shead .ed-hcard,html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) .ed-journey>.ed-jhead .ed-hcard{margin:-56px 14px 0;width:calc(100% - 28px);padding:14px 18px 18px}html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) main#L3 .stk>.ed-shead h1,html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) .ed-journey>.ed-jhead h1{font-size:38px!important}}
 
-/* 25 Dec: the sunrise flight stays first (settled by Ryan), in the magazine type */
+/* 25 Dec: the sunrise flight stays first in the magazine type */
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) #fly{display:none!important}
 html[data-pg=home].ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) #fly{display:block!important;font-family:Inter,system-ui,sans-serif}
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) #fly .fl-hero h1,html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) #fly .fl-ch h2{font-family:Fraunces,Georgia,serif!important;font-weight:600!important;letter-spacing:-.025em!important;text-shadow:0 2px 24px rgba(0,0,0,.55)!important}
@@ -607,7 +614,7 @@ html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) #fly .fl-pill{border-radius
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) #fly .fl-bar{border-radius:14px!important}
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) #fly .fl-meter span{border-radius:999px}
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) #fly .fl-meter span.on{background:#BFE0F2!important}
-/* 25 Dec fix round (judge notes on build 1) */
+/* spacing and readability fixes */
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) header.top,html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) header.top *{text-shadow:none!important}
 html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) #fly .fl-hero{bottom:max(40px,7vh)!important}
 @media(min-width:900px){html.ed:not(#_x):not(#_y):not(#_z):not(#_w):not(#_v) #fly .fl-hero h1{font-size:clamp(3rem,1rem + 5vw,6.6rem)!important}}

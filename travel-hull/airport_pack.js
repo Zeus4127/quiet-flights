@@ -1,4 +1,4 @@
-/* Travel Hull — Wave 14F: 1-Tap Trip Prep & Airport-Mode Pack + Airplane-Mode Wallet Card
+/* Travel Hull: 1-Tap Trip Prep & Airport-Mode Pack + Airplane-Mode Wallet Card
    Synced across flights.html, trip.html, and index.html in <30ms.
    100% verified data sourced strictly from Travel Hull places/*.json, app/travel_tools.js,
    and travel-companion.js (zero invented visas, zero guessed emergency digits). */

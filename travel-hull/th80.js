@@ -1,4 +1,4 @@
-/* Studio Hull, Travel Hull to 80 (option B, Ryan 11 Dec 2026). Look-only helpers:
+/* Travel Hull page helpers. Look only:
    1. tag <html data-pg> with the current page so each page gets its own look;
    2. old menu links (index.html#plan) open the real page (index.html#/plan);
    3. no text under 12px; 4. arrow emoji become plain arrows; 5. the small road photo uses its 1280px copy. */

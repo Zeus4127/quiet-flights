@@ -5,7 +5,7 @@
      3. 15-Language Verified Offline Phrase & Sign Deck (Everyday + Medical/Emergency + Signs/Menus, zero fake live API claims)
      4. 100% Offline Currency & Tipping Quick-Reference Card (Manual offline rate entered before flight + AU/NZ/US/EU/JP/Bali/Fiji tipping guide)
      5. Offline Map Pin & Export Saver (IndexedDB pins + offline GPS bearing/distance + GPX/GeoJSON export)
-     6. AU / NZ / Global Travel Headache Solvers (Dell-verified emergency numbers incl. Cook Islands/Indonesia/South Africa/Fiji, ABF/TRS customs, baggage/delay rights, eSIM checklist) */
+     6. AU / NZ / Global Travel Headache Solvers (verified emergency numbers incl. Cook Islands/Indonesia/South Africa/Fiji, ABF/TRS customs, baggage/delay rights, eSIM checklist) */
 (function () {
   'use strict';
 
@@ -1925,7 +1925,7 @@
 
   /* Expose language count & read-only metadata for verification */
   window.TH_COMPANION_INFO = {
-    version: 'wave5-2026-12-28',
+    version: '2026-12-28',
     languages: Object.keys(LANGS),
     languageCount: Object.keys(LANGS).length,
     tippingRegions: Object.keys(FX_REGIONS),
